@@ -1,0 +1,80 @@
+---
+permalink: /mcp/index.json
+layout: null
+---
+{%- comment -%}
+The content index the MCP Worker reads (worker/src/index.js). It is rebuilt by
+GitHub Pages on every push, so new stories and notes reach the MCP endpoint
+within minutes with no redeploy. Only published, public content goes in here:
+unpublished posts are already left out of site.posts by Jekyll.
+{%- endcomment -%}
+{
+  "version": 1,
+  "generated": {{ site.time | date_to_xmlschema | jsonify }},
+  "site": {
+    "url": {{ site.url | jsonify }},
+    "title": {{ site.title | jsonify }},
+    "description": {{ site.description | jsonify }},
+    "llms_txt": {{ site.url | append: "/llms.txt" | jsonify }},
+    "feed": {{ site.url | append: "/feed.xml" | jsonify }}
+  },
+  "author": {
+    "name": "Abhishek Junnarkar",
+    "headline": "SVP and Enterprise AI Architect at J.P. Morgan. Agentic AI, MCP, RAG and platform engineering for regulated financial services. TOGAF 9 and AWS certified.",
+    "about": "I'm an SVP and Enterprise AI Architect at J.P. Morgan, and a Global AI Ambassador. I've led teams since 2016, now 18 people across several groups, and I split my time roughly 60% on architecture and governance and 40% building in Python, from prototype to production. My focus is the intersection of innovation and governance: making sure agentic AI and cloud platforms meet the security and compliance standards of global financial services while still moving at the pace the business needs. Views on this site are my own.",
+    "links": {
+      "portfolio": {{ site.url | append: "/" | jsonify }},
+      "speaking": {{ site.url | append: "/speaking/" | jsonify }},
+      "linkedin": "https://www.linkedin.com/in/abhishekjunnarkar/",
+      "github": "https://github.com/mlmarketplace",
+      "medium": "https://medium.com/@abhishekjunnarkar"
+    }
+  },
+  "series": [{% for s in site.data.series %}
+    {"slug": {{ s.slug | jsonify }}, "name": {{ s.name | jsonify }}, "blurb": {{ s.blurb | strip_newlines | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}
+  ],
+  "documents": [{% for p in site.posts %}{% assign s = site.data.series | where: "slug", p.series | first %}
+    {
+      "id": {{ "story:" | append: p.slug | jsonify }},
+      "type": "story",
+      "title": {{ p.title | jsonify }},
+      "subtitle": {{ p.subtitle | default: "" | jsonify }},
+      "description": {{ p.description | default: "" | strip_newlines | jsonify }},
+      "url": {{ p.url | absolute_url | jsonify }},
+      "date": {{ p.date | date: "%Y-%m-%d" | jsonify }},
+      "series": {{ s.name | default: "" | jsonify }},
+      "tags": {{ p.tags | jsonify }},
+      "full_text": {% if p.full_text == false %}false{% else %}true{% endif %},
+      "original_url": {{ p.medium_url | default: p.canonical_url | default: "" | jsonify }},
+      "text": {{ p.content | strip_html | normalize_whitespace | jsonify }}
+    },{% endfor %}{% for n in site.field_manual %}
+    {
+      "id": {{ "note:" | append: n.slug | jsonify }},
+      "type": "field_note",
+      "title": {{ n.title | jsonify }},
+      "subtitle": {{ n.subtitle | default: "" | jsonify }},
+      "description": {{ n.description | default: "" | strip_newlines | jsonify }},
+      "url": {{ n.url | absolute_url | jsonify }},
+      "date": {{ n.updated | default: site.time | date: "%Y-%m-%d" | jsonify }},
+      "series": "The Architect's Field Manual",
+      "tags": {{ n.tags | default: empty | jsonify }},
+      "full_text": true,
+      "original_url": "",
+      "text": {{ n.content | strip_html | normalize_whitespace | jsonify }}
+    }{% unless forloop.last %},{% endunless %}{% endfor %}{% for g in site.data.field_manual %}{% for t in g.topics %}{% unless t.published %},
+    {
+      "id": {{ "topic:" | append: t.slug | jsonify }},
+      "type": "topic_summary",
+      "title": {{ t.title | jsonify }},
+      "subtitle": "",
+      "description": {{ t.summary | strip_newlines | jsonify }},
+      "url": {{ "/field-manual/#" | append: g.slug | absolute_url | jsonify }},
+      "date": "",
+      "series": {{ "The Architect's Field Manual: " | append: g.name | jsonify }},
+      "tags": [],
+      "full_text": false,
+      "original_url": "",
+      "text": {{ t.summary | strip_newlines | jsonify }}
+    }{% endunless %}{% endfor %}{% endfor %}
+  ]
+}

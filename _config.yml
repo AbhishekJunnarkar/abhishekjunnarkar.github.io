@@ -16,6 +16,11 @@ social:
     - https://medium.com/@abhishekjunnarkar
 logo: /images/profile.png
 
+# The Cloudflare Worker that serves the public MCP endpoint (<worker_url>/mcp)
+# and the anonymous page-view counter. Source and deploy guide: worker/README.md.
+# Leave empty to hide the counter; the MCP page needs it to show the address.
+worker_url: ""
+
 permalink: /stories/:title/
 timezone: Asia/Kolkata
 markdown: kramdown
@@ -52,6 +57,7 @@ exclude:
   - README.md
   - WRITING.md
   - tools/
+  - worker/
   - Gemfile
   - Gemfile.lock
   - vendor/

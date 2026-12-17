@@ -143,3 +143,7 @@ Rules: "Where I used it" holds only facts from the profile source of truth.
 If there is no real example, the page is `mode: approach` and the section is
 "How I'd approach it". No internal system names, ticket numbers, internal
 URLs or code.
+
+## MCP endpoint and page-view counter
+
+`/mcp/index.json` is the content index the site's MCP server reads; it rebuilds itself on every push, so new stories and notes need no extra step. The Worker that serves the MCP endpoint and the anonymous page-view counter lives in `worker/`; setup and how the counter works are in `worker/README.md`. `worker_url` in `_config.yml` switches the MCP address and footer counters on.

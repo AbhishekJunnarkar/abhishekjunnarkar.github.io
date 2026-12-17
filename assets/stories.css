@@ -278,3 +278,17 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #2f5f
   .sp-photos{grid-template-columns:1fr}
   .sp-talks li{grid-template-columns:1fr;gap:2px}
 }
+
+/* MCP page */
+.mcp-endpoint{max-width:720px}
+.mcp-facts{font-size:14px;color:var(--muted2);margin-top:4px}
+.mcp-facts b{color:var(--ink);font-weight:600}
+.mcp-code{margin-top:8px;padding:12px 14px;border-radius:12px;background:#0F1B31;color:#E6EDF6;overflow-x:auto;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.sp-topic h3 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15.5px;color:var(--accent)}
+.sp-topic a{color:var(--accent)}
+.mcp-asks{list-style:none;display:grid;gap:10px;max-width:860px}
+.mcp-asks li{padding:14px 18px;border-radius:16px;background:var(--glass);border:1px solid var(--glass-border);box-shadow:var(--shadow);font-size:16px;color:var(--ink-soft)}
+.mcp-figure{max-width:860px;margin:0 0 22px;padding:18px;border-radius:22px;background:rgba(255,255,255,.7);border:1px solid var(--glass-border);box-shadow:var(--shadow)}
+.mcp-figure figcaption{margin-top:10px}
+.sp-formats a{color:var(--accent)}

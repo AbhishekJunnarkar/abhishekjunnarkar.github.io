@@ -1,0 +1,69 @@
+# Site MCP server and page-view counter
+
+A small Cloudflare Worker that gives the portfolio site two things GitHub Pages can't run on its own:
+
+1. **A public MCP endpoint** (`/mcp`): read-only tools (`search`, `fetch`, `list_writing`, `about_author`) over every published story and Field Manual note, so anyone can connect the site to Claude, ChatGPT, VS Code or Claude Code. Content comes from `/mcp/index.json`, which Jekyll rebuilds on every push, so new writing shows up within five minutes without redeploying the Worker.
+2. **An anonymous page-view counter** (`/hit`, `/stats`): totals per page and per day, stored in Cloudflare D1. No cookies, no IP addresses, no user agents and no visitor ids are stored. Counts persist across redeploys of the site and the Worker; only deleting the D1 database resets them.
+
+Everything runs on Cloudflare's free plan (100,000 Worker requests a day, 5 GB of D1 storage).
+
+## How the counter works
+
+```
+Visitor opens a page
+  └─ assets/visits.js  ── POST /hit {"path": "/stories/"} ──►  Worker
+                                                               ├─ ignore bots and other websites
+                                                               ├─ per-IP rate limit (in memory, not stored)
+                                                               └─ D1: page_views (path, day) +1
+                                                                      page_totals (path) +1, ('*') +1
+  ◄── {"page_views": 41, "site_views": 1280, "mcp_tool_calls": 96} ──┘
+  └─ fills the numbers in the footer
+```
+
+- One count per page per browser-tab session (a `sessionStorage` flag that never leaves the browser), so refreshing does not inflate the number.
+- Visitors with Do Not Track or Global Privacy Control switched on are not counted but still see the totals.
+- MCP tool calls are counted the same way under `mcp:<tool>`; the arguments (what people asked) are never stored.
+- The numbers shown are page views, not unique visitors. Unique visitors would need an identifier, which this design avoids on purpose.
+
+To look at the data yourself: Cloudflare dashboard › Storage & databases › D1 › `site-stats` › Console, then for example:
+
+```sql
+SELECT path, views FROM page_totals ORDER BY views DESC LIMIT 20;
+SELECT day, views FROM page_views WHERE path = '*' ORDER BY day DESC LIMIT 30;
+```
+
+## One-time setup (about 15 minutes)
+
+You need a free Cloudflare account and Node.js 20 or later on your laptop. Never paste a Cloudflare API token into a chat; the login below happens in your browser.
+
+1. **Create the account.** Sign up at dash.cloudflare.com (free plan). Open **Workers & Pages** once and pick your `workers.dev` subdomain, for example `abhishek`. Your Worker's address will be `https://abhishek-mcp.<subdomain>.workers.dev`.
+2. **Get the code.** `git clone https://github.com/AbhishekJunnarkar/abhishekjunnarkar.github.io.git`, then `cd abhishekjunnarkar.github.io/worker` and `npm install`.
+3. **Log in.** `npx wrangler login` opens your browser; approve it.
+4. **Create the database.** `npx wrangler d1 create site-stats`. Copy the `database_id` it prints into `wrangler.jsonc` in place of `PASTE-DATABASE-ID-HERE` (newer Wrangler versions offer to do this for you).
+5. **Create the tables.** `npm run db:migrate`
+6. **Deploy.** `npm run deploy`. Wrangler prints the live address.
+7. **Check it.** `BASE=https://abhishek-mcp.<subdomain>.workers.dev npm test` should end with "All checks passed".
+8. **Switch it on in the site.** Set `worker_url: "https://abhishek-mcp.<subdomain>.workers.dev"` in `_config.yml` (no trailing slash) and push. The MCP page then shows the address, and the footer counters appear.
+
+## Updating later
+
+- New stories and notes: nothing to do. The Worker re-reads the index every five minutes.
+- Changing the Worker code: `npm run deploy`. The counts stay, because they live in D1.
+- Changing the database schema: add a new file to `migrations/` and run `npm run db:migrate`.
+
+## Local development
+
+```
+npm install
+npm run db:migrate:local
+npx wrangler dev --var INDEX_URL:http://127.0.0.1:4000/mcp/index.json --var ALLOWED_ORIGINS:http://localhost:4000
+npm test        # in another terminal
+```
+
+Serve the built site on port 4000 first (`bundle exec jekyll serve` from the repo root) so the Worker can read the local index.
+
+## Protocol notes
+
+- Streamable HTTP with JSON responses, no sessions, no authentication.
+- Supports the stateless `2026-07-28` revision (`server/discover`, per-request `_meta`, `MCP-Protocol-Version` checks) and the earlier `initialize` handshake (`2025-03-26`, `2025-06-18`, `2025-11-25`), which most clients still use.
+- Tested with the official MCP TypeScript SDK client and `test/smoke.mjs`.
