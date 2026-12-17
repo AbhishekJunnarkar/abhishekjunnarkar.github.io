@@ -1,0 +1,67 @@
+# Evidence registry: public proof that backs facts in _data/profile.yml.
+#
+# level:
+#   verified-external  a third party can confirm it (certificate verify link, public registry)
+#   public-artefact    something anyone can open (published story, public repo, talk photo)
+#   self-reported      stated by me, with no public artefact yet
+#
+# url is site-relative (starts with /) or a full https URL.
+# Photos follow the site rules: certificate signers blurred, stage photos safe-cropped,
+# no internal ticket numbers or room details.
+
+evidence:
+  - id: talk-mcp-server-photo
+    level: public-artefact
+    type: photo
+    title: Presenting the TFE MCP server to engineers
+    url: /images/moments/talk-mcp-server.jpg
+  - id: talk-live-demo-photo
+    level: public-artefact
+    type: photo
+    title: Live demo to a room of engineers
+    url: /images/moments/talk-live-demo.jpg
+  - id: award-certificates-photo
+    level: public-artefact
+    type: photo
+    title: Three 2026 excellence award certificates (signer blurred)
+    url: /images/moments/award-certificates.jpg
+  - id: speaking-page
+    level: public-artefact
+    type: page
+    title: Talks, topics and 2026 sessions
+    url: /speaking/
+  - id: field-note-mcp-server-design
+    level: public-artefact
+    type: field-note
+    title: "Field Manual: MCP server design"
+    url: /field-manual/mcp-server-design/
+  - id: field-note-circuit-breakers
+    level: public-artefact
+    type: field-note
+    title: "Field Manual: circuit breakers"
+    url: /field-manual/circuit-breakers/
+  - id: field-note-cdc-database-migration
+    level: public-artefact
+    type: field-note
+    title: "Field Manual: CDC database migration"
+    url: /field-manual/cdc-database-migration/
+  - id: repo-cfaas
+    level: public-artefact
+    type: repository
+    title: CFAAS on GitHub
+    url: https://github.com/mlmarketplace/CFAAS-Multi-Layer-Responsible-AI-Stack-for-Agentic-Systems
+  - id: repo-auto-s
+    level: public-artefact
+    type: repository
+    title: AUTO-S on GitHub
+    url: https://github.com/mlmarketplace/AUTO-S
+  - id: repo-planning-agent
+    level: public-artefact
+    type: repository
+    title: Planning agent on GitHub
+    url: https://github.com/mlmarketplace/PlanningAgent
+  - id: repo-multi-agent-pipeline
+    level: public-artefact
+    type: repository
+    title: Researcher-writer-editor pipeline on GitHub
+    url: https://github.com/mlmarketplace/Multi-Agent-System-Researcher-Writer-Editor
