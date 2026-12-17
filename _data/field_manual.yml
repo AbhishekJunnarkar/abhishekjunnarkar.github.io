@@ -1,0 +1,424 @@
+# The Architect's Field Manual: the planned index.
+# Each group is a shelf on /field-manual/. A topic with `published: true`
+# must have a matching file in _field_manual/<slug>.md. Every topic carries a
+# 2-3 line summary, shown on the hub until the full note is written.
+#
+# Shelves are grouped into tracks on the hub (track: engineering | leadership).
+# Optional per shelf: wide (full-width card), source (the programme a shelf
+# is built from). Optional per topic: section (a sub-heading inside the
+# shelf), star (pairs course theory with my own verified work), module
+# (the course module it comes from; not shown on the site).
+#
+# mode (for published pages only, and shown on the page):
+#   practice  = the "Where I used it" section is from real, verified work
+#   approach  = no first-hand experience yet, so the section is
+#               "How I'd approach it". Never upgrade a page to practice
+#               without a real example.
+
+
+- slug: field-manual
+  track: "engineering"
+  wide: true
+  name: "Field Manual"
+  blurb: "Architecture concepts in plain words, tied to real systems wherever I have built one."
+  topics:
+    - slug: circuit-breakers
+      title: "Circuit breakers and graceful degradation"
+      published: true
+    - slug: cdc-database-migration
+      title: "CDC and zero-downtime database migration"
+      published: true
+    - slug: rate-limiting
+      title: "Rate limiting, retries and back-pressure"
+      summary: "Token buckets, leaky buckets and sliding windows, and where each belongs. Retries need backoff, jitter and a budget, and back-pressure tells callers to slow down before a service falls over."
+    - slug: domain-driven-design
+      title: "Domain-driven design and service boundaries"
+      summary: "Bounded contexts, aggregates and a shared language with the business decide where one service ends and the next begins. Get the boundaries right and most of the other microservice problems get smaller."
+    - slug: cqrs-event-sourcing
+      title: "CQRS and event sourcing"
+      summary: "Separating the model you write to from the models you read lets each scale and evolve on its own. Event sourcing keeps every change as a fact, which gives a full audit trail at the cost of more moving parts."
+    - slug: event-driven-architecture
+      title: "Event-driven processing at volume"
+      summary: "Queues, topics and events decouple producers from consumers, so a burst of documents doesn't take the whole system down. Ordering, idempotency, dead-letter queues and replay are where the real design work sits."
+    - slug: api-first-and-middleware
+      title: "API-first design, REST and middleware"
+      summary: "Design the contract before the code: resources, versioning, errors and pagination that teams can rely on. Middleware such as message brokers and integration buses still earns its place when legacy systems have to talk to new ones."
+    - slug: workflow-engines
+      title: "Workflow and rules engines: Camunda, Drools, Step Functions"
+      summary: "When a business process outgrows a chain of function calls, a workflow engine makes state, retries and human steps explicit. BPMN engines, rules engines and cloud state machines each suit a different shape of problem."
+    - slug: containers-and-kubernetes
+      title: "Docker, Kubernetes, ECS and EKS"
+      summary: "Containers make a service portable; orchestrators keep it running. Choosing between Kubernetes, ECS and serverless containers is a trade between control, operational load and how much platform you want to own."
+    - slug: databases
+      title: "Databases: relational, NoSQL and vector"
+      summary: "Relational databases for consistency, NoSQL for scale and flexible shape, vector stores for similarity search. Indexing, query plans, partitioning and the right engine for each access pattern decide performance."
+    - slug: terraform-at-scale
+      title: "Terraform at scale: golden paths and policy as code"
+      summary: "Modules, golden paths and policy as code turn infrastructure into a product teams can consume safely. Workspace design, state boundaries and policy checks matter more than any single resource."
+    - slug: internal-developer-platforms
+      title: "Internal developer platforms"
+      summary: "An internal developer platform gives teams self-service paths to infrastructure, environments and deployment, with guardrails built in. The test is simple: can a team ship without raising a ticket?"
+    - slug: multi-region-active-active
+      title: "Multi-region active-active and disaster recovery"
+      summary: "Serving from two regions at once removes the single point of failure and keeps the failover path tested every day. Data replication, routing and consistency are the hard parts; recovery objectives set how far to go."
+    - slug: observability
+      title: "Observability for platforms and AI services"
+      summary: "Metrics, logs and traces answer different questions, and AI services add new ones: token use, tool calls and answer quality. Good dashboards show what users feel, not just what servers do."
+    - slug: mcp-internals
+      title: "MCP internals: discovery, tools, prompts and transports"
+      summary: "How the Model Context Protocol works under the surface: capability discovery, tools, resources and prompts, and the transports that carry them. It explains why one server can serve every assistant that speaks the protocol."
+    - slug: rag-vs-fine-tuning
+      title: "RAG, fine-tuning or prompting"
+      summary: "Prompting changes the instructions, RAG changes what the model can see, fine-tuning changes the model itself. Most enterprise problems are knowledge problems, so the order to try them in is usually that one."
+    - slug: ai-guardrails
+      title: "Guardrails, prompt injection and PII redaction"
+      summary: "Layered defences around a model: input checks for prompt injection, output checks for leaks and policy breaches, and redaction of PII and secrets. No single layer is enough on its own."
+    - slug: togaf-in-practice
+      title: "TOGAF in practice: ADM, viewpoints and ADRs"
+      summary: "The parts of TOGAF that pay off in real work: the ADM as a thinking loop, viewpoints for different stakeholders, and architecture decision records that explain why, not just what."
+    - slug: build-vs-buy
+      title: "Build vs buy and the business case"
+      summary: "Build where it differentiates, buy where it doesn't, and count the cost of running it, not just creating it. A short business case with clear options beats a long one with a foregone conclusion."
+
+- slug: agentic-systems-lab
+  track: "engineering"
+  wide: true
+  name: "Agentic Systems Lab"
+  blurb: "How agents are built and made reliable, from foundations to evaluation, with my own builds next to the theory."
+  source: "IITM Pravartak Certificate Programme in Agentic AI and Applications (2025–26)"
+  topics:
+    - slug: ai-ml-dl-foundations
+      section: "Foundations"
+      title: "AI, ML and deep learning: supervised, unsupervised and reinforcement learning"
+      module: "M6"
+      summary: "The map of the field: how AI, machine learning and deep learning relate, and how supervised, unsupervised and reinforcement learning differ. It's the vocabulary every later topic builds on."
+    - slug: llm-foundations
+      section: "Foundations"
+      title: "LLMs: transformers, tokenisation and context windows"
+      module: "M8"
+      summary: "How large language models work: transformers and attention, how text becomes tokens, and why the context window shapes cost, speed and what a model can reason over at once."
+    - slug: embeddings-and-vectors
+      section: "Foundations"
+      title: "Embeddings and vector basics"
+      module: "M9"
+      summary: "Embeddings turn text into numbers that capture meaning, so similar ideas sit close together. Similarity search over those vectors is the engine behind semantic search and RAG."
+    - slug: agents-vs-functions-vs-apis
+      section: "Building agents"
+      title: "Agents, functions and APIs: when a tool becomes an agent"
+      module: "M4, M7"
+      summary: "A function does one thing, an API exposes many, and an agent decides which to call and when. Knowing where that line sits stops teams building an agent where a plain call would do."
+    - slug: agent-frameworks-compared
+      section: "Building agents"
+      title: "Agent frameworks compared: LangChain, AutoGen, CrewAI and Flowise"
+      module: "M7, M20"
+      summary: "LangChain, AutoGen, CrewAI and Flowise take different views on how agents should be built and coordinated. Choosing one is about control, observability and how much abstraction the team can live with."
+    - slug: agent-architectures-multi-agent
+      section: "Building agents"
+      title: "Agent architectures and multi-agent collaboration"
+      star: true
+      module: "M10"
+      summary: "From a single agent loop to planners, specialists and supervisors working together. The question is always whether more agents add capability or just add coordination cost."
+    - slug: goal-setting-and-planning
+      section: "Building agents"
+      title: "Goal setting, planning and task decomposition"
+      star: true
+      module: "M11"
+      summary: "Agents become reliable when big goals are broken into small, checkable steps. Planning, reflection and retry turn a model's guess into a process that can be reviewed."
+    - slug: agent-memory-and-retrieval
+      section: "Building agents"
+      title: "Memory and knowledge retrieval"
+      module: "M12"
+      summary: "Short-term memory keeps a conversation coherent; long-term memory and retrieval let an agent use what it learned before. What to store, what to forget and how to find it again are the design choices."
+    - slug: learning-and-adaptation
+      section: "Building agents"
+      title: "Learning and adaptation in agents"
+      module: "M14"
+      summary: "How agents improve over time: feedback loops, stored lessons and adapted instructions. It also covers the risks of a system that changes its own behaviour."
+    - slug: prompt-engineering
+      section: "Making them reliable"
+      title: "Prompt engineering and adaptive instructions"
+      module: "M13"
+      summary: "Clear roles, explicit constraints, examples and structured output formats make a model's behaviour predictable. Adaptive instructions adjust the prompt to the task and the user at run time."
+    - slug: advanced-rag
+      section: "Making them reliable"
+      title: "Advanced RAG: chunking, retrieval tuning and grounding"
+      star: true
+      module: "M15"
+      summary: "Beyond basic retrieval: chunking strategies, hybrid search, re-ranking, query rewriting and grounding checks that keep answers tied to the source and refuse when it's missing."
+    - slug: agent-evaluation-debugging
+      section: "Making them reliable"
+      title: "Evaluating and debugging agents"
+      star: true
+      module: "M17"
+      summary: "Measuring agents means checking tool choice, steps taken and final answers, not just text quality. Traces, test sets and repeatable evaluations turn debugging from guesswork into engineering."
+    - slug: agentic-use-cases
+      section: "Applications"
+      title: "Agentic use cases in finance, support and HR"
+      module: "M19"
+      summary: "Where agents earn their keep in finance, customer support and HR, and where a simpler automation is the better answer. Each case comes with the controls a regulated setting needs."
+    - slug: agentic-capstone
+      section: "Applications"
+      title: "Capstone write-up"
+      module: "M21"
+      summary: "An end-to-end agentic system designed, built and evaluated as one piece, bringing together planning, tools, retrieval, guardrails and evaluation."
+
+- slug: patterns-in-practice
+  track: "engineering"
+  name: "Patterns in Practice"
+  blurb: "Object-oriented design, principles and patterns, shown in Python and Java side by side."
+  topics:
+    - slug: oop-python-vs-java
+      title: "OOP in Python and Java"
+      summary: "Classes, interfaces, inheritance and composition look different in Python and Java, but the design ideas are the same. Seeing both side by side makes the ideas clearer than either language alone."
+    - slug: solid-principles
+      title: "SOLID and the design principles that matter"
+      summary: "Single responsibility, open-closed, substitution, interface segregation and dependency inversion, plus DRY, KISS and YAGNI. They are tools for keeping code easy to change, not rules to recite."
+    - slug: creational-patterns
+      title: "Creational patterns"
+      summary: "Factory, builder, singleton and prototype: ways to create objects without tying code to concrete classes. Useful when configuration, testing or plug-ins need flexibility."
+    - slug: structural-patterns
+      title: "Structural patterns"
+      summary: "Adapter, facade, decorator, proxy and composite: ways to fit components together. They show up everywhere in integration work, from wrapping legacy APIs to adding cross-cutting behaviour."
+    - slug: behavioural-patterns
+      title: "Behavioural patterns"
+      summary: "Strategy, observer, command, template method and chain of responsibility: ways for objects to share work. Many agent and workflow designs are these patterns in new clothes."
+    - slug: python-idioms
+      title: "Python idioms for production code"
+      summary: "Type hints, dataclasses, context managers, generators and clear packaging make Python code production-grade. The aim is code that a colleague can read, test and change safely."
+    - slug: java-spring-idioms
+      title: "Java and Spring Boot idioms"
+      summary: "Dependency injection, configuration, immutability and clean layering in Spring Boot services. Modern Java features such as records and streams keep services small and readable."
+    - slug: test-driven-development
+      title: "Test-driven development"
+      summary: "Write the test first, make it pass, then improve the design. TDD keeps scope honest and leaves behind a safety net that makes refactoring cheap."
+
+- slug: builders-gym
+  track: "engineering"
+  name: "Builder's Gym"
+  blurb: "Coding patterns explained once each, with my own solutions and complexity notes."
+  topics:
+    - slug: complexity
+      title: "Time and space complexity, in practice"
+      summary: "Big-O for time and space, and how to read it from code. The practical skill is spotting the hidden loop or copy that turns a fast solution into a slow one."
+    - slug: binary-search
+      title: "Binary search and its variants"
+      summary: "Halving the search space each step gives logarithmic time. The pattern goes well beyond sorted arrays: searching on the answer, rotated arrays and boundaries."
+    - slug: sliding-window
+      title: "Sliding window"
+      summary: "A window that grows and shrinks over a sequence turns many nested-loop problems into a single pass. Fixed and variable windows cover substrings, subarrays and streaming limits."
+    - slug: two-pointers
+      title: "Two pointers"
+      summary: "Two indexes moving through data, from both ends or at different speeds, solve pair, partition and cycle problems in linear time with constant space."
+    - slug: hashing-and-counting
+      title: "Hash maps and frequency counting"
+      summary: "Hash maps trade memory for speed: constant-time lookups for frequency counts, de-duplication, grouping and complement searches."
+    - slug: stacks-and-queues
+      title: "Stacks, queues and monotonic stacks"
+      summary: "Stacks for nesting and undo, queues for order and fairness, and monotonic stacks for next-greater and span problems."
+    - slug: trees-and-graphs
+      title: "Trees and graphs: BFS and DFS"
+      summary: "Breadth-first search for shortest paths and levels, depth-first search for exploring and backtracking, plus topological sort for dependencies."
+    - slug: heaps-top-k
+      title: "Heaps and top-K"
+      summary: "A heap keeps the smallest or largest items at hand, which makes top-K, merging sorted streams and scheduling problems efficient."
+    - slug: intervals
+      title: "Intervals and sweep line"
+      summary: "Sort by start, then merge, insert or count overlaps. The sweep-line view handles meeting rooms, calendars and capacity questions."
+    - slug: dynamic-programming
+      title: "Dynamic programming"
+      summary: "Break a problem into overlapping subproblems and store the answers. Choosing the state and the transition is the whole skill; memoisation and tables are just two ways to write it."
+    - slug: backtracking
+      title: "Backtracking"
+      summary: "Build candidates step by step and abandon a path as soon as it can't succeed. Permutations, combinations and constraint puzzles all follow this shape."
+    - slug: pattern-catalogue
+      title: "The pattern catalogue: 50 problems, one line each"
+      summary: "One line per problem pattern, with the signal that points to it, so the right approach is recognisable within a minute of reading a problem."
+
+- slug: design-reviews
+  track: "engineering"
+  name: "Design Reviews"
+  blurb: "Systems written up as design reviews, from requirements and scale to bottlenecks."
+  topics:
+    - slug: mcp-server-design
+      title: "An MCP server for an infrastructure-as-code platform"
+      published: true
+    - slug: database-migration-platform
+      title: "A self-service database migration platform"
+      summary: "A self-service platform that lets application teams move their own databases to the cloud, with checks, access and validation built into an orchestrated workflow."
+    - slug: document-processing-pipeline
+      title: "An event-driven document processing pipeline"
+      summary: "An event-driven pipeline that ingests, processes and reports on documents at volume for regulatory reporting, designed for throughput, retries and traceability."
+    - slug: policy-rag-assistant
+      title: "A grounded policy assistant with RAG"
+      summary: "A RAG assistant that answers questions from policy documents, cites its sources and refuses when the answer isn't there, from ingestion and chunking to retrieval and memory."
+    - slug: agentic-engineering-platform
+      title: "An intent-driven agentic engineering platform"
+      summary: "A platform that turns business intent into infrastructure code, governance checks and deployments through specialised agents, with a person approving each step."
+    - slug: rate-limiter
+      title: "A distributed rate limiter"
+      summary: "Limiting requests per client across many servers: algorithm choice, where counters live, how to stay fast under load and what the client sees when it hits the limit."
+    - slug: unique-id-generator
+      title: "A unique ID generator"
+      summary: "Generating unique, roughly ordered IDs across machines without a central bottleneck, and the trade-offs between UUIDs, database sequences and time-based schemes."
+    - slug: url-shortener
+      title: "A URL shortener"
+      summary: "Mapping short codes to long URLs at scale: encoding, storage, caching hot links, analytics and handling a read-heavy workload."
+    - slug: key-value-store
+      title: "A distributed key-value store and cache"
+      summary: "Partitioning, replication, consistency levels and failure handling in a distributed key-value store and cache, and how the CAP trade-off plays out in practice."
+    - slug: notification-system
+      title: "A notification system"
+      summary: "Sending email, SMS and push notifications reliably: queues, retries, user preferences, rate limits and avoiding duplicates."
+    - slug: news-feed
+      title: "A news feed"
+      summary: "Building a personalised feed: fan-out on write versus read, ranking, caching and keeping it fresh for users with very different follower counts."
+    - slug: chat-system
+      title: "A chat system"
+      summary: "Real-time messaging: connections, message ordering, delivery receipts, presence and storing history for one-to-one and group chats."
+    - slug: search-autocomplete
+      title: "Search autocomplete"
+      summary: "Suggesting completions as people type: tries, ranking by popularity, caching and keeping latency within a keystroke."
+    - slug: web-crawler
+      title: "A web crawler"
+      summary: "Crawling the web politely and at scale: URL frontiers, de-duplication, robots rules, freshness and handling traps."
+    - slug: payment-system
+      title: "A payment system"
+      summary: "Moving money correctly: idempotency, double-entry ledgers, reconciliation, retries with external providers and the audit trail a regulator expects."
+
+- slug: ai-leadership-playbook
+  track: "leadership"
+  wide: true
+  name: "AI Leadership Playbook"
+  blurb: "Strategy, transformation, governance and executive practice for leading with AI, written up module by module as I learn."
+  source: "IITM Pravartak Future Chief Technology and AI Officer Programme (2026–27)"
+  topics:
+    - slug: tech-trends-convergence
+      section: "Strategy and the AI leader's role"
+      title: "Technology trends: AI, GenAI, blockchain and convergence"
+      summary: "AI, GenAI, blockchain, cloud and edge rarely matter alone; the value comes where they converge. A leader's job is telling durable shifts from hype and timing the bets."
+    - slug: business-and-tech-strategy
+      section: "Strategy and the AI leader's role"
+      title: "Business and competitive strategy, and aligning technology to it"
+      summary: "Technology strategy starts from how the business competes. Mapping capabilities to strategic goals keeps investment pointed at what moves the business."
+    - slug: cto-archetypes-three-horizons
+      section: "Strategy and the AI leader's role"
+      title: "CTO archetypes, Three Horizons and the trade-off triangle"
+      summary: "Different organisations need different technology leaders, from operator to visionary. Three Horizons and the trade-off triangle help balance today's delivery with tomorrow's bets."
+    - slug: running-an-ai-portfolio
+      section: "Strategy and the AI leader's role"
+      title: "Running an AI portfolio"
+      star: true
+      summary: "Treating AI ideas as a portfolio: intake, prioritisation, staged funding and a clear path from experiment to production, with value tracked at each stage."
+    - slug: digital-public-infrastructure
+      section: "India's digital landscape"
+      title: "Digital public infrastructure: UPI, Aadhaar, ONDC and Account Aggregator"
+      summary: "India's digital public infrastructure, from UPI and Aadhaar to ONDC and Account Aggregator, shows how open, interoperable rails let a whole economy build on top of them."
+    - slug: sector-stacks
+      section: "India's digital landscape"
+      title: "Sector stacks: FinTech, Health and AgriStack"
+      summary: "Sector stacks for fintech, health and agriculture apply the same open-rails idea to a single domain, creating shared building blocks for public and private services."
+    - slug: india-ai-policy
+      section: "India's digital landscape"
+      title: "Policy: the DPDP Act, MeitY and AI standards"
+      summary: "The DPDP Act, MeitY guidance and emerging AI standards set the rules for using data and AI in India. They shape design choices from consent to data storage."
+    - slug: cloud-edge-hybrid
+      section: "Foundations for transformation"
+      title: "Cloud, edge and hybrid; IoT and networks"
+      summary: "Choosing where workloads run, across public cloud, edge and on-premises, and how IoT and networks connect them. Latency, sovereignty and cost usually decide."
+    - slug: platform-engineering-api-economy
+      section: "Foundations for transformation"
+      title: "Platform engineering and the API economy"
+      star: true
+      summary: "Platforms and APIs turn internal capabilities into products other teams and partners can build on. Self-service, clear contracts and guardrails are what make them scale."
+    - slug: data-architecture-for-ai
+      section: "Foundations for transformation"
+      title: "Data: lakehouse, mesh, fabric, medallion, MDM and governance"
+      summary: "Lakehouse, data mesh, data fabric and the medallion pattern, plus master data and governance. AI is only as good as the data architecture underneath it."
+    - slug: digital-transformation-roadmaps
+      section: "Foundations for transformation"
+      title: "Digital transformation: S-curves, roadmaps and case studies"
+      summary: "S-curves explain why today's winner can be tomorrow's legacy. Roadmaps that sequence quick wins with structural change keep transformation moving and funded."
+    - slug: analytics-to-genai
+      section: "AI, ML and agentic AI"
+      title: "From analytics to ML to GenAI and RAG"
+      summary: "The path from descriptive analytics to machine learning, neural networks and generative AI, and where retrieval-augmented generation fits for enterprise knowledge."
+    - slug: trustworthy-ai
+      section: "AI, ML and agentic AI"
+      title: "Trustworthy AI: hallucination, explainability and robustness"
+      star: true
+      summary: "Hallucination, explainability and robustness decide whether people can rely on an AI system. Grounding, evaluation and transparency are how trust is earned rather than assumed."
+    - slug: agentic-reference-architecture
+      section: "AI, ML and agentic AI"
+      title: "An agentic AI reference architecture: orchestration and observability"
+      star: true
+      summary: "A reference architecture for agentic AI: orchestration, tools, memory, guardrails and observability as named layers, so teams build on one shape instead of reinventing it."
+    - slug: ai-in-the-business
+      section: "AI, ML and agentic AI"
+      title: "AI in customer experience, finance and supply chain"
+      summary: "Where AI changes customer experience, finance and supply chains, and the operating changes needed to capture the value."
+    - slug: digital-business-models
+      section: "Leading transformation"
+      title: "Digital business models"
+      summary: "Platforms, subscriptions, marketplaces and data-driven services change how value is created and captured. Technology choices should follow the business model, not lead it."
+    - slug: adoption-culture-talent
+      section: "Leading transformation"
+      title: "Adoption, culture, change and talent"
+      star: true
+      summary: "AI value depends on people using it well. Adoption programmes, hands-on teaching, communities of practice and new skills turn tools into habits."
+    - slug: pace-layering-ai-native
+      section: "Leading transformation"
+      title: "Pace layering, AI-native architecture and digital twins"
+      summary: "Pace layering separates systems that should change fast from those that should change slowly. AI-native architecture and digital twins sit at the fast edge, built on stable cores."
+    - slug: readiness-assessment
+      section: "Leading transformation"
+      title: "Assessing AI readiness"
+      summary: "Assessing readiness across strategy, data, technology, skills and governance shows where to start and what to fix before scaling AI."
+    - slug: benefits-management
+      section: "Leading transformation"
+      title: "Benefits management: OKRs, TCO, ROI and real options"
+      star: true
+      summary: "OKRs, total cost of ownership, return on investment and real options make the case for AI and then prove it was delivered."
+    - slug: ai-governance-hitl
+      section: "Operations, security and responsible AI"
+      title: "AI governance, human-in-the-loop, risk and compliance"
+      star: true
+      summary: "Governance that enables rather than blocks: risk tiers, human-in-the-loop for high-impact decisions, model and agent inventories, and controls that compliance can audit."
+    - slug: agentic-ethics-safety
+      section: "Operations, security and responsible AI"
+      title: "Ethics, safety and governance in agentic AI"
+      star: true
+      module: "Agentic AI M18"
+      summary: "Agents act, not just answer, so ethics and safety need firmer controls: limits on autonomy, approval for consequential actions, and clear accountability when things go wrong."
+    - slug: ai-augmented-sdlc
+      section: "Operations, security and responsible AI"
+      title: "AI-augmented SDLC, DevOps, MLOps and SRE"
+      star: true
+      summary: "AI assistants across the software lifecycle, from design and coding to review, testing and operations, and how DevOps, MLOps and SRE practices adapt."
+    - slug: finops-for-llms
+      section: "Operations, security and responsible AI"
+      title: "FinOps for LLMs and agents"
+      summary: "Model choice, caching, prompt size and usage limits drive the cost of LLMs and agents. FinOps makes those costs visible and ties them to value."
+    - slug: zero-trust
+      section: "Operations, security and responsible AI"
+      title: "Zero Trust architecture"
+      summary: "Never trust, always verify: identity, device and context checks on every request, least privilege and segmentation, extended to AI agents and their tools."
+    - slug: resilience-dr-bcp
+      section: "Operations, security and responsible AI"
+      title: "DR, BCP, resilience KPIs and incident review"
+      summary: "Disaster recovery, business continuity, resilience KPIs and blameless incident reviews keep critical services running and make each failure teach something."
+    - slug: data-regulation-india-global
+      section: "Legal and regulatory"
+      title: "DPDP, GDPR, RBI and SEBI, CERT-In and data localisation"
+      summary: "Data protection and financial regulation across India and beyond: DPDP, GDPR, RBI and SEBI rules, CERT-In reporting and data localisation, and what each means for system design."
+    - slug: esg-green-it-ip
+      section: "Legal and regulatory"
+      title: "ESG, green IT, IP and patents"
+      summary: "Sustainable IT, ESG reporting and the energy cost of AI, alongside protecting and managing intellectual property and patents."
+    - slug: boards-and-investors
+      section: "Executive presence"
+      title: "Communicating with boards and investors"
+      summary: "Explaining technology to boards and investors: the decision, the risk, the money and the timeline, in that order, without the jargon."
+    - slug: ctaio-capstone
+      section: "Executive presence"
+      title: "Capstone write-up"
+      summary: "A strategic AI transformation plan for an organisation, bringing together strategy, architecture, governance, talent and value measurement."

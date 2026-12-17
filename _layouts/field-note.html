@@ -1,0 +1,59 @@
+---
+layout: base
+---
+{%- comment -%}
+  One Field Manual page. Every page follows the same five parts, written in
+  Markdown with these heading ids (see WRITING.md):
+  #concept, #diagram, #practice (or #approach), #tradeoffs, #questions
+{%- endcomment -%}
+{%- assign shelf = site.data.field_manual | where: "slug", page.shelf | first -%}
+{%- assign words = content | strip_html | number_of_words -%}
+{%- assign mins = words | divided_by: 220 | plus: 1 -%}
+<article class="st-article fm-article">
+  <header class="st-head">
+    <p class="fm-crumbs"><a class="st-kicker" href="{{ '/field-manual/' | relative_url }}">The Architect's Field Manual</a><span aria-hidden="true">/</span><a class="st-kicker fm-shelf-link" href="{{ '/field-manual/' | relative_url }}#{{ shelf.slug }}">{{ shelf.name }}</a></p>
+    <h1>{{ page.title }}</h1>
+    {% if page.subtitle %}<p class="st-sub">{{ page.subtitle }}</p>{% endif %}
+    <p class="st-meta">Field note · updated {{ page.updated | date: "%-d %B %Y" }} · {{ mins }} min read{% if page.source %} · Learned through the {{ page.source }}{% endif %}</p>
+    {% if page.mode == "practice" %}
+    <p class="fm-mode is-practice"><b>From practice</b> The examples on this page come from systems I designed and helped build. Numbers are as measured; anything internal stays out.</p>
+    {% else %}
+    <p class="fm-mode is-approach"><b>Approach note</b> I haven't run this in production yet, so this page sets out how I'd approach it, and says so.</p>
+    {% endif %}
+    <nav class="fm-toc" aria-label="On this page">
+      <a href="#concept">Concept</a>
+      <a href="#diagram">Diagram</a>
+      {% if page.mode == "practice" %}<a href="#practice">Where I used it</a>{% else %}<a href="#approach">How I'd approach it</a>{% endif %}
+      <a href="#tradeoffs">Trade-offs</a>
+      <a href="#questions">Questions</a>
+    </nav>
+  </header>
+
+  <div class="st-prose fm-prose">
+    {{ content }}
+  </div>
+
+  {%- assign notes = site.field_manual | where_exp: "n", "n.url != page.url" -%}
+  {% if notes.size > 0 %}
+  <section class="st-related">
+    <h2>More field notes</h2>
+    <div class="fm-cards">
+      {% for n in notes %}{% include field-note-card.html note=n %}{% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if page.related_stories %}
+  <section class="st-related">
+    <h2>Related stories</h2>
+    <div class="st-grid">
+      {%- for slug in page.related_stories -%}
+      {%- assign p = site.posts | where: "slug", slug | first -%}
+      {%- if p %}{% include story-card.html post=p %}{% endif -%}
+      {%- endfor -%}
+    </div>
+  </section>
+  {% endif %}
+
+  <p class="fm-back"><a class="st-btn" href="{{ '/field-manual/' | relative_url }}">Back to the Field Manual</a></p>
+</article>

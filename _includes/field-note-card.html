@@ -1,0 +1,7 @@
+{%- assign sh = site.data.field_manual | where: "slug", include.note.shelf | first -%}
+<a class="fm-card" href="{{ include.note.url | relative_url }}">
+  <span class="st-kicker">{{ sh.name }}</span>
+  <span class="st-card-title">{{ include.note.title }}</span>
+  <span class="st-card-desc">{{ include.note.description | truncate: 150 }}</span>
+  <span class="fm-tag {% if include.note.mode == 'practice' %}is-practice{% else %}is-approach{% endif %}">{% if include.note.mode == 'practice' %}From practice{% else %}Approach note{% endif %}</span>
+</a>
