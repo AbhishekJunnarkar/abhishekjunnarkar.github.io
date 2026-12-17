@@ -1,11 +1,11 @@
 ---
 title: "Why Every AI Engineering Leader Must Think Like a Business Strategist"
-subtitle: "What I’m learning at the intersection of AI engineering and business strategy: it’s not what to build, its deciding what will have a strategic impact."
+subtitle: "What I’m learning at the intersection of AI engineering and business strategy: the hard part is not what to build, it is deciding what will have strategic impact."
 date: 2026-10-12
 minutes: 10
 series: leadership-and-thinking
 tags: ["Strategy", "AI leadership"]
-description: "What I’m learning at the intersection of AI engineering and business strategy: it’s not what to build, its deciding what will have a strategic impact."
+description: "Every proposal hides two questions: can we build this, and should we? Why AI engineering leaders must learn to answer the second."
 canonical_url: https://medium.com/ai-in-plain-english/why-every-ai-engineering-leader-must-think-like-a-business-strategist-87651d640cb3
 medium_url: https://medium.com/ai-in-plain-english/why-every-ai-engineering-leader-must-think-like-a-business-strategist-87651d640cb3
 full_text: false
@@ -24,7 +24,7 @@ Most of us in engineering were trained to answer the first question and often re
 
 **The second question is harder. It requires us to look beyond technical feasibility and consider where the business is heading, which outcomes matter most, what has already been committed, and what we may need to deprioritise to make room for something more valuable.**
 
-As I explore the intersection of AI engineering and business strategy, I’m beginning to see how important this distinction is. The real challenge isn’t always figuring out how to build something. It’s deciding whether building it is the best use of the organization’s capabilities in the first place.
+As I explore the intersection of AI engineering and business strategy, I’m beginning to see how important this distinction is. The real challenge isn’t always figuring out how to build something. It’s deciding whether building it is the best use of the organisation’s capabilities in the first place.
 
 That, to me, is a defining shift in how an AI engineering leader must think. **Business strategy isn’t about learning to speak the language of business. It’s about treating engineering capacity, investment, and prioritisation as seriously as architecture and technical execution.**
 

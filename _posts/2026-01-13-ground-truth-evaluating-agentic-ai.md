@@ -1,11 +1,11 @@
 ---
-title: "Ground Truth: for Evaluating LLM-Based Agentic AI Models"
-subtitle: "Ground Truth Is What Makes GenAI Work in the Enterprise"
+title: "Ground Truth for Evaluating LLM-Based Agents"
+subtitle: "Ground truth is what makes generative AI work in the enterprise."
 date: 2026-01-13
 minutes: 4
 series: trustworthy-ai
 tags: ["Evaluation", "Agentic AI"]
-description: "Ground Truth Is What Makes GenAI Work in the Enterprise"
+description: "Ground truth is the test suite for AI agents: how to check reasoning, tool use and answers when the same correct answer can be phrased many ways."
 canonical_url: https://medium.com/@abhishekjunnarkar/ground-truth-for-evaluating-llm-based-agentic-ai-models-35c0f055ca31
 medium_url: https://medium.com/@abhishekjunnarkar/ground-truth-for-evaluating-llm-based-agentic-ai-models-35c0f055ca31
 full_text: false

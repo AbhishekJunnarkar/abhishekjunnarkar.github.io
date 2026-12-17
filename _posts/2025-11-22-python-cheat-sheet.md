@@ -37,7 +37,7 @@ My school teacher used to say:
 
 That advice suddenly made perfect sense.
 
-Fast-forward to today’s AI-driven engineering world, where the difference between a _good_ developer and an _exceptional_ one comes down to how quickly they can **absorb, apply, and operationalize fundamental learnings**.
+Fast-forward to today’s AI-driven engineering world, where the difference between a _good_ developer and an _exceptional_ one comes down to how quickly they can **absorb, apply, and operationalise fundamental learnings**.
 
 As someone who has spent years leading high-performing technology teams and architecting large-scale systems, I can tell you with certainty:
 

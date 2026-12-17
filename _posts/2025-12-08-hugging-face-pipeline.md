@@ -1,10 +1,10 @@
 ---
-title: "Mastering the Hugging Face Pipeline using Python: The Easiest Way to Work with Transformers and Become a Dangerous AI Developer in just 4 minutes"
+title: "Mastering the Hugging Face Pipeline in Python"
 date: 2025-12-08
 minutes: 4
 series: builders-notebook
 tags: ["Hugging Face", "Python"]
-description: "Is it easy to get overwhelmed by model downloads, tokenizers, model configs, and all the boilerplate required to run a transformer model…"
+description: "One function that loads the model, tokeniser and configuration for you, so you can use a transformer in a few lines instead of twenty."
 canonical_url: https://medium.com/@abhishekjunnarkar/mastering-the-hugging-face-pipeline-the-easiest-way-to-work-with-transformers-30bc6e2f81fa
 medium_url: https://medium.com/@abhishekjunnarkar/mastering-the-hugging-face-pipeline-the-easiest-way-to-work-with-transformers-30bc6e2f81fa
 full_text: false

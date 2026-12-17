@@ -1,11 +1,11 @@
 ---
-title: "The Evolution of Agentic AI: A practical anatomy of planning, memory, tool use, and reflection"
-subtitle: "Agentic AI is a phrase you hear in tech circles with increasing frequency"
+title: "The Evolution of Agentic AI: Planning, Memory, Tool Use and Reflection"
+subtitle: "A practical anatomy of planning, memory, tool use and reflection."
 date: 2026-01-11
 minutes: 4
 series: agentic-systems
 tags: ["Agentic AI", "Planning", "Memory"]
-description: "Agentic AI is a phrase you hear in tech circles with increasing frequency"
+description: "Agentic AI is not a feature you switch on. It is a layered architecture in which planning, memory, tools and reflection move a problem from prompt to result."
 canonical_url: https://medium.com/@abhishekjunnarkar/the-evolution-of-agentic-ai-a-practical-anatomy-of-planning-memory-tool-use-and-reflection-e25e8a0a3975
 medium_url: https://medium.com/@abhishekjunnarkar/the-evolution-of-agentic-ai-a-practical-anatomy-of-planning-memory-tool-use-and-reflection-e25e8a0a3975
 full_text: false

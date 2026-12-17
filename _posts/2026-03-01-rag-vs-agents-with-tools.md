@@ -1,11 +1,11 @@
 ---
 title: "From Answering to Acting: RAG vs. Agents with Tools"
-subtitle: "RAG focuses on finding the right information to answer questions, while agents with tools use that information and other tools to take actions and complete tasks"
+subtitle: "One finds information. The other takes action. Knowing which you need is a design decision."
 date: 2026-03-01
 minutes: 3
 series: agentic-systems
 tags: ["RAG", "Agentic AI", "Tools"]
-description: "RAG focuses on finding the right information to answer questions, while agents with tools use that information and other tools to take actions and complete tasks"
+description: "RAG finds the right information to answer a question. Agents with tools use it to take actions. Why the difference matters for design."
 canonical_url: https://medium.com/codeelevation/from-answering-to-acting-rag-vs-agents-with-tools-b6add5a55314
 medium_url: https://medium.com/codeelevation/from-answering-to-acting-rag-vs-agents-with-tools-b6add5a55314
 full_text: false

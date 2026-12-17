@@ -1,10 +1,10 @@
 ---
-title: "Generative AI for schema conversion"
+title: "Using Generative AI to Convert Database Schemas"
 date: 2025-08-06
 minutes: 2
 series: builders-notebook
 tags: ["AWS DMS", "Migration", "GenAI"]
-description: "Imagine you’re stuck with a migration project — long setups, complex manual conversions, and countless hours spent transforming database schemas. Now, what if I told you that AWS"
+description: "How AWS DMS Schema Conversion with generative AI takes the manual grind out of moving from commercial engines to Aurora PostgreSQL."
 canonical_url: https://medium.com/@abhishekjunnarkar/generative-ai-for-schema-conversion-73945baf7eff
 medium_url: https://medium.com/@abhishekjunnarkar/generative-ai-for-schema-conversion-73945baf7eff
 full_text: false
@@ -27,7 +27,7 @@ Supports Amazon RDS, Aurora, MySQL, PostgreSQL, Db2, and Redshift.
 
 source: [https://d2908q01vomqb2.cloudfront.net/887309d048beef83ad3eabf2a79a64a389ab1c9f/2024/11/20/DBBLOG-4393-img1.png](https://d2908q01vomqb2.cloudfront.net/887309d048beef83ad3eabf2a79a64a389ab1c9f/2024/11/20/DBBLOG-4393-img1.png)
 
-> I know how frustrating it can be to face endless hurdles while trying to migrate complex databases — the time lost, the manual effort, and the stress of getting everything right. But imagine if all that effort could be minimized, leaving you to focus on what really matters
+> I know how frustrating it can be to face endless hurdles while trying to migrate complex databases — the time lost, the manual effort, and the stress of getting everything right. But imagine if all that effort could be minimised, leaving you to focus on what really matters
 
 When I first tried AWS DMS Schema Conversion with Virtual Mode and Generative AI, I was genuinely impressed by how seamless and efficient the process was.
 

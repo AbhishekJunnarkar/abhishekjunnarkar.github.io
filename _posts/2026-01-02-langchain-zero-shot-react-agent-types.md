@@ -5,7 +5,7 @@ date: 2026-01-02
 minutes: 6
 series: agentic-systems
 tags: ["LangChain", "ReAct"]
-description: "A practical breakdown of LangChain agent types, ReAct pattern, tool usage, and when to use each agent"
+description: "A practical breakdown of two LangChain agent types, the ReAct pattern, tool use, and when to choose each."
 canonical_url: https://medium.com/@abhishekjunnarkar/zero-shot-react-description-vs-chat-zero-shot-react-description-in-langchain-agent-type-3ad90edd013a
 medium_url: https://medium.com/@abhishekjunnarkar/zero-shot-react-description-vs-chat-zero-shot-react-description-in-langchain-agent-type-3ad90edd013a
 full_text: false

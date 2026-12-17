@@ -1,11 +1,11 @@
 ---
-title: "LangChain: The Hidden Machinery Behind Agentic AI: Part 2"
+title: "The Hidden Machinery Behind Agentic AI, Part 2: A Hands-on LangChain Memory Demo"
 subtitle: "How LangChain Fakes Memory, Reasoning, and Autonomy"
 date: 2025-12-30
 minutes: 5
 series: agentic-systems
 tags: ["LangChain", "Memory"]
-description: "How LangChain Fakes Memory, Reasoning, and Autonomy"
+description: "How LangChain simulates memory, reasoning and autonomy, built step by step in Python."
 canonical_url: https://medium.com/@abhishekjunnarkar/the-hidden-machinery-behind-agentic-ai-81cb245c5de1
 medium_url: https://medium.com/@abhishekjunnarkar/the-hidden-machinery-behind-agentic-ai-81cb245c5de1
 full_text: false

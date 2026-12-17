@@ -1,11 +1,11 @@
 ---
-title: "2026: Build systems, not wishes. Quotes from Atomic Habits by James Clear"
-subtitle: "How small, repeatable habits drive real career growth in 2026"
+title: "Build Systems, Not Wishes: Lessons from Atomic Habits"
+subtitle: "How small, repeatable habits drive real career growth."
 date: 2026-01-16
 minutes: 4
 series: leadership-and-thinking
 tags: ["Books", "Habits"]
-description: "How small, repeatable habits drive real career growth in 2026"
+description: "How small, repeatable habits, not new goals, drive real career growth, through quotes from James Clear’s Atomic Habits."
 canonical_url: https://medium.com/@abhishekjunnarkar/2026-build-systems-not-wishes-quotes-from-atomic-habits-by-james-clear-4018fccb25b5
 medium_url: https://medium.com/@abhishekjunnarkar/2026-build-systems-not-wishes-quotes-from-atomic-habits-by-james-clear-4018fccb25b5
 full_text: false
@@ -14,7 +14,7 @@ image: https://miro.medium.com/v2/resize:fit:700/0*Aqqeqc0Bjv2OboB4
 
 > **_“New goals don’t deliver new results. New lifestyles do.”— James Clear, Atomic Habits_**
 
-_This quote emphasizes that achieving different outcomes requires a change in daily habits rather than merely setting new goals. In a professional context, this suggests that organizations should focus on cultivating a culture of continuous improvement rather than just aiming for specific targets._
+_This quote emphasises that achieving different outcomes requires a change in daily habits rather than merely setting new goals. In a professional context, this suggests that organisations should focus on cultivating a culture of continuous improvement rather than just aiming for specific targets._
 
 ![](https://miro.medium.com/v2/resize:fit:700/0*Aqqeqc0Bjv2OboB4)
 

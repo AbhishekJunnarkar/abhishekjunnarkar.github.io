@@ -4,7 +4,7 @@ date: 2025-12-11
 minutes: 4
 series: trustworthy-ai
 tags: ["Prompting", "Reliability"]
-description: "Most people think prompt engineering is about clever phrasing. It’s not. The real stability of an LLM system comes from two things:"
+description: "Prompt engineering is not clever phrasing. Reliable LLM systems come from structuring the input and enforcing structure on the output."
 canonical_url: https://medium.com/@abhishekjunnarkar/prompt-formatting-and-response-parsing-the-part-of-ai-everyone-gets-wrong-92d70675b53b
 medium_url: https://medium.com/@abhishekjunnarkar/prompt-formatting-and-response-parsing-the-part-of-ai-everyone-gets-wrong-92d70675b53b
 full_text: false
@@ -30,7 +30,7 @@ Let's break this cleanly and practically, we will discuss these 4 aspects:
 
 ## 1\. Prompt Engineering (what you ask and how)
 
-Prompt engineering is about constraining the model’s behavior so it produces something usable, not “creative.”
+Prompt engineering is about constraining the model’s behaviour so it produces something usable, not “creative.”
 
 > There is no perfect prompt. There are only prompts that reduce ambiguity.
 
@@ -43,7 +43,7 @@ Prompt engineering is about constraining the model’s behavior so it produces s
 
 ### Let's take our first example:
 
-**Weak prompt:**“Summarize this article.”
+**Weak prompt:**“Summarise this article.”
 
 This fails because:
 

@@ -1,11 +1,11 @@
 ---
 title: "Strategic Sensemaking: The Skill That Matters Most in an AI World"
-subtitle: "One of the most valuable upcoming skill in the market: note my words"
+subtitle: "When output stops being scarce, judgement becomes the skill that matters."
 date: 2026-07-12
 minutes: 3
 series: leadership-and-thinking
 tags: ["Strategy", "Decision making"]
-description: "One of the most valuable upcoming skill in the market: note my words"
+description: "When AI makes output cheap, judgement becomes scarce. Why strategic sensemaking may be the most valuable skill of the next decade."
 canonical_url: https://medium.com/@abhishekjunnarkar/strategic-sensemaking-the-skill-that-matters-most-in-an-ai-world-d352fb6451e5
 medium_url: https://medium.com/@abhishekjunnarkar/strategic-sensemaking-the-skill-that-matters-most-in-an-ai-world-d352fb6451e5
 full_text: false
@@ -21,9 +21,9 @@ Who could generate the highest volume of output?
 
 > AI changes that equation.
 
-When models can write reports, summarize research, generate code, create presentations, and analyze data in seconds, output stops being the scarce resource.
+When models can write reports, summarise research, generate code, create presentations, and analyse data in seconds, output stops being the scarce resource.
 
-> Judgment becomes scarce.
+> Judgement becomes scarce.
 
 This is why I believe one of the most valuable skills of the next decade is something I call **Strategic Sensemaking**.
 
@@ -42,13 +42,13 @@ Imagine any major shift:
 - Artificial intelligence.
 - New regulations.
 - Market disruption.
-- Changes in consumer behavior.
+- Changes in consumer behaviour.
 - Emerging technologies.
 - Competitive threats.
 
 Information is rarely the problem.
 
-Most organizations are drowning in information.
+Most organisations are drowning in information.
 
 The real challenge is answering four questions:
 

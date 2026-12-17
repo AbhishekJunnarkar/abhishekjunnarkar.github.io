@@ -1,10 +1,10 @@
 ---
-title: "8 String Patterns that covered it all for me to become a dangerous programmer to solve any String problems"
+title: "8 String Patterns That Solve Almost Every String Problem"
 date: 2025-12-02
 minutes: 8
 series: builders-notebook
 tags: ["Python", "Algorithms"]
-description: "Every problem looks different until you notice it’s the same solution (in disguise"
+description: "Every string problem looks different until you notice it is the same solution in disguise. Eight patterns, with their time complexity."
 canonical_url: https://medium.com/@abhishekjunnarkar/8-string-patterns-that-covered-it-all-for-me-58433985c366
 medium_url: https://medium.com/@abhishekjunnarkar/8-string-patterns-that-covered-it-all-for-me-58433985c366
 full_text: false

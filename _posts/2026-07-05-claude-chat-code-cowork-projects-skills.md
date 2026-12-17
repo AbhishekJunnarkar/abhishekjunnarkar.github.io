@@ -1,11 +1,11 @@
 ---
-title: "Claude Chat vs Code vs Cowork vs Projects vs Skills: Everything you need to know."
+title: "Claude Chat vs Code vs Cowork vs Projects vs Skills: Which One to Use"
 subtitle: "A simple guide to understanding each Claude mode and choosing the right one for the job."
 date: 2026-07-05
 minutes: 3
 series: builders-notebook
 tags: ["Claude", "AI tooling"]
-description: "A simple guide to understanding each Claude mode and choosing the right one for the job."
+description: "A simple guide to each Claude workspace and how to choose the right one for the job."
 canonical_url: https://medium.com/@abhishekjunnarkar/claude-chat-vs-code-vs-cowork-vs-projects-vs-skills-everything-you-need-to-know-047fe4c368ad
 medium_url: https://medium.com/@abhishekjunnarkar/claude-chat-vs-code-vs-cowork-vs-projects-vs-skills-everything-you-need-to-know-047fe4c368ad
 full_text: false
@@ -19,11 +19,11 @@ It works.
 
 But it’s also why many people feel they’re only getting incremental productivity gains from AI.
 
-> The reality is Claude isn’t evolving into one increasingly intelligent chatbot. It’s evolving into a collection of specialized workspaces.
+> The reality is Claude isn’t evolving into one increasingly intelligent chatbot. It’s evolving into a collection of specialised workspaces.
 
-Each workspace optimizes for a different kind of thinking: conversation, software development, file-based execution, repeatable workflows, or long-term context.
+Each workspace optimises for a different kind of thinking: conversation, software development, file-based execution, repeatable workflows, or long-term context.
 
-Today, it’s a collection of specialized capabilities, each designed for a different type of work. Treating them all the same is like using a Swiss Army knife only for its screwdriver.
+Today, it’s a collection of specialised capabilities, each designed for a different type of work. Treating them all the same is like using a Swiss Army knife only for its screwdriver.
 
 > The question isn’t **“What’s the best prompt?”**
 >
@@ -36,10 +36,10 @@ As a simple mental model, I think of them like this:
 - **Chat** → Think
 - **Code** → Build
 - **Cowork** → Execute
-- **Skills** → Standardize
+- **Skills** → Standardise
 - **Projects** → Remember
 
-Once you stop treating Claude as a single chatbot and start treating it as a collection of specialized workflows, you’ll find yourself spending less time writing prompts and more time getting meaningful work done.
+Once you stop treating Claude as a single chatbot and start treating it as a collection of specialised workflows, you’ll find yourself spending less time writing prompts and more time getting meaningful work done.
 
 > The future of AI isn’t just better conversations.
 >

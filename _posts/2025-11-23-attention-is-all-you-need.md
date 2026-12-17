@@ -4,7 +4,7 @@ date: 2025-11-23
 minutes: 4
 series: trustworthy-ai
 tags: ["Transformers", "LLMs"]
-description: "This paper “Attention is all you need”reshaped modern AI, here its explained simply."
+description: "The 2017 paper that gave us the Transformer, explained simply: self-attention, queries, keys and values, and why it changed AI."
 canonical_url: https://medium.com/@abhishekjunnarkar/summary-of-the-attention-is-all-you-need-white-paper-66cd57da8641
 medium_url: https://medium.com/@abhishekjunnarkar/summary-of-the-attention-is-all-you-need-white-paper-66cd57da8641
 full_text: false

@@ -4,7 +4,7 @@ date: 2026-08-20
 minutes: 2
 series: leadership-and-thinking
 tags: ["Books", "Decision making"]
-description: "The Best Book Recommendation I’ve Ever Received: This book by Hans Rosling was recommended to me by my mentor Mike Hepburn at JPMorgan Chase."
+description: "How Hans Rosling’s Factfulness, recommended by a mentor, upgraded the way I read headlines, data and the world."
 canonical_url: https://medium.com/@abhishekjunnarkar/factfulness-the-thinking-upgrade-i-didnt-know-i-needed-905f670d1a74
 medium_url: https://medium.com/@abhishekjunnarkar/factfulness-the-thinking-upgrade-i-didnt-know-i-needed-905f670d1a74
 full_text: true
@@ -17,7 +17,7 @@ The Best Book Recommendation I’ve Ever Received: This book by Hans Rosling was
 
 > Let’s explore a fact-based worldview and how this book upgraded my mental operating system
 
-This book, according to me, is about realizing that our brains are wired to misunderstand the world.
+This book, according to me, is about realising that our brains are wired to misunderstand the world.
 
 Every day we’re surrounded by dramatic headlines, emotional stories, social media debates, and endless opinions. Over time, they quietly shape how we interpret reality. _Factfulness_ challenged me to pause and ask a simple question:
 
@@ -27,7 +27,7 @@ That single question has changed how I consume information, make decisions, and 
 
 > The main argument is that the world is often much better than we think, while still having serious problems that deserve attention.
 
-_The book introduces ten instincts that frequently distort our judgment. I found myself recognizing almost every one of them in my own thinking._
+_The book introduces ten instincts that frequently distort our judgement. I found myself recognising almost every one of them in my own thinking._
 
 ![](https://miro.medium.com/v2/resize:fit:700/1*w-Meb9TKE6XLzQ8qpUiT7g.jpeg)
 
@@ -42,7 +42,7 @@ _The book introduces ten instincts that frequently distort our judgment. I found
 - Seek multiple perspectives before making decisions.
 - Remember that progress and problems can exist at the same time.
 
-> Perhaps the biggest shift was realizing that **being informed isn’t the same as being accurate**.
+> Perhaps the biggest shift was realising that **being informed isn’t the same as being accurate**.
 
 In a world overflowing with opinions, the ability to think in facts has become a competitive advantage.
 

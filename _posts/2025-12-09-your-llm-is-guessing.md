@@ -4,7 +4,7 @@ date: 2025-12-09
 minutes: 4
 series: trustworthy-ai
 tags: ["LLMs", "Risk"]
-description: "“Everyone in our IT industry loves to debate whether AI is ‘smart,’ but sorry to say, that conversation is dead on arrival."
+description: "Debating whether AI is smart misses the point. What do these models actually understand, and what does that mean for the work we hand them?"
 canonical_url: https://medium.com/@abhishekjunnarkar/do-llms-really-understand-us-e5171c220243
 medium_url: https://medium.com/@abhishekjunnarkar/do-llms-really-understand-us-e5171c220243
 full_text: false
@@ -47,7 +47,7 @@ Models built on the **Transformers** architecture learn patterns in text. They d
 
 But here’s the part most people get wrong:
 
-If they were _only_ “pattern machines,” they wouldn’t be able to reason, generalize, or solve new problems.
+If they were _only_ “pattern machines,” they wouldn’t be able to reason, generalise, or solve new problems.
 
 **LLMs fake understanding extremely well—well enough to be useful—but they don’t “get” concepts the way you do.**
 

@@ -4,7 +4,7 @@ date: 2026-01-30
 minutes: 3
 series: agentic-systems
 tags: ["RAG", "Chunking"]
-description: "Chunking Is The Hidden Architecture Behind Effective AI"
+description: "Chunking is the hidden architecture behind effective retrieval. The main strategies for RAG and agentic systems, and when to use each."
 canonical_url: https://medium.com/@abhishekjunnarkar/chunking-strategies-in-ai-rag-agentic-systems-and-machine-learning-32d29ea2ad43
 medium_url: https://medium.com/@abhishekjunnarkar/chunking-strategies-in-ai-rag-agentic-systems-and-machine-learning-32d29ea2ad43
 full_text: false
@@ -36,6 +36,6 @@ LLMs have context window limitations — they can only process a certain amount 
 
 Agentic AI systems — autonomous agents that can plan, reason, and execute tasks — rely heavily on chunking for several purposes:
 
-**Task Decomposition**: Complex tasks are chunked into smaller, manageable sub-tasks. For example, if an agent needs to “analyze quarterly financial performance,” it might chunk this into: retrieve financial data, calculate key metrics, compare to previous quarters, identify trends, and generate insights.
+**Task Decomposition**: Complex tasks are chunked into smaller, manageable sub-tasks. For example, if an agent needs to “analyse quarterly financial performance,” it might chunk this into: retrieve financial data, calculate key metrics, compare to previous quarters, identify trends, and generate insights.
 
-**Memory Management**: AI agents use chunking to organize their memory systems. Short-term working memory holds current task chunks, while long-term memory stores summarized chunks of past interactions and learned knowledge.
+**Memory Management**: AI agents use chunking to organise their memory systems. Short-term working memory holds current task chunks, while long-term memory stores summarized chunks of past interactions and learned knowledge.

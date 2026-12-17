@@ -1,11 +1,11 @@
 ---
-title: "The dark side of LLMs"
-subtitle: "Limitations and Risks of LLMs - What You as a Practitioner Should Know"
+title: "The Dark Side of LLMs"
+subtitle: "Limitations and risks of LLMs: what every practitioner should know."
 date: 2025-11-23
 minutes: 4
 series: trustworthy-ai
 tags: ["LLMs", "Risk"]
-description: "Limitations and Risks of LLMs - What You as a Practitioner Should Know"
+description: "The limitations and risks of large language models that every practitioner should understand before building on them."
 canonical_url: https://medium.com/@abhishekjunnarkar/limitations-and-risks-of-llms-what-you-as-a-practitioner-should-know-d066a52bcf1a
 medium_url: https://medium.com/@abhishekjunnarkar/limitations-and-risks-of-llms-what-you-as-a-practitioner-should-know-d066a52bcf1a
 full_text: false

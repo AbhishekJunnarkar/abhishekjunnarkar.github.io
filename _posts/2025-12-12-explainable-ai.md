@@ -1,11 +1,11 @@
 ---
-title: "What is explainable AI, and why does it matter?"
-subtitle: "What if the models answer is correct, but reasoning isn’t?"
+title: "What Is Explainable AI, and Why Does It Matter?"
+subtitle: "What if the model’s answer is correct, but its reasoning isn’t?"
 date: 2025-12-12
 minutes: 4
 series: trustworthy-ai
 tags: ["Explainability", "Financial services"]
-description: "What if the models answer is correct, but reasoning isn’t?"
+description: "What if the model’s answer is correct but its reasoning is not? Why regulated businesses such as banks must understand how their AI decides."
 canonical_url: https://medium.com/@abhishekjunnarkar/explainable-ai-all-i-learned-and-you-need-to-know-is-here-8f21224f29c7
 medium_url: https://medium.com/@abhishekjunnarkar/explainable-ai-all-i-learned-and-you-need-to-know-is-here-8f21224f29c7
 full_text: false
@@ -39,7 +39,7 @@ So they might land on the right answer by:
 
 A loan-approval AI might correctly approve a customer…
 
-…but not because it analyzed income stability, credit history, or repayment patterns.
+…but not because it analysed income stability, credit history, or repayment patterns.
 
 Instead, it may have latched onto a **completely irrelevant pattern**, like-
 

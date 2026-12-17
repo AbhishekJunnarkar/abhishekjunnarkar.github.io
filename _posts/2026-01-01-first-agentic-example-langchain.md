@@ -1,11 +1,11 @@
 ---
-title: "How I built my First Agentic Example using Langchain Tools, ChatOpenAI, PromptTemplate and Agents"
-subtitle: "Understood how the agent decides if it should use the tool or not"
+title: "How I Built My First Agent with LangChain Tools"
+subtitle: "How an agent decides whether to use a tool or answer directly."
 date: 2026-01-01
 minutes: 5
 series: agentic-systems
 tags: ["LangChain", "Tools", "Python"]
-description: "Understood how the agent decides if it should use the tool or not"
+description: "The smallest example that shows how an agent decides whether to answer directly or call a tool, built with LangChain and ChatOpenAI."
 canonical_url: https://medium.com/@abhishekjunnarkar/how-i-built-my-first-agentic-example-using-langchain-tools-chatopenai-prompttemplate-and-agents-c8534935752b
 medium_url: https://medium.com/@abhishekjunnarkar/how-i-built-my-first-agentic-example-using-langchain-tools-chatopenai-prompttemplate-and-agents-c8534935752b
 full_text: false

@@ -1,11 +1,11 @@
 ---
-title: "MCP Architecture Decisions"
-subtitle: "I’ve been asked recently about MCP architecture decisions"
+title: "MCP Architecture Decisions: One Server or Many?"
+subtitle: "One giant server or several small ones? Why I start modular."
 date: 2026-07-12
 minutes: 1
 series: agentic-systems
 tags: ["MCP", "Architecture"]
-description: "I’ve been asked recently about MCP architecture decisions"
+description: "Should you build one MCP server that connects to everything, or several small ones? Why I start modular, and when that changes."
 canonical_url: https://medium.com/@abhishekjunnarkar/mcp-architecture-decisions-efa3b0b175fb
 medium_url: https://medium.com/@abhishekjunnarkar/mcp-architecture-decisions-efa3b0b175fb
 full_text: false
@@ -24,9 +24,9 @@ Photo by [Vlado Paunovic](https://unsplash.com/@vlado?utm_source=medium&utm_medi
 
 A single MCP server sounds attractive in the beginning. One deployment, one endpoint, one place to manage everything.
 
-But architecture decisions shouldn’t optimize for today’s complexity.
+But architecture decisions shouldn’t optimise for today’s complexity.
 
-They should optimize for tomorrow’s scale.
+They should optimise for tomorrow’s scale.
 
 As systems grow, monolithic integration layers become bottlenecks.
 
