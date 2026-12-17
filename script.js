@@ -1,6 +1,5 @@
 // simple scroll animation placeholder
 
-console.log("abhishek.ai loaded")
 
 document.querySelectorAll(".toggle-btn").forEach(btn => {
   btn.addEventListener("click", () => {
@@ -14,12 +13,8 @@ document.querySelectorAll(".toggle-btn").forEach(btn => {
 
 let articles = [
   {
-    title: "Designing Enterprise RAG Systems",
-    link: "https://medium.com/"
-  },
-  {
-    title: "Agentic AI in Financial Services",
-    link: "https://medium.com/"
+    title: "Articles on agentic AI, MCP and enterprise architecture",
+    link: "https://medium.com/@abhishekjunnarkar"
   }
 ];
 
@@ -31,37 +26,32 @@ function renderArticles() {
     const div = document.createElement("div");
     div.className = "article-card";
 
-    div.innerHTML = `
-      <div class="article-title">${article.title}</div>
-      <a href="${article.link}" target="_blank" class="article-link">Read →</a>
-    `;
+    const title = document.createElement("div");
+    title.className = "article-title";
+    title.textContent = article.title;
 
+    const link = document.createElement("a");
+    link.href = article.link;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.className = "article-link";
+    link.textContent = "Read →";
+
+    div.append(title, link);
     container.appendChild(div);
   });
 }
 
-function addArticle() {
-  const title = document.getElementById("title").value;
-  const link = document.getElementById("link").value;
-
-  if (!title || !link) return;
-
-  articles.unshift({ title, link });
-  renderArticles();
-
-  document.getElementById("title").value = "";
-  document.getElementById("link").value = "";
-}
-
 renderArticles();
-
 
 fetch("https://api.rss2json.com/v1/api.json?rss_url=https://medium.com/feed/@abhishekjunnarkar")
   .then(res => res.json())
   .then(data => {
-    articles = data.items.map(item => ({
+    if (!data.items || !data.items.length) return;
+    articles = data.items.slice(0, 6).map(item => ({
       title: item.title,
       link: item.link
     }));
     renderArticles();
-  });
+  })
+  .catch(() => {});
