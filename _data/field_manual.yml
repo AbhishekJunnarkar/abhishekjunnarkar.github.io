@@ -156,11 +156,6 @@
       title: "Agentic use cases in finance, support and HR"
       module: "M19"
       summary: "Where agents earn their keep in finance, customer support and HR, and where a simpler automation is the better answer. Each case comes with the controls a regulated setting needs."
-    - slug: ai-accelerated-remediation
-      section: "Applications"
-      title: "Closing the patch gap: skills and plugins for AI-speed remediation"
-      star: true
-      published: true
     - slug: agentic-capstone
       section: "Applications"
       title: "Capstone write-up"
