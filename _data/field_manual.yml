@@ -73,6 +73,10 @@
     - slug: ai-guardrails
       title: "Guardrails, prompt injection and PII redaction"
       summary: "Layered defences around a model: input checks for prompt injection, output checks for leaks and policy breaches, and redaction of PII and secrets. No single layer is enough on its own."
+    - slug: ctem-ai-remediation
+      title: "CTEM, risk-based prioritisation and AI-accelerated remediation"
+      star: true
+      published: true
     - slug: togaf-in-practice
       title: "TOGAF in practice: ADM, viewpoints and ADRs"
       summary: "The parts of TOGAF that pay off in real work: the ADM as a thinking loop, viewpoints for different stakeholders, and architecture decision records that explain why, not just what."
