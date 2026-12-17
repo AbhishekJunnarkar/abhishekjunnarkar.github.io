@@ -1,2 +1,7 @@
 /venv/
 .idea
+_site/
+.jekyll-cache/
+.sass-cache/
+Gemfile.lock
+vendor/

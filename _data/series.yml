@@ -1,0 +1,71 @@
+# Story series ("field notes"). Each series has a layered map: one row per
+# layer, each listing story slugs (file name without the date). The map
+# renders as an architecture diagram on the series page.
+- slug: agentic-systems
+  name: Agentic Systems
+  short: Agentic
+  blurb: How agents plan, retrieve, call tools and coordinate, from a first LangChain loop to modular MCP servers.
+  layers:
+    - name: Foundations
+      note: How the agent loop really works
+      stories: [first-agentic-example-langchain, langchain-zero-shot-react-agent-types, hidden-machinery-behind-agentic-ai]
+    - name: Reasoning and planning
+      note: Breaking goals into steps that can be checked
+      stories: [evolution-of-agentic-ai, task-decomposition-reliable-agentic-systems]
+    - name: Knowledge and retrieval
+      note: Grounding answers in real data
+      stories: [chunking-strategies-rag-agentic, rag-vs-agents-with-tools]
+    - name: Tools and protocols
+      note: Giving agents safe hands
+      stories: [mcp-architecture-decisions]
+    - name: Coordination and learning
+      note: Many agents, and agents that improve
+      stories: [multi-agent-content-workflow-crewai, learning-and-adaptation-in-ai-agents]
+
+- slug: trustworthy-ai
+  name: AI Governance and Trust
+  short: Governance
+  blurb: What a model is really doing, where it fails, and how to evaluate and explain it before a regulated business depends on it.
+  layers:
+    - name: Model behaviour
+      note: What is under the hood
+      stories: [attention-is-all-you-need, your-llm-is-guessing, dark-side-of-llms]
+    - name: Contracts
+      note: Stable inputs and outputs
+      stories: [prompt-formatting-response-parsing]
+    - name: Explainability
+      note: Why did it decide that?
+      stories: [explainable-ai]
+    - name: Evaluation and value
+      note: Proving it works, and that it matters
+      stories: [ground-truth-evaluating-agentic-ai, measuring-enterprise-ai-success]
+
+- slug: builders-notebook
+  name: Builder's Notebook
+  short: Builder
+  blurb: Hands-on notes from shipping, covering cloud cost trade-offs, migrations, models, tooling and the code underneath.
+  layers:
+    - name: Code craft
+      note: Patterns worth knowing cold
+      stories: [python-cheat-sheet, string-patterns]
+    - name: Models
+      note: Running models with little ceremony
+      stories: [hugging-face-pipeline]
+    - name: Cloud and cost
+      note: Build, buy or rent
+      stories: [24gb-gpu-vs-aws-sagemaker, generative-ai-schema-conversion]
+    - name: AI tooling
+      note: Picking the right assistant mode
+      stories: [claude-chat-code-cowork-projects-skills]
+
+- slug: leadership-and-thinking
+  name: Leadership and Thinking
+  short: Leadership
+  blurb: Strategy, decision making and the habits behind long programmes, including lessons from case studies and books.
+  layers:
+    - name: Thinking tools
+      note: Seeing the world as it is
+      stories: [factfulness-thinking-upgrade, strategic-sensemaking, build-systems-not-wishes-atomic-habits]
+    - name: Strategy
+      note: Deciding what is worth building
+      stories: [ai-engineering-leader-business-strategist, maersk-blockchain-trust]

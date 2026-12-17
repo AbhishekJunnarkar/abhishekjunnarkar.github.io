@@ -1,0 +1,21 @@
+---
+layout: base
+scripts: true
+---
+{%- assign s = site.data.series | where: "slug", page.series | first -%}
+{%- assign posts = site.posts | where: "series", page.series -%}
+<section class="st-hero">
+  <a class="st-kicker" href="{{ '/stories/' | relative_url }}">Stories · Series</a>
+  <h1>{{ s.name }}</h1>
+  <p class="st-lede">{{ s.blurb }}</p>
+  <p class="st-meta">{{ posts.size }} stories · read top to bottom, from foundations up</p>
+</section>
+<section class="st-section">
+  {% include series-map.html series=s %}
+</section>
+<section class="st-section">
+  <h2 class="st-h2">All {{ s.name }} stories</h2>
+  <div class="st-grid">
+    {% for p in posts %}{% include story-card.html post=p %}{% endfor %}
+  </div>
+</section>
