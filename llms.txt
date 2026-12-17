@@ -12,7 +12,7 @@ This site has a portfolio page and a stories section. Each story page is plain H
 
 - [Portfolio]({{ site.url }}/): selected work, experience, skills and CV
 - [Stories]({{ site.url }}/stories/): all stories, filterable by series and tag
-- [RSS feed]({{ site.url }}/feed.xml)
+- [RSS feed]({{ site.url }}/feed.xml) (Atom XML; a human-readable subscribe page is at {{ site.url }}/stories/subscribe/)
 {% for s in site.data.series %}
 ## {{ s.name }}
 

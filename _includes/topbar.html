@@ -2,8 +2,8 @@
   <a class="st-brand" href="{{ '/' | relative_url }}"><img src="{{ '/images/profile.png' | relative_url }}" alt="" width="34" height="34"><b>Abhishek Junnarkar</b></a>
   <nav class="st-nav" aria-label="Main">
     <a href="{{ '/#work' | relative_url }}">Work</a>
-    <a href="{{ '/stories/' | relative_url }}"{% if page.url contains '/stories/' %} aria-current="page"{% endif %}>Stories</a>
+    <a href="{{ '/stories/' | relative_url }}"{% if page.url contains '/stories/' and page.url != '/stories/subscribe/' %} aria-current="page"{% endif %}>Stories</a>
     <a href="{{ '/#about' | relative_url }}">About</a>
-    <a href="{{ '/feed.xml' | relative_url }}" class="st-rss" aria-label="RSS feed">RSS</a>
+    <a href="{{ '/stories/subscribe/' | relative_url }}" class="st-rss"{% if page.url == '/stories/subscribe/' %} aria-current="page"{% endif %}>RSS</a>
   </nav>
 </header>
