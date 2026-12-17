@@ -147,7 +147,10 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #2f5f
   .st-main{padding:0 20px}
   .st-top{margin:10px 10px 0;top:10px}
   .st-brand b{display:none}
-  .st-nav a{padding:8px 10px;font-size:13.5px}
+  .st-nav{min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .st-nav::-webkit-scrollbar{display:none}
+  .st-nav a{padding:8px 10px;font-size:13.5px;white-space:nowrap;flex:none}
+  .st-brand{flex:none}
   .st-hero{padding-top:56px}
   .st-head{padding-top:48px}
   .st-prose{font-size:17px}
@@ -243,3 +246,35 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #2f5f
 .st-feeditem .st-meta{white-space:nowrap}
 .st-readers{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 .st-readers .st-chip{text-decoration:none}
+
+/* Speaking page */
+.sp-stats{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:30px;max-width:860px}
+.sp-stats li{background:var(--glass);border:1px solid var(--glass-border);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow)}
+.sp-stats b{display:block;font-size:26px;font-weight:420;letter-spacing:-0.03em;color:var(--ink)}
+.sp-stats span{font-size:13px;color:var(--muted2);line-height:1.4}
+.sp-photos{display:grid;grid-template-columns:1.45fr 1fr;gap:18px;align-items:start}
+.sp-photos figure{border-radius:22px;overflow:hidden;background:var(--glass);border:1px solid var(--glass-border);box-shadow:var(--shadow)}
+.sp-photos img{display:block;width:100%;height:auto}
+.sp-photos figcaption{font-size:13px;color:var(--muted2);padding:10px 16px 12px}
+.sp-topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.sp-topic{background:var(--glass);border:1px solid var(--glass-border);border-radius:20px;padding:20px 22px;box-shadow:var(--shadow)}
+.sp-topic h3{font-size:17px;font-weight:560;letter-spacing:-0.015em;margin-bottom:6px}
+.sp-topic p{font-size:14.5px;color:var(--muted2);line-height:1.6}
+.sp-formats{margin-top:18px;font-size:15px;color:var(--muted2)}
+.sp-formats b{color:var(--ink);font-weight:560}
+.sp-talks{list-style:none;max-width:860px;border-top:1px solid var(--line)}
+.sp-talks li{display:grid;grid-template-columns:90px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.sp-talks time{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);padding-top:3px}
+.sp-talks b{display:block;font-size:16.5px;font-weight:540;letter-spacing:-0.01em}
+.sp-talks span{display:block;font-size:14.5px;color:var(--muted2)}
+.sp-quote{max-width:860px;margin-top:28px;padding:22px 26px;border-left:3px solid var(--accent);background:var(--glass);border-radius:0 18px 18px 0}
+.sp-quote p{font-size:20px;font-weight:350;letter-spacing:-0.015em;line-height:1.45}
+.sp-quote cite{display:block;margin-top:8px;font-style:normal;font-size:13px;color:var(--muted2)}
+.sp-text{max-width:760px;font-size:16.5px;color:var(--muted2)}
+.sp-text a{color:var(--accent)}
+.sp-invite .st-btn{margin-top:18px}
+@media (max-width:760px){
+  .sp-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sp-photos{grid-template-columns:1fr}
+  .sp-talks li{grid-template-columns:1fr;gap:2px}
+}
