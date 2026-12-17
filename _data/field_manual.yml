@@ -1,0 +1,87 @@
+# The Architect's Field Manual: the planned index.
+# Each group is a shelf on /field-manual/. A topic with `published: true`
+# must have a matching file in _field_manual/<slug>.md; the rest show as
+# "coming soon".
+#
+# mode (for published pages only, and shown on the page):
+#   practice  = the "Where I used it" section is from real, verified work
+#   approach  = no first-hand experience yet, so the section is
+#               "How I'd approach it". Never upgrade a page to practice
+#               without a real example.
+- slug: field-manual
+  name: Field Manual
+  blurb: Architecture concepts, each one tied to a system I designed or shipped.
+  topics:
+    - { slug: circuit-breakers, title: "Circuit breakers and graceful degradation", published: true }
+    - { slug: cdc-database-migration, title: "CDC and zero-downtime database migration", published: true }
+    - { slug: rate-limiting, title: "Rate limiting, retries and back-pressure" }
+    - { slug: domain-driven-design, title: "Domain-driven design and service boundaries" }
+    - { slug: cqrs-event-sourcing, title: "CQRS and event sourcing" }
+    - { slug: event-driven-architecture, title: "Event-driven processing at volume" }
+    - { slug: api-first-and-middleware, title: "API-first design, REST and middleware" }
+    - { slug: workflow-engines, title: "Workflow and rules engines: Camunda, Drools, Step Functions" }
+    - { slug: containers-and-kubernetes, title: "Docker, Kubernetes, ECS and EKS" }
+    - { slug: databases, title: "Databases: relational, NoSQL and vector" }
+    - { slug: terraform-at-scale, title: "Terraform at scale: golden paths and policy as code" }
+    - { slug: internal-developer-platforms, title: "Internal developer platforms" }
+    - { slug: multi-region-active-active, title: "Multi-region active-active and disaster recovery" }
+    - { slug: observability, title: "Observability for platforms and AI services" }
+    - { slug: agent-loops-and-orchestration, title: "Agent loops, tool calling and multi-agent orchestration" }
+    - { slug: mcp-internals, title: "MCP internals: discovery, tools, prompts and transports" }
+    - { slug: rag-retrieval, title: "RAG: chunking, embeddings and retrieval tuning" }
+    - { slug: rag-vs-fine-tuning, title: "RAG, fine-tuning or prompting" }
+    - { slug: llm-evaluation, title: "Evaluating LLM and agent behaviour" }
+    - { slug: ai-guardrails, title: "Guardrails, prompt injection and PII redaction" }
+    - { slug: ai-governance-regulated, title: "AI governance in regulated financial services" }
+    - { slug: togaf-in-practice, title: "TOGAF in practice: ADM, viewpoints and ADRs" }
+    - { slug: build-vs-buy, title: "Build vs buy and the business case" }
+
+- slug: patterns-in-practice
+  name: Patterns in Practice
+  blurb: Object-oriented design, principles and patterns, shown in Python and Java side by side.
+  topics:
+    - { slug: oop-python-vs-java, title: "OOP in Python and Java" }
+    - { slug: solid-principles, title: "SOLID and the design principles that matter" }
+    - { slug: creational-patterns, title: "Creational patterns" }
+    - { slug: structural-patterns, title: "Structural patterns" }
+    - { slug: behavioural-patterns, title: "Behavioural patterns" }
+    - { slug: python-idioms, title: "Python idioms for production code" }
+    - { slug: java-spring-idioms, title: "Java and Spring Boot idioms" }
+    - { slug: test-driven-development, title: "Test-driven development" }
+
+- slug: builders-gym
+  name: Builder's Gym
+  blurb: Coding patterns explained once each, with my own solutions and complexity notes.
+  topics:
+    - { slug: complexity, title: "Time and space complexity, in practice" }
+    - { slug: binary-search, title: "Binary search and its variants" }
+    - { slug: sliding-window, title: "Sliding window" }
+    - { slug: two-pointers, title: "Two pointers" }
+    - { slug: hashing-and-counting, title: "Hash maps and frequency counting" }
+    - { slug: stacks-and-queues, title: "Stacks, queues and monotonic stacks" }
+    - { slug: trees-and-graphs, title: "Trees and graphs: BFS and DFS" }
+    - { slug: heaps-top-k, title: "Heaps and top-K" }
+    - { slug: intervals, title: "Intervals and sweep line" }
+    - { slug: dynamic-programming, title: "Dynamic programming" }
+    - { slug: backtracking, title: "Backtracking" }
+    - { slug: pattern-catalogue, title: "The pattern catalogue: 50 problems, one line each" }
+
+- slug: design-reviews
+  name: Design Reviews
+  blurb: Systems written up as design reviews, from requirements and scale to bottlenecks.
+  topics:
+    - { slug: mcp-server-design, title: "An MCP server for an infrastructure-as-code platform", published: true }
+    - { slug: database-migration-platform, title: "A self-service database migration platform" }
+    - { slug: document-processing-pipeline, title: "An event-driven document processing pipeline" }
+    - { slug: policy-rag-assistant, title: "A grounded policy assistant with RAG" }
+    - { slug: agentic-engineering-platform, title: "An intent-driven agentic engineering platform" }
+    - { slug: rate-limiter, title: "A distributed rate limiter" }
+    - { slug: unique-id-generator, title: "A unique ID generator" }
+    - { slug: url-shortener, title: "A URL shortener" }
+    - { slug: key-value-store, title: "A distributed key-value store and cache" }
+    - { slug: notification-system, title: "A notification system" }
+    - { slug: news-feed, title: "A news feed" }
+    - { slug: chat-system, title: "A chat system" }
+    - { slug: search-autocomplete, title: "Search autocomplete" }
+    - { slug: web-crawler, title: "A web crawler" }
+    - { slug: payment-system, title: "A payment system" }

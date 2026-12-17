@@ -1,0 +1,70 @@
+---
+layout: base
+title: The Architect's Field Manual
+description: Field notes on the patterns behind enterprise systems, from circuit breakers and CDC migrations to MCP servers, each tied to real systems I designed and built.
+permalink: /field-manual/
+---
+{%- assign total = 0 -%}{%- assign done = 0 -%}
+{%- for g in site.data.field_manual -%}
+{%- assign total = total | plus: g.topics.size -%}
+{%- assign pub = g.topics | where: "published", true -%}
+{%- assign done = done | plus: pub.size -%}
+{%- endfor -%}
+<section class="st-hero">
+  <span class="st-kicker">The Architect's Field Manual</span>
+  <h1>Field notes on the patterns behind enterprise systems</h1>
+  <p class="st-lede">The concepts I reach for when designing platforms, AI services and migrations, each written up the same way: the idea in plain words, where I used it, the trade-offs I'd defend and the questions I ask in a design review.</p>
+  <p class="st-meta">{{ done }} of {{ total }} notes written · new notes added as I write them</p>
+</section>
+
+<section class="st-section" aria-labelledby="anatomy-h">
+  <h2 class="st-h2" id="anatomy-h">How every note is built</h2>
+  <ol class="fm-anatomy">
+    <li><b>Concept</b><span>The core idea in plain words, without the textbook padding.</span></li>
+    <li><b>Diagram</b><span>One sketch of the moving parts.</span></li>
+    <li><b>Where I used it</b><span>A real system I designed or built. Where I haven't used it yet, this part is called <em>How I'd approach it</em> instead.</span></li>
+    <li><b>Trade-offs I'd defend</b><span>The judgement calls, and what I'd give up for what.</span></li>
+    <li><b>Questions</b><span>Five questions I ask in a design review, each with a short answer.</span></li>
+  </ol>
+</section>
+
+{%- assign written = site.field_manual | sort: "updated" | reverse -%}
+{% if written.size > 0 %}
+<section class="st-section" aria-labelledby="new-h">
+  <h2 class="st-h2" id="new-h">Latest notes</h2>
+  <div class="fm-cards">
+    {% for n in written %}{% include field-note-card.html note=n %}{% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="st-section" aria-labelledby="shelves-h">
+  <h2 class="st-h2" id="shelves-h">The shelves</h2>
+  <div class="fm-shelves">
+    {%- for g in site.data.field_manual %}
+    {%- assign pub = g.topics | where: "published", true -%}
+    <section class="fm-shelf" id="{{ g.slug }}" aria-labelledby="{{ g.slug }}-h">
+      <header class="fm-shelf-head">
+        <h3 id="{{ g.slug }}-h">{{ g.name }}</h3>
+        <span class="fm-count">{{ pub.size }} / {{ g.topics.size }}</span>
+      </header>
+      <p class="fm-shelf-blurb">{{ g.blurb }}</p>
+      <span class="fm-bar" aria-hidden="true"><i style="width:{{ pub.size | times: 100 | divided_by: g.topics.size }}%"></i></span>
+      <ul class="fm-topics">
+        {%- for t in g.topics %}
+        {%- assign doc = site.field_manual | where: "slug", t.slug | first -%}
+        {%- if t.published and doc %}
+        <li><a class="fm-topic is-live" href="{{ doc.url | relative_url }}">{{ t.title }}</a></li>
+        {%- else %}
+        <li><span class="fm-topic">{{ t.title }}<em>Coming soon</em></span></li>
+        {%- endif %}
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="st-section">
+  <p class="fm-note">These are my own notes and views. Internal names, client details and code stay out of them.</p>
+</section>

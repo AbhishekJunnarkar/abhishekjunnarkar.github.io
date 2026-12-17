@@ -84,3 +84,41 @@ bundle exec jekyll serve
 ```
 
 Then open http://localhost:4000.
+
+## The Architect's Field Manual
+
+The Field Manual at `/field-manual/` is a set of field notes, one per
+concept. Its planned index lives in `_data/field_manual.yml`, grouped into
+four shelves (Field Manual, Patterns in Practice, Builder's Gym, Design
+Reviews). A topic without a page shows as "coming soon".
+
+To publish a note:
+
+1. Add `_field_manual/<slug>.md`, where the slug matches the index.
+2. Set `published: true` on that topic in `_data/field_manual.yml`.
+
+```markdown
+---
+title: "Circuit breakers and graceful degradation"
+subtitle: "One line under the title"
+description: "One or two sentences for cards, search and link previews."
+shelf: field-manual        # field-manual | patterns-in-practice | builders-gym | design-reviews
+mode: practice             # practice = real, verified work; approach = not used yet
+updated: 2026-12-17
+related_stories: [mcp-architecture-decisions]   # optional story slugs
+---
+
+## Concept {#concept}
+## Diagram {#diagram}            (an inline <figure class="fm-figure"> with an SVG)
+## Where I used it {#practice}   (mode: practice)
+## How I'd approach it {#approach}  (mode: approach)
+## Trade-offs I'd defend {#tradeoffs}
+## Questions I'd ask in a design review {#questions}
+```
+
+Each question is a `<details class="fm-q"><summary>Question</summary><div><p>Answer</p></div></details>` block, five per note.
+
+Rules: "Where I used it" holds only facts from the profile source of truth.
+If there is no real example, the page is `mode: approach` and the section is
+"How I'd approach it". No internal system names, ticket numbers, internal
+URLs or code.
