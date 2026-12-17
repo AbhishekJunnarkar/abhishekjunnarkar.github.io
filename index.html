@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261217b">
+<link rel="stylesheet" href="styles.css?v=20261217c">
 <link rel="alternate" type="application/atom+xml" title="Stories by Abhishek Junnarkar" href="/feed.xml">
 <script>
 (function(){var d=document.documentElement;
@@ -396,25 +396,42 @@
   <div class="about-links"><a href="stories/">All stories and series</a><a href="field-manual/">The Architect's Field Manual</a><a href="speaking/">Speaking and talks</a><a href="stories/subscribe/">Follow by RSS</a></div>
 </section>
 
-<section id="moments" class="section moments">
-    <h2>Moments</h2>
-    <div class="moments-grid">
-        <figure class="m-wide">
-            <img src="images/moments/talk-live-demo.jpg" alt="Abhishek presenting a live demo to a room of engineers" loading="lazy" width="1400" height="957">
-            <figcaption>Live demo for engineers at an internal tech community event, Hyderabad</figcaption>
-        </figure>
-        <figure>
-            <img src="images/moments/talk-mcp-server.jpg" alt="Abhishek presenting a slide titled Part 2: TFE MCP Server" loading="lazy" width="945" height="798">
-            <figcaption>Walking engineers through the Terraform Enterprise MCP server</figcaption>
-        </figure>
-        <figure>
-            <img src="images/moments/award-certificates.jpg" alt="Three Avenues to celebrate excellence award certificates" loading="lazy" width="1400" height="1050">
-            <figcaption>Three Annual 2026 excellence awards: Tech &amp; AI Innovation, Client Impact and Operational Excellence</figcaption>
-        </figure>
-        <figure>
-            <img src="images/moments/football-trophy.jpg" alt="Abhishek holding the inter-LoB football runners-up trophy" loading="lazy" width="710" height="930">
-            <figcaption>Runners-up, inter-LoB football tournament, Hyderabad 2026</figcaption>
-        </figure>
+<section id="moments" class="section moments" aria-roledescription="carousel" aria-label="Moments">
+    <div class="reel-head">
+        <h2>Moments</h2>
+        <div class="reel-controls">
+            <span class="reel-count" aria-live="polite"><b id="reel-now">1</b> / <span id="reel-total">4</span></span>
+            <button type="button" class="reel-btn" data-dir="-1" aria-label="Previous moment">&#8592;</button>
+            <button type="button" class="reel-btn" data-dir="1" aria-label="Next moment">&#8594;</button>
+        </div>
+    </div>
+    <div class="reel" tabindex="0" aria-label="Swipe or use arrow keys to move through moments">
+        <ol class="reel-track">
+            <li class="frame">
+                <figure>
+                    <div class="frame-img"><img src="images/moments/talk-live-demo.jpg" alt="Abhishek presenting a live demo to a room of engineers" loading="lazy" width="1400" height="957"></div>
+                    <figcaption><span class="frame-no">01</span>Live demo for engineers, Hyderabad tech community event</figcaption>
+                </figure>
+            </li>
+            <li class="frame">
+                <figure>
+                    <div class="frame-img"><img src="images/moments/talk-mcp-server.jpg" alt="Abhishek presenting a slide titled Part 2: TFE MCP Server" loading="lazy" width="945" height="798"></div>
+                    <figcaption><span class="frame-no">02</span>Walking engineers through the Terraform Enterprise MCP server</figcaption>
+                </figure>
+            </li>
+            <li class="frame">
+                <figure>
+                    <div class="frame-img"><img src="images/moments/award-certificates.jpg" alt="Three Avenues to celebrate excellence award certificates" loading="lazy" width="1400" height="1050"></div>
+                    <figcaption><span class="frame-no">03</span>Three Annual 2026 excellence awards: innovation, client impact, operations</figcaption>
+                </figure>
+            </li>
+            <li class="frame">
+                <figure>
+                    <div class="frame-img"><img src="images/moments/football-trophy.jpg" alt="Abhishek holding the inter-LoB football runners-up trophy" loading="lazy" width="710" height="930" style="object-position:50% 30%"></div>
+                    <figcaption><span class="frame-no">04</span>Runners-up, inter-LoB football tournament, Hyderabad 2026</figcaption>
+                </figure>
+            </li>
+        </ol>
     </div>
 </section>
 
@@ -457,7 +474,7 @@
   <p>© 2026 Abhishek Junnarkar · Enterprise AI Architect</p>
 </footer>
 
-<script src="script.js?v=20261217b"></script>
+<script src="script.js?v=20261217c"></script>
 <script>
 (function(){
   var d=document.documentElement; if(!d.classList.contains('pre')) return;
