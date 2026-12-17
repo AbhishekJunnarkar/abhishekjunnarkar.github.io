@@ -260,3 +260,11 @@ footer{text-align:center;padding:48px 24px 64px;font-size:13px;color:var(--muted
   .section h2{font-size:34px}
   .cards,.skills-grid{grid-template-columns:1fr}
 }
+
+/* CV section */
+.cv-meta{color:var(--muted,#5b6b84);font-size:15px;margin-top:-24px}
+.cv .about-links{margin-top:20px}
+.cv-frame{display:block;width:100%;height:min(1100px,90vh);margin-top:32px;border-radius:24px;
+  border:1px solid var(--glass-border);background:var(--glass);box-shadow:0 12px 30px rgba(28,52,92,.06)}
+.cv-frame p{padding:28px}
+@media (max-width:640px){.cv-frame{height:70vh}}
