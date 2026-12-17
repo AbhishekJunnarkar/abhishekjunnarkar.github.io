@@ -409,3 +409,15 @@ footer {
   border-radius: 6px;
   cursor: pointer;
 }
+/* ── LIGHT THEME FIXES (Dec 2026) ── */
+.section h2 { color:#111827; }
+.stat-n { color:#111827; }
+.hero { max-width:1140px; }
+.hero-content { display:flex; align-items:center; justify-content:space-between; gap:56px; }
+.hero-text-block { flex:1; }
+.hero-image img { width:240px; height:240px; object-fit:cover; border-radius:50%; display:block; }
+.card a { color:#A5B4FC; }
+@media (max-width:768px) {
+  .hero-content { flex-direction:column-reverse; align-items:flex-start; gap:32px; }
+  .hero-image img { width:160px; height:160px; }
+}
