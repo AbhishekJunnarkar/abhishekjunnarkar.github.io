@@ -3,6 +3,7 @@
   <nav class="st-nav" aria-label="Main">
     <a href="{{ '/#work' | relative_url }}">Work</a>
     <a href="{{ '/stories/' | relative_url }}"{% if page.url contains '/stories/' %} aria-current="page"{% endif %}>Stories</a>
+    <a href="{{ '/field-manual/' | relative_url }}"{% if page.url contains '/field-manual/' %} aria-current="page"{% endif %}>Field Manual</a>
     <a href="{{ '/#about' | relative_url }}">About</a>
     <a href="{{ '/feed.xml' | relative_url }}" class="st-rss" aria-label="RSS feed">RSS</a>
   </nav>

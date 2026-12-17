@@ -84,3 +84,62 @@ bundle exec jekyll serve
 ```
 
 Then open http://localhost:4000.
+
+## The Architect's Field Manual
+
+The Field Manual at `/field-manual/` is a set of field notes, one per
+concept, in two tracks:
+
+- **Architecture and engineering:** Field Manual, Agentic Systems Lab (from
+  the IITM Pravartak Agentic AI and Applications programme), Patterns in
+  Practice, Builder's Gym and Design Reviews.
+- **AI leadership:** AI Leadership Playbook (from the IITM Pravartak Future
+  CTAIO programme, plus the agentic course's ethics and governance module).
+
+The index lives in `_data/field_manual.yml`. Every topic has a 2-3 line
+`summary`, shown on the hub until the full note exists, so nothing ever
+looks empty. Never write "coming soon". ★ (`star: true`) marks topics where
+the note pairs the theory with verified work of my own.
+
+### Adding a note from a course module (the usual way)
+
+1. When you finish a module, tell Claude which topic it covers and paste
+   your notes, slides or a voice-note summary of what you learned.
+2. Claude writes `_field_manual/<slug>.md` in your own words: the concept
+   from the module, a diagram, then "Where I used it" (only for ★ topics,
+   only with verified facts) or "How I'd approach it", trade-offs and five
+   questions. It adds `source:` with the programme name.
+3. Claude sets `published: true` on the topic and opens a pull request.
+   Merge it and the summary on the hub becomes a link to the full note.
+
+To publish a note:
+
+1. Add `_field_manual/<slug>.md`, where the slug matches the index.
+2. Set `published: true` on that topic in `_data/field_manual.yml`.
+
+```markdown
+---
+title: "Circuit breakers and graceful degradation"
+subtitle: "One line under the title"
+description: "One or two sentences for cards, search and link previews."
+shelf: field-manual        # any shelf slug from _data/field_manual.yml
+mode: practice             # practice = real, verified work; approach = not used yet
+updated: 2026-12-17
+source: "IITM Pravartak Future Chief Technology and AI Officer Programme"  # optional, for course notes
+related_stories: [mcp-architecture-decisions]   # optional story slugs
+---
+
+## Concept {#concept}
+## Diagram {#diagram}            (an inline <figure class="fm-figure"> with an SVG)
+## Where I used it {#practice}   (mode: practice)
+## How I'd approach it {#approach}  (mode: approach)
+## Trade-offs I'd defend {#tradeoffs}
+## Questions I'd ask in a design review {#questions}
+```
+
+Each question is a `<details class="fm-q"><summary>Question</summary><div><p>Answer</p></div></details>` block, five per note.
+
+Rules: "Where I used it" holds only facts from the profile source of truth.
+If there is no real example, the page is `mode: approach` and the section is
+"How I'd approach it". No internal system names, ticket numbers, internal
+URLs or code.

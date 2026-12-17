@@ -34,10 +34,19 @@ feed:
   path: feed.xml
   posts_limit: 50
 
+collections:
+  field_manual:
+    output: true
+    permalink: /field-manual/:name/
+
 defaults:
   - scope: { path: "", type: posts }
     values:
       layout: story
+  - scope: { path: "", type: field_manual }
+    values:
+      layout: field-note
+      scripts: false
 
 exclude:
   - README.md
