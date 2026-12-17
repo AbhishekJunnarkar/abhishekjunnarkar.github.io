@@ -13,8 +13,8 @@ permalink: /field-manual/
 <section class="st-hero">
   <span class="st-kicker">The Architect's Field Manual</span>
   <h1>Field notes on the patterns behind enterprise systems</h1>
-  <p class="st-lede">The concepts I reach for when designing platforms, AI services and migrations, each written up the same way: the idea in plain words, where I used it, the trade-offs I'd defend and the questions I ask in a design review.</p>
-  <p class="st-meta">{{ done }} of {{ total }} notes written · new notes added as I write them</p>
+  <p class="st-lede">The concepts I reach for when designing platforms, AI services and migrations, and when leading teams through AI adoption. Each is written up the same way: the idea in plain words, where I used it, the trade-offs I'd defend and the questions I ask in a review. It's a living set of notes that grows as I build and learn.</p>
+  <p class="st-meta">{{ total }} topics across two tracks · {{ done }} written up as full field notes</p>
 </section>
 
 <section class="st-section" aria-labelledby="anatomy-h">
@@ -38,32 +38,53 @@ permalink: /field-manual/
 </section>
 {% endif %}
 
-<section class="st-section" aria-labelledby="shelves-h">
-  <h2 class="st-h2" id="shelves-h">The shelves</h2>
+{%- assign tracks = "engineering|leadership" | split: "|" -%}
+{%- for tr in tracks %}
+{%- assign shelves = site.data.field_manual | where: "track", tr -%}
+<section class="st-section fm-track" id="track-{{ tr }}" aria-labelledby="track-{{ tr }}-h">
+  {%- if tr == "engineering" %}
+  <span class="st-kicker">Track one</span>
+  <h2 class="st-h2" id="track-{{ tr }}-h">Architecture and engineering</h2>
+  <p class="fm-track-blurb">How systems are designed and built: patterns, agents, code and full design reviews. Roughly the way I work, more architecture than code, but always both.</p>
+  {%- else %}
+  <span class="st-kicker">Track two</span>
+  <h2 class="st-h2" id="track-{{ tr }}-h">AI leadership</h2>
+  <p class="fm-track-blurb">How organisations adopt AI well: strategy, transformation, governance and talking to boards. It grows module by module as I learn.</p>
+  {%- endif %}
+  <p class="fm-legend"><span class="fm-star" aria-hidden="true">★</span> pairs the theory with my own work</p>
   <div class="fm-shelves">
-    {%- for g in site.data.field_manual %}
+    {%- for g in shelves %}
     {%- assign pub = g.topics | where: "published", true -%}
-    <section class="fm-shelf" id="{{ g.slug }}" aria-labelledby="{{ g.slug }}-h">
+    <section class="fm-shelf{% if g.wide %} is-wide{% endif %}" id="{{ g.slug }}" aria-labelledby="{{ g.slug }}-h">
       <header class="fm-shelf-head">
         <h3 id="{{ g.slug }}-h">{{ g.name }}</h3>
-        <span class="fm-count">{{ pub.size }} / {{ g.topics.size }}</span>
+        <span class="fm-count">{{ g.topics.size }} topics</span>
       </header>
       <p class="fm-shelf-blurb">{{ g.blurb }}</p>
-      <span class="fm-bar" aria-hidden="true"><i style="width:{{ pub.size | times: 100 | divided_by: g.topics.size }}%"></i></span>
-      <ul class="fm-topics">
-        {%- for t in g.topics %}
-        {%- assign doc = site.field_manual | where: "slug", t.slug | first -%}
-        {%- if t.published and doc %}
-        <li><a class="fm-topic is-live" href="{{ doc.url | relative_url }}">{{ t.title }}</a></li>
-        {%- else %}
-        <li><span class="fm-topic">{{ t.title }}<em>Coming soon</em></span></li>
-        {%- endif %}
-        {%- endfor %}
-      </ul>
+      {% if g.source %}<p class="fm-source">Built alongside the {{ g.source }}</p>{% endif %}
+      {%- assign current = "" -%}
+      {%- assign open = false -%}
+      {%- for t in g.topics %}
+      {%- assign sec = t.section | default: "" -%}
+      {%- if forloop.first or sec != current %}
+      {%- if open %}</ul></div>{% endif %}
+      <div class="fm-group">{% if sec != "" %}<h4 class="fm-sec">{{ sec }}</h4>{% endif %}<ul class="fm-topics">
+      {%- assign current = sec -%}{%- assign open = true -%}
+      {%- endif %}
+      {%- assign doc = site.field_manual | where: "slug", t.slug | first -%}
+      {%- capture star %}{% if t.star %}<span class="fm-star" title="Pairs the theory with my own work">★</span>{% endif %}{% endcapture -%}
+      {%- if t.published and doc %}
+        <li><a class="fm-topic is-live" href="{{ doc.url | relative_url }}"><b>{{ star }}{{ t.title }}</b><span>{{ doc.description }}</span><em>Read the full note →</em></a></li>
+      {%- else %}
+        <li><div class="fm-topic"><b>{{ star }}{{ t.title }}</b><span>{{ t.summary }}</span></div></li>
+      {%- endif %}
+      {%- endfor %}
+      {%- if open %}</ul></div>{% endif %}
     </section>
     {%- endfor %}
   </div>
 </section>
+{%- endfor %}
 
 <section class="st-section">
   <p class="fm-note">These are my own notes and views. Internal names, client details and code stay out of them.</p>

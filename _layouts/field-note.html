@@ -14,7 +14,7 @@ layout: base
     <p class="fm-crumbs"><a class="st-kicker" href="{{ '/field-manual/' | relative_url }}">The Architect's Field Manual</a><span aria-hidden="true">/</span><a class="st-kicker fm-shelf-link" href="{{ '/field-manual/' | relative_url }}#{{ shelf.slug }}">{{ shelf.name }}</a></p>
     <h1>{{ page.title }}</h1>
     {% if page.subtitle %}<p class="st-sub">{{ page.subtitle }}</p>{% endif %}
-    <p class="st-meta">Field note · updated {{ page.updated | date: "%-d %B %Y" }} · {{ mins }} min read</p>
+    <p class="st-meta">Field note · updated {{ page.updated | date: "%-d %B %Y" }} · {{ mins }} min read{% if page.source %} · Learned through the {{ page.source }}{% endif %}</p>
     {% if page.mode == "practice" %}
     <p class="fm-mode is-practice"><b>From practice</b> The examples on this page come from systems I designed and helped build. Numbers are as measured; anything internal stays out.</p>
     {% else %}
