@@ -229,3 +229,17 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #2f5f
 .fm-source{font-size:12.5px;color:var(--accent);margin:-6px 0 12px}
 .fm-group+.fm-group{margin-top:14px}
 .fm-sec{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 6px 12px}
+
+/* RSS subscribe page */
+.st-feedbox{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:26px 0 14px;padding:10px 10px 10px 18px;border-radius:999px;
+  background:rgba(255,255,255,.75);border:1px solid var(--glass-border);box-shadow:var(--shadow);max-width:640px}
+.st-feedbox code{flex:1;min-width:0;overflow-wrap:anywhere;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;color:var(--ink-soft)}
+.st-feedbox .st-btn{border:0;cursor:pointer;font-family:inherit}
+.st-feedlist{display:flex;flex-direction:column;gap:10px;max-width:760px}
+.st-feeditem{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 18px;border-radius:16px;text-decoration:none;
+  background:var(--glass);border:1px solid var(--glass-border);box-shadow:var(--shadow)}
+.st-feeditem:hover .st-card-title{color:var(--accent)}
+.st-feeditem .st-card-title{font-size:15.5px}
+.st-feeditem .st-meta{white-space:nowrap}
+.st-readers{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.st-readers .st-chip{text-decoration:none}

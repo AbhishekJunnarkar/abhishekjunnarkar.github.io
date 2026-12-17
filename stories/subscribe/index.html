@@ -1,0 +1,38 @@
+---
+layout: base
+title: Follow new stories
+description: Follow new stories by Abhishek Junnarkar in a feed reader using RSS.
+permalink: /stories/subscribe/
+---
+{%- assign feed = '/feed.xml' | absolute_url -%}
+<section class="st-hero">
+  <a class="st-kicker" href="{{ '/stories/' | relative_url }}">Stories · RSS</a>
+  <h1>Follow new stories</h1>
+  <p class="st-lede">Add this link to a feed reader and new stories will show up there as soon as they are published. No account or mailing list needed.</p>
+  <div class="st-feedbox">
+    <code id="feed-url">{{ feed }}</code>
+    <button type="button" class="st-btn" id="copy-feed">Copy link</button>
+  </div>
+  <div class="st-readers">
+    <a class="st-chip" href="https://feedly.com/i/subscription/feed/{{ feed | uri_escape }}" rel="noopener">Follow in Feedly</a>
+    <a class="st-chip" href="https://www.inoreader.com/?add_feed={{ feed | uri_escape }}" rel="noopener">Follow in Inoreader</a>
+  </div>
+  <p class="st-meta">Using another reader, such as NetNewsWire, Outlook or Thunderbird? Copy the link above and paste it into its "add feed" or "subscribe" box.</p>
+</section>
+<section class="st-section">
+  <h2 class="st-h2">Latest stories</h2>
+  <div class="st-feedlist">
+    {%- for p in site.posts limit: 8 %}
+    <a class="st-feeditem" href="{{ p.url | relative_url }}"><span class="st-card-title">{{ p.title }}</span><span class="st-meta">{{ p.date | date: "%-d %b %Y" }}</span></a>
+    {%- endfor %}
+  </div>
+</section>
+<script>
+  document.getElementById('copy-feed').addEventListener('click', function () {
+    var b = this, url = document.getElementById('feed-url').textContent.trim();
+    navigator.clipboard.writeText(url).then(function () {
+      b.textContent = 'Copied';
+      setTimeout(function () { b.textContent = 'Copy link'; }, 2000);
+    });
+  });
+</script>

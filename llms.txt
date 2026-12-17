@@ -13,7 +13,7 @@ This site has a portfolio page and a stories section. Each story page is plain H
 - [Portfolio]({{ site.url }}/): selected work, experience, skills and CV
 - [Stories]({{ site.url }}/stories/): all stories, filterable by series and tag
 - [The Architect's Field Manual]({{ site.url }}/field-manual/): field notes on architecture patterns, each with the concept, where I used it, trade-offs and design-review questions
-- [RSS feed]({{ site.url }}/feed.xml)
+- [RSS feed]({{ site.url }}/feed.xml) (Atom XML; a human-readable subscribe page is at {{ site.url }}/stories/subscribe/)
 
 ## The Architect's Field Manual
 {% for n in site.field_manual %}
