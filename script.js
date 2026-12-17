@@ -11,47 +11,35 @@ document.querySelectorAll(".toggle-btn").forEach(btn => {
   });
 });
 
-let articles = [
-  {
-    title: "Articles on agentic AI, MCP and enterprise architecture",
-    link: "https://medium.com/@abhishekjunnarkar"
-  }
-];
-
-function renderArticles() {
+// Latest stories, built by Jekyll into /stories/latest.json
+function renderArticles(items) {
   const container = document.getElementById("articles");
+  if (!container) return;
   container.innerHTML = "";
+  items.slice(0, 3).forEach(item => {
+    const a = document.createElement("a");
+    a.className = "article-card";
+    a.href = item.url;
+    a.style.textDecoration = "none";
 
-  articles.forEach(article => {
-    const div = document.createElement("div");
-    div.className = "article-card";
+    const kicker = document.createElement("div");
+    kicker.className = "card-tag";
+    kicker.textContent = item.series;
 
     const title = document.createElement("div");
     title.className = "article-title";
-    title.textContent = article.title;
+    title.textContent = item.title;
 
-    const link = document.createElement("a");
-    link.href = article.link;
-    link.target = "_blank";
-    link.rel = "noopener";
-    link.className = "article-link";
-    link.textContent = "Read →";
+    const meta = document.createElement("div");
+    meta.className = "article-link";
+    meta.textContent = item.date + " · " + item.minutes + " min read →";
 
-    div.append(title, link);
-    container.appendChild(div);
+    a.append(kicker, title, meta);
+    container.appendChild(a);
   });
 }
 
-renderArticles();
-
-fetch("https://api.rss2json.com/v1/api.json?rss_url=https://medium.com/feed/@abhishekjunnarkar")
+fetch("stories/latest.json")
   .then(res => res.json())
-  .then(data => {
-    if (!data.items || !data.items.length) return;
-    articles = data.items.slice(0, 6).map(item => ({
-      title: item.title,
-      link: item.link
-    }));
-    renderArticles();
-  })
+  .then(renderArticles)
   .catch(() => {});

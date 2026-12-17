@@ -1,0 +1,43 @@
+---
+layout: base
+---
+{%- assign s = site.data.series | where: "slug", page.series | first -%}
+{%- assign in_series = site.posts | where: "series", page.series | sort: "date" -%}
+<article class="st-article">
+  <header class="st-head">
+    <a class="st-kicker" href="{{ '/stories/series/' | append: s.slug | append: '/' | relative_url }}">{{ s.name }}</a>
+    <h1>{{ page.title }}</h1>
+    {% if page.subtitle %}<p class="st-sub">{{ page.subtitle }}</p>{% endif %}
+    <p class="st-meta">{{ page.date | date: "%-d %B %Y" }} · {% include reading-time.html post=page %}{% if page.medium_url %} · First published on <a href="{{ page.medium_url }}" rel="noopener">Medium</a>{% endif %}</p>
+    <ul class="st-tags">{% for t in page.tags %}<li><a href="{{ '/stories/' | relative_url }}?tag={{ t | downcase | uri_escape }}">{{ t }}</a></li>{% endfor %}</ul>
+  </header>
+
+  <div class="st-prose">
+    {{ content }}
+  </div>
+
+  {% if page.full_text == false %}
+  <aside class="st-continue">
+    <p>This is the opening of the story. The full piece is on Medium.</p>
+    <a class="st-btn" href="{{ page.read_url | default: page.medium_url }}" rel="noopener">Continue reading on Medium</a>{% if page.read_url %}<span class="st-free">Free link, no Medium account needed</span>{% endif %}
+  </aside>
+  {% endif %}
+
+  <nav class="st-series-nav" aria-label="More in {{ s.name }}">
+    <h2>More in {{ s.name }}</h2>
+    {% include series-map.html series=s compact=true %}
+  </nav>
+
+  {%- assign related = site.posts | where: "series", page.series | where_exp: "p", "p.url != page.url" -%}
+  {% if related.size > 0 %}
+  <section class="st-related">
+    <div class="st-grid">
+      {% for p in related limit: 3 %}{% include story-card.html post=p %}{% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</article>
+<script>
+  // highlight this story on the series map
+  document.querySelectorAll('.st-node').forEach(function(a){ if (a.getAttribute('href') === location.pathname) a.classList.add('is-here'); });
+</script>

@@ -1,0 +1,47 @@
+---
+layout: base
+title: Stories
+description: Field notes on agentic AI, MCP, AI governance, platform engineering and technical leadership by Abhishek Junnarkar.
+permalink: /stories/
+scripts: true
+---
+{%- assign all_tags = "" | split: "" -%}
+{%- for p in site.posts -%}{%- assign all_tags = all_tags | concat: p.tags -%}{%- endfor -%}
+{%- assign all_tags = all_tags | uniq | sort_natural -%}
+<section class="st-hero">
+  <span class="st-kicker">Stories</span>
+  <h1>Field notes from building enterprise AI</h1>
+  <p class="st-lede">What I learn while designing and shipping agentic systems, AI governance and cloud platforms, written up as I go. {{ site.posts.size }} stories in {{ site.data.series.size }} series.</p>
+</section>
+
+<section class="st-section" aria-labelledby="series-h">
+  <h2 class="st-h2" id="series-h">Series</h2>
+  <div class="st-series-grid">
+    {%- for s in site.data.series %}
+    {%- assign n = site.posts | where: "series", s.slug | size %}
+    <a class="st-series" href="{{ '/stories/series/' | append: s.slug | append: '/' | relative_url }}" data-series="{{ s.slug }}">
+      <span class="st-series-top"><b>{{ s.name }}</b><span>{{ n }} stories</span></span>
+      <span class="st-series-blurb">{{ s.blurb }}</span>
+      <span class="st-stack" aria-hidden="true">{% for l in s.layers %}<i style="--i:{{ forloop.index0 }}">{{ l.name }}</i>{% endfor %}</span>
+    </a>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="st-section" aria-labelledby="all-h">
+  <div class="st-filter-bar">
+    <h2 class="st-h2" id="all-h">All stories</h2>
+    <label class="st-search"><span class="sr">Search stories</span><input type="search" id="st-q" placeholder="Search stories" autocomplete="off"></label>
+  </div>
+  <div class="st-chips" role="group" aria-label="Filter by series">
+    <button type="button" class="st-chip is-on" data-filter-series="">All</button>
+    {%- for s in site.data.series %}<button type="button" class="st-chip" data-filter-series="{{ s.slug }}">{{ s.name }}</button>{% endfor %}
+  </div>
+  <div class="st-chips st-chips-tags" role="group" aria-label="Filter by tag">
+    {%- for t in all_tags %}<button type="button" class="st-chip st-chip-tag" data-filter-tag="{{ t | downcase }}">{{ t }}</button>{% endfor %}
+  </div>
+  <p class="st-count" id="st-count" aria-live="polite"></p>
+  <div class="st-grid" id="st-list">
+    {% for p in site.posts %}{% include story-card.html post=p %}{% endfor %}
+  </div>
+</section>

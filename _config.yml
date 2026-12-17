@@ -1,0 +1,50 @@
+# GitHub Pages builds this site with Jekyll. index.html has no front matter,
+# so it is copied as-is; only the stories section is templated.
+title: Abhishek Junnarkar
+description: Field notes on agentic AI, MCP, AI governance and platform engineering.
+url: https://abhishekjunnarkar.github.io
+baseurl: ""
+lang: en_GB
+author:
+  name: Abhishek Junnarkar
+  url: https://abhishekjunnarkar.github.io
+social:
+  name: Abhishek Junnarkar
+  links:
+    - https://www.linkedin.com/in/abhishekjunnarkar/
+    - https://github.com/mlmarketplace
+    - https://medium.com/@abhishekjunnarkar
+logo: /images/profile.png
+
+permalink: /stories/:title/
+timezone: Asia/Kolkata
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter_opts:
+    disable: true
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+feed:
+  path: feed.xml
+  posts_limit: 50
+
+defaults:
+  - scope: { path: "", type: posts }
+    values:
+      layout: story
+
+exclude:
+  - README.md
+  - WRITING.md
+  - tools/
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
+  - .idea/
+  - venv/

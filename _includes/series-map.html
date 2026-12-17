@@ -1,0 +1,19 @@
+{%- comment -%} Layered architecture-style map of one series. {%- endcomment -%}
+{%- assign sr = include.series -%}
+<div class="st-map{% if include.compact %} is-compact{% endif %}" role="list" aria-label="{{ sr.name }} map">
+  {%- for layer in sr.layers %}
+  <div class="st-layer" role="listitem" style="--i:{{ forloop.index0 }}">
+    <div class="st-layer-head"><span class="st-layer-n">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span><b>{{ layer.name }}</b>{% unless include.compact %}<em>{{ layer.note }}</em>{% endunless %}</div>
+    <div class="st-nodes">
+      {%- for slug in layer.stories -%}
+      {%- assign p = site.posts | where: "slug", slug | first -%}
+      {%- if p -%}
+      {%- assign label = p.title | split: ':' | first -%}
+      {%- if label.size < 16 %}{% assign label = p.title %}{% endif -%}
+      <a class="st-node" href="{{ p.url | relative_url }}">{{ label | truncate: 64 }}</a>
+      {%- endif -%}
+      {%- endfor %}
+    </div>
+  </div>
+  {%- endfor %}
+</div>

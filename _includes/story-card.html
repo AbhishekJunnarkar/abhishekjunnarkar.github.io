@@ -1,0 +1,10 @@
+{%- assign s = site.data.series | where: "slug", include.post.series | first -%}
+<a class="st-card" href="{{ include.post.url | relative_url }}" data-series="{{ include.post.series }}" data-tags="{{ include.post.tags | join: '|' | downcase }}" data-text="{{ include.post.title | append: ' ' | append: include.post.description | downcase | escape }}">
+  {%- if include.post.image %}<span class="st-thumb"><img src="{{ include.post.image }}" alt="" loading="lazy"></span>{% endif %}
+  <span class="st-card-body">
+    <span class="st-kicker">{{ s.name }}</span>
+    <span class="st-card-title">{{ include.post.title }}</span>
+    <span class="st-card-desc">{{ include.post.description | truncate: 150 }}</span>
+    <span class="st-meta">{{ include.post.date | date: "%-d %b %Y" }} · {% include reading-time.html post=include.post %}</span>
+  </span>
+</a>

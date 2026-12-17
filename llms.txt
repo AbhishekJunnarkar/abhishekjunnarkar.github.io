@@ -1,0 +1,22 @@
+---
+permalink: /llms.txt
+layout: null
+---
+# Abhishek Junnarkar
+
+> Enterprise AI architect writing field notes on agentic AI, the Model Context Protocol (MCP), retrieval-augmented generation (RAG), AI governance and evaluation, and cloud platform engineering for regulated financial services. Views are his own.
+
+This site has a portfolio page and a stories section. Each story page is plain HTML with the full text or an opening excerpt, a canonical link to the original on Medium, tags and a series. An RSS feed lists every story.
+
+## Main pages
+
+- [Portfolio]({{ site.url }}/): selected work, experience, skills and CV
+- [Stories]({{ site.url }}/stories/): all stories, filterable by series and tag
+- [RSS feed]({{ site.url }}/feed.xml)
+{% for s in site.data.series %}
+## {{ s.name }}
+
+{{ s.blurb }} Series page: {{ site.url }}/stories/series/{{ s.slug }}/
+{% assign posts = site.posts | where: "series", s.slug %}
+{% for p in posts %}- [{{ p.title }}]({{ site.url }}{{ p.url }}): {{ p.description | strip_newlines }}
+{% endfor %}{% endfor %}

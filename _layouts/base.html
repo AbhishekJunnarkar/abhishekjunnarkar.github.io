@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#E6EDF6">
+{% seo %}
+{% feed_meta %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/stories.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}">
+</head>
+<body class="st-body">
+{% include topbar.html %}
+<main class="st-main">
+{{ content }}
+</main>
+<footer class="st-foot">
+  <p>© {{ site.time | date: "%Y" }} Abhishek Junnarkar · Views are my own · <a href="{{ '/feed.xml' | relative_url }}">RSS</a> · <a href="{{ '/llms.txt' | relative_url }}">llms.txt</a></p>
+</footer>
+{% if page.scripts %}<script src="{{ '/assets/stories.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>{% endif %}
+</body>
+</html>
