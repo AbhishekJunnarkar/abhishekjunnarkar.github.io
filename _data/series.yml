@@ -90,6 +90,9 @@
     - name: Innovation
       note: How ideas become economic value
       stories: [innovation-is-not-invention-how-ideas-become-economic-value, how-nations-innovate-the-four-forces-that-shape-economic-growth, scaling-an-iot-start-up-what-distronix-teaches-leaders-about-alliance-strategy]
+    - name: Data foundations
+      note: What has to be true before an AI decision is safe
+      stories: [data-management-for-ai-why-cant-you-trust-the-decision]
 
 - slug: system-design
   name: System Design Breakdowns
