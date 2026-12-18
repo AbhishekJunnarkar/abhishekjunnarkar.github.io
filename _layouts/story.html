@@ -9,6 +9,7 @@ layout: base
     <h1>{{ page.title }}</h1>
     {% if page.subtitle and page.hook == nil %}<p class="st-sub">{{ page.subtitle }}</p>{% endif %}
     <p class="st-meta">{{ page.date | date: "%-d %B %Y" }} · {% include reading-time.html post=page %}{% if page.medium_url %} · First published on <a href="{{ page.medium_url }}" rel="noopener">Medium</a>{% endif %}</p>
+    {% include listen.html %}
     <ul class="st-tags">{% for t in page.tags %}<li><a href="{{ '/stories/' | relative_url }}?tag={{ t | downcase | uri_escape }}">{{ t }}</a></li>{% endfor %}</ul>
   </header>
 
@@ -70,3 +71,4 @@ layout: base
   // highlight this story on the series map
   document.querySelectorAll('.st-node').forEach(function(a){ if (a.getAttribute('href') === location.pathname) a.classList.add('is-here'); });
 </script>
+<script src="{{ '/assets/listen.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>
