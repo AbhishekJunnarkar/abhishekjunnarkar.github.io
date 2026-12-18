@@ -78,7 +78,7 @@ In the AI context this is acute. You are asking people to change how they work w
 
 ## From my own work
 
-My own week is a working example of the seams. I spend roughly 60 per cent of my time on architecture and governance and 40 per cent building in Python, from prototype to production, while leading 18 people across several groups. I am also working through these five dimensions formally on the IITM Pravartak Future Chief Technology and AI Officer Programme (2026–27), and much of this piece comes from testing its frameworks against that day job.
+My own week is a working example of the seams. I spend roughly 60 per cent of my time on architecture and governance and 40 per cent building in Python, from prototype to production, while leading people across several groups. I am also working through these five dimensions formally on the IITM Pravartak Future Chief Technology and AI Officer Programme (2026–27), and much of this piece comes from testing its frameworks against that day job.
 
 ## A practical CTAIO decision framework
 
