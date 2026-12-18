@@ -9,10 +9,14 @@
 //   GET  /stats   Read the totals for a path without counting.
 //   GET  /stats/series  Daily site views and MCP tool calls for the /live/
 //                 dashboard (?days=1-90, default 30), tool totals, top pages.
+//   POST /ask     "Ask my work": cited answers from a small agent pipeline on
+//                 free model tiers (see src/ask.js). GET /ask/stats = telemetry.
 //
 // Content comes from <SITE_URL>/mcp/index.json, which Jekyll rebuilds on every
 // push, so new stories reach the MCP tools without redeploying this Worker.
 // Counts live in Cloudflare D1, so they survive redeploys of the site and Worker.
+
+import { handleAsk, handleAskStats } from "./ask.js";
 
 const SERVER_INFO = { name: "abhishek-junnarkar-site", title: "Abhishek Junnarkar: field notes and stories", version: "1.0.0" };
 const MODERN = "2026-07-28";
@@ -95,6 +99,8 @@ export default {
       if (path === "/hit") return await handleHit(request, env, ctx);
       if (path === "/stats") return await handleStats(request, env);
       if (path === "/stats/series") return await handleSeries(request, env);
+      if (path === "/ask") return await handleAsk(request, env, ctx, LIB);
+      if (path === "/ask/stats") return await handleAskStats(request, env, LIB);
       if (path === "/" && request.method === "GET") {
         return json(
           {
@@ -620,3 +626,6 @@ function clampInt(v, min, max, dflt) {
   const n = Number.isInteger(v) ? v : parseInt(v, 10);
   return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : dflt;
 }
+
+// Helpers shared with src/ask.js.
+const LIB = { corsSite, corsAny, originAllowed, json, clientKey, str, today, clampInt, loadIndex, search, findDoc, tokens, siteUrl };

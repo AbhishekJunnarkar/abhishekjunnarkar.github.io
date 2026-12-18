@@ -57,6 +57,9 @@
     - name: AI tooling
       note: Picking the right assistant mode
       stories: [claude-chat-code-cowork-projects-skills]
+    - name: Shipping it
+      note: What breaks between working code and live
+      stories: [deploying-an-mcp-server-on-cloudflare-what-broke]
 
 - slug: leadership-and-thinking
   name: Leadership and Thinking
@@ -90,6 +93,9 @@
     - name: Innovation
       note: How ideas become economic value
       stories: [innovation-is-not-invention-how-ideas-become-economic-value, how-nations-innovate-the-four-forces-that-shape-economic-growth, scaling-an-iot-start-up-what-distronix-teaches-leaders-about-alliance-strategy]
+    - name: Data foundations
+      note: What has to be true before an AI decision is safe
+      stories: [data-management-for-ai-why-cant-you-trust-the-decision]
 
 - slug: system-design
   name: System Design Breakdowns

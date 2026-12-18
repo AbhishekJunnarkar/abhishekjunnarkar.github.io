@@ -79,3 +79,19 @@ BASE=https://abhishek-mcp.realagentic.workers.dev npm test
 ```
 
 Until the Worker is redeployed, /live/ shows the writing panels and says telemetry is offline. The home-page "Live" strip appears once the site passes `live_strip_min_views` in `_config.yml` (500); add `?live=1` to the home page URL to preview it.
+
+## "Ask my work" (free tiers only)
+
+`POST /ask` answers questions about the site with cited sources, through a small pipeline of agents in `src/ask.js`: a rules guardrail, a keyword retriever (stories, Field Manual and `/facts.json`), a writer model, an evidence-checker model on a different model, and a rules critic that drops uncited or unsupported sentences, blocked terms and ticket ids. The `/ask/` page shows each run's trace (agent, provider, model, tokens, time, fallback), and `GET /ask/stats` feeds its telemetry panel. Question and answer text are never stored; D1 keeps per-day counts only. The tables are created automatically, so there is no migration to run.
+
+Models: OpenRouter `:free` models first (writer and checker each get their own fallback list), then Cloudflare Workers AI's free daily allowance. When both are spent, or `ASK_DAILY_RUNS` model-backed runs have happened today, visitors see that today's free credits have peaked.
+
+To switch it on:
+
+1. Create a free key at openrouter.ai (Keys), and turn off "allow training on my prompts" for free models in its privacy settings.
+2. From your checkout: `git stash && git checkout master && git pull && git stash pop` (keeps your local database id).
+3. `cd worker && npx wrangler secret put OPENROUTER_API_KEY` and paste the key at the prompt. It never goes in a file or a chat.
+4. `npx wrangler deploy`. The deploy output should list `env.AI` and the `OPENROUTER_API_KEY` secret.
+5. Open the site's `/ask/` page and ask something.
+
+Without the key it still works on Workers AI alone. Without either, `/ask` answers 503 and the page says the assistant isn't switched on yet.

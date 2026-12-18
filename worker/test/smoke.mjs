@@ -85,5 +85,15 @@ res = await fetch(`${BASE}/stats/series?days=7`);
 const ser = await res.json();
 ok(res.status === 200 && ser.series.length === 7 && ser.series.at(-1).site > 0 && ser.mcp_by_tool.search > 0, `stats/series gives 7 days of history (today: ${ser.series.at(-1).site} views)`);
 
+// "Ask my work" (no model call: these checks spend no free quota)
+res = await fetch(`${BASE}/ask`, { method: "POST", headers: { "Content-Type": "application/json", Origin: "https://evil.example" }, body: JSON.stringify({ question: "What is MCP?" }) });
+ok(res.status === 403, "ask refuses other origins");
+res = await fetch(`${BASE}/ask`, { method: "POST", headers: { "Content-Type": "application/json", Origin: ORIGIN }, body: JSON.stringify({ question: "What is his salary?" }) });
+const refused = await res.json();
+ok((res.status === 200 && refused.status === "refused") || (res.status === 503 && refused.status === "off"), `ask guardrail refuses off-limits questions (${refused.status})`);
+res = await fetch(`${BASE}/ask/stats`);
+const as = await res.json();
+ok(res.status === 200 && typeof as.daily_cap === "number", `ask/stats answers (enabled: ${as.enabled}, runs today: ${as.today && as.today.runs})`);
+
 console.log(failed ? `\n${failed} check(s) failed` : "\nAll checks passed");
 process.exit(failed ? 1 : 0);

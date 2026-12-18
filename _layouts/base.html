@@ -17,7 +17,7 @@
 {{ content }}
 </main>
 <footer class="st-foot">
-  <p>© {{ site.time | date: "%Y" }} Abhishek Junnarkar · Views are my own · <a href="{{ '/stories/subscribe/' | relative_url }}">RSS</a> · <a href="{{ '/llms.txt' | relative_url }}">llms.txt</a> · <a href="{{ '/mcp/' | relative_url }}">MCP</a> · <a href="{{ '/live/' | relative_url }}">Live</a><span data-count-wrap hidden> · <span data-count="page">0</span> views of this page · <span data-count="site">0</span> across the site</span></p>
+  <p>© {{ site.time | date: "%Y" }} Abhishek Junnarkar · Views are my own · <a href="{{ '/stories/subscribe/' | relative_url }}">RSS</a> · <a href="{{ '/llms.txt' | relative_url }}">llms.txt</a> · <a href="{{ '/mcp/' | relative_url }}">MCP</a> · <a href="{{ '/live/' | relative_url }}">Live</a> · <a href="{{ '/live/' | relative_url }}#trust">Trust card</a> · <a href="{{ '/ask/' | relative_url }}">Ask my work</a> · <a href="{{ '/stack/' | relative_url }}">Stack chooser</a><span data-count-wrap hidden> · <span data-count="page">0</span> views of this page · <span data-count="site">0</span> across the site</span></p>
 </footer>
 {% if page.scripts %}<script src="{{ '/assets/stories.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>{% endif %}
 {% if site.worker_url != "" %}<script src="{{ '/assets/visits.js' | relative_url }}" defer></script>{% endif %}
