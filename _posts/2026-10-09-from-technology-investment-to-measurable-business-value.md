@@ -1,5 +1,6 @@
 ---
-title: "From Technology Investment to Measurable Business Value"
+title: "Technology ROI: When Did a Value Measurement Last Change Your Mind?"
+medium_title: "From Technology Investment to Measurable Business Value"
 subtitle: "Most technology value measurement is designed to justify decisions already made. Measuring honestly means being willing to discover you were wrong"
 date: 2026-10-09
 minutes: 7

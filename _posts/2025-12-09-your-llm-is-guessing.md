@@ -1,5 +1,6 @@
 ---
-title: "The Uncomfortable Truth: Your LLM Is Guessing, and You’re Betting Your Career On It"
+title: "LLM Reliability: Is Your Model Guessing While You Bet Your Career On It?"
+medium_title: "The Uncomfortable Truth: Your LLM Is Guessing, and You’re Betting Your Career On It"
 date: 2025-12-09
 minutes: 4
 series: trustworthy-ai

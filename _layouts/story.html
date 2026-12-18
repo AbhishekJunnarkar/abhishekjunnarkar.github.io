@@ -12,6 +12,29 @@ layout: base
     <ul class="st-tags">{% for t in page.tags %}<li><a href="{{ '/stories/' | relative_url }}?tag={{ t | downcase | uri_escape }}">{{ t }}</a></li>{% endfor %}</ul>
   </header>
 
+  {% if page.hook %}
+  <section class="st-arc" aria-label="The story in three beats">
+    <p class="st-beat"><span class="st-beat-l">Hook</span>{{ page.hook | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+    {% if page.plot %}<p class="st-beat"><span class="st-beat-l">Plot</span>{{ page.plot | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>{% endif %}
+    {% if page.climax %}<p class="st-beat st-beat-c"><span class="st-beat-l">Climax</span>{{ page.climax | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>{% endif %}
+    {% if page.questions %}
+    <div class="st-curious">
+      <p class="st-curious-h">Keep reading to find out</p>
+      <ul>{% for q in page.questions %}<li>{{ q }}</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  {% unless page.sketch == false %}
+  <figure class="sk-fig">
+    {% capture sk %}sketches/{{ page.slug }}.svg{% endcapture %}{% include {{ sk }} %}
+    <figcaption>Pencil sketch of the idea</figcaption>
+  </figure>
+  {% endunless %}
+
+  {% if page.video == "soon" %}{% include video-soon.html %}{% endif %}
+
   <div class="st-prose">
     {{ content }}
   </div>

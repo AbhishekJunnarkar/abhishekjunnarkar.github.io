@@ -1,5 +1,6 @@
 ---
-title: "The AI Economy Will Reward Some Skills and Devalue Others"
+title: "AI and Jobs: Which Skills Will the AI Economy Reward, and Which Will It Devalue?"
+medium_title: "The AI Economy Will Reward Some Skills and Devalue Others"
 subtitle: "As artificial intelligence changes the economics of knowledge work, the advantage will shift from producing answers to asking better questions, exercising sound judgement, and turning intelligence into outcomes."
 date: 2026-10-10
 minutes: 11

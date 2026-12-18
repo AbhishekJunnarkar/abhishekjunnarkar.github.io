@@ -1,5 +1,6 @@
 ---
-title: "The Python Cheatsheet That Makes You Dangerous in 10 Minutes"
+title: "Python Cheat Sheet: Which 10 Minutes of Basics Make You Dangerous?"
+medium_title: "The Python Cheatsheet That Makes You Dangerous in 10 Minutes"
 date: 2025-11-22
 minutes: 17
 series: builders-notebook

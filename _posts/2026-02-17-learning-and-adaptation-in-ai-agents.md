@@ -1,5 +1,6 @@
 ---
-title: "Learning and Adaptation in AI Agents, Part 1: How Machines Evolve"
+title: "AI Agent Learning: How Do Machines Adapt Without Being Reprogrammed? (Part 1)"
+medium_title: "Learning and Adaptation in AI Agents, Part 1: How Machines Evolve"
 date: 2026-02-17
 minutes: 6
 series: agentic-systems

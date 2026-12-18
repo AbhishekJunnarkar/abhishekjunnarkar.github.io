@@ -1,5 +1,6 @@
 ---
-title: "The CTAIO Must Read the Economy, Not Just the Technology Roadmap"
+title: "Interest Rates and Roadmaps: Why Must a CTAIO Read the Economy, Not Just the Tech?"
+medium_title: "The CTAIO Must Read the Economy, Not Just the Technology Roadmap"
 subtitle: "Technology strategy does not exist in a vacuum. Interest rates, energy prices, global debt, geopolitics and shifting supply chains can determine whether an excellent technology decision becomes a business advantage — or an expensive mistake."
 date: 2026-10-11
 minutes: 13

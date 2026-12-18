@@ -1,5 +1,6 @@
 ---
-title: "Strategic Sensemaking: The Skill That Matters Most in an AI World"
+title: "Strategic Sensemaking: Why Is It the Skill That Matters Most When AI Does the Work?"
+medium_title: "Strategic Sensemaking: The Skill That Matters Most in an AI World"
 subtitle: "When output stops being scarce, judgement becomes the skill that matters."
 date: 2026-07-12
 minutes: 3

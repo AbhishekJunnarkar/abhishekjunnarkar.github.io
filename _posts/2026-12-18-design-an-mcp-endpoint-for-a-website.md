@@ -1,5 +1,7 @@
 ---
-title: "Design an MCP Endpoint for a Website"
+title: "MCP Endpoint Design: How Do You Let Any AI Assistant Read Your Website Safely?"
+medium_title: "Design an MCP Endpoint for a Website"
+video: soon
 subtitle: "A system design breakdown, from requirements to deep dives, of a read-only MCP server I built and run"
 date: 2026-12-18
 series: system-design

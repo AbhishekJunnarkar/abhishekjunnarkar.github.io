@@ -1,5 +1,6 @@
 ---
-title: "Mastering the Hugging Face Pipeline in Python"
+title: "Hugging Face Pipelines: How Do You Go From Zero to a Working Model in Three Lines?"
+medium_title: "Mastering the Hugging Face Pipeline in Python"
 date: 2025-12-08
 minutes: 4
 series: builders-notebook

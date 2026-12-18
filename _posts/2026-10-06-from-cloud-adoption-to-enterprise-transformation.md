@@ -1,5 +1,6 @@
 ---
-title: "From Cloud Adoption to Enterprise Transformation"
+title: "Cloud Transformation: Why Does a Finished Migration So Often Feel Like a Disappointment?"
+medium_title: "From Cloud Adoption to Enterprise Transformation"
 subtitle: "Migration is a technology event. Transformation is an operating-model change: decision rights, accountability and funding."
 date: 2026-10-06
 minutes: 7

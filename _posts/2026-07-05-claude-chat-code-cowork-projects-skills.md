@@ -1,5 +1,6 @@
 ---
-title: "Claude Chat vs Code vs Cowork vs Projects vs Skills: Which One to Use"
+title: "Claude Chat, Code, Cowork, Projects or Skills: Which One Should You Use When?"
+medium_title: "Claude Chat vs Code vs Cowork vs Projects vs Skills: Which One to Use"
 subtitle: "A simple guide to understanding each Claude mode and choosing the right one for the job."
 date: 2026-07-05
 minutes: 3

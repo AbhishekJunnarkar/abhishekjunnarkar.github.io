@@ -1,5 +1,6 @@
 ---
-title: "Beyond Model Accuracy: A Scientific Framework for Measuring Enterprise AI Success"
+title: "Enterprise AI Success: Why Is Model Accuracy the Wrong Scoreboard?"
+medium_title: "Beyond Model Accuracy: A Scientific Framework for Measuring Enterprise AI Success"
 subtitle: "From model performance to business value."
 date: 2026-07-05
 minutes: 1

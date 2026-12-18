@@ -1,5 +1,6 @@
 ---
-title: "A Multi-Agent Content Workflow with CrewAI"
+title: "CrewAI Multi-Agent Workflow: Can Three Agents Write Better Than One?"
+medium_title: "A Multi-Agent Content Workflow with CrewAI"
 subtitle: "Planning, writing and editing as separate, coordinated agents."
 date: 2026-01-24
 minutes: 5

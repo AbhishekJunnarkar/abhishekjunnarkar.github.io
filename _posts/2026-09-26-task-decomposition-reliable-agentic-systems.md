@@ -1,5 +1,7 @@
 ---
-title: "Why Task Decomposition Is The Foundation Of Reliable Agentic Systems"
+title: "Task Decomposition: Why Do Reliable AI Agents Start by Breaking the Problem Down?"
+medium_title: "Why Task Decomposition Is The Foundation Of Reliable Agentic Systems"
+video: soon
 date: 2026-09-26
 featured: true
 minutes: 3

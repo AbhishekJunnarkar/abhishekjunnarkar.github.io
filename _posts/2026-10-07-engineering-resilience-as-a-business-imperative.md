@@ -1,5 +1,6 @@
 ---
-title: "Engineering Resilience as a Business Imperative"
+title: "Engineering Resilience: Who Actually Decided How Reliable Your Systems Should Be?"
+medium_title: "Engineering Resilience as a Business Imperative"
 subtitle: "Reliability is not an engineering virtue to be traded against delivery speed. It is the enterprise’s capacity to keep its promises."
 date: 2026-10-07
 minutes: 7

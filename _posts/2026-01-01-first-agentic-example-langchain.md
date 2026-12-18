@@ -1,5 +1,6 @@
 ---
-title: "How I Built My First Agent with LangChain Tools"
+title: "LangChain Agents: How Did I Build My First Agent With Tools?"
+medium_title: "How I Built My First Agent with LangChain Tools"
 subtitle: "How an agent decides whether to use a tool or answer directly."
 date: 2026-01-01
 minutes: 5

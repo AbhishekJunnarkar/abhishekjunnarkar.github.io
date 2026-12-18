@@ -1,5 +1,6 @@
 ---
-title: "Every Technology Strategy Has an Economic Philosophy"
+title: "Technology Strategy and Economics: Which Economic Philosophy Is Hiding in Your Roadmap?"
+medium_title: "Every Technology Strategy Has an Economic Philosophy"
 subtitle: "From Adam Smith to Keynes and modern behavioural economics, the ideas that shaped our understanding of markets still influence how organisations invest, innovate, compete and respond to uncertainty."
 date: 2026-10-12
 minutes: 10

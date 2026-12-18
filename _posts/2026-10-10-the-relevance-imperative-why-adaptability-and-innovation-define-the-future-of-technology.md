@@ -1,5 +1,6 @@
 ---
-title: "The Relevance Imperative: Why Adaptability and Innovation Define the Future of Technology Leadership"
+title: "Technology Leadership: Why Is Staying Relevant Harder Than Becoming Successful?"
+medium_title: "The Relevance Imperative: Why Adaptability and Innovation Define the Future of Technology Leadership"
 subtitle: "From the rise and fall of global powers to the reinvention of technology companies, why the CTAIO must connect purpose, economic reality and innovation."
 date: 2026-10-10
 minutes: 14

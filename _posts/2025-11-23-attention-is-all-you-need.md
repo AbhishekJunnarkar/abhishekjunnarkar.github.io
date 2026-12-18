@@ -1,5 +1,6 @@
 ---
-title: "Attention Is All You Need, but Most People Still Don’t"
+title: "Transformer Attention: What Do Most People Still Miss About 'Attention Is All You Need'?"
+medium_title: "Attention Is All You Need, but Most People Still Don’t"
 date: 2025-11-23
 minutes: 4
 series: trustworthy-ai

@@ -1,5 +1,6 @@
 ---
-title: "Why Technology Strategy Often Fails at Execution"
+title: "Technology Strategy: If Everyone Agrees With It, Why Isn't It Happening?"
+medium_title: "Why Technology Strategy Often Fails at Execution"
 subtitle: "The strategy is usually fine. The operating model that would deliver it was never changed."
 date: 2026-10-07
 minutes: 6

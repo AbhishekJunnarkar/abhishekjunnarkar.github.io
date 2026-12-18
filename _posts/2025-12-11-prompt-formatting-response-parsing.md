@@ -1,5 +1,6 @@
 ---
-title: "Prompt Formatting and Response Parsing: The Part of “AI” Everyone Gets Wrong"
+title: "Prompt Engineering: Why Does Response Parsing Matter More Than the Clever Prompt?"
+medium_title: "Prompt Formatting and Response Parsing: The Part of “AI” Everyone Gets Wrong"
 date: 2025-12-11
 minutes: 4
 series: trustworthy-ai

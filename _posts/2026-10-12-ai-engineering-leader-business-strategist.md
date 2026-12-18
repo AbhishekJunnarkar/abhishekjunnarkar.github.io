@@ -1,5 +1,6 @@
 ---
-title: "Why Every AI Engineering Leader Must Think Like a Business Strategist"
+title: "AI Engineering Leadership: Why Must You Think Like a Business Strategist?"
+medium_title: "Why Every AI Engineering Leader Must Think Like a Business Strategist"
 subtitle: "What I’m learning at the intersection of AI engineering and business strategy: the hard part is not what to build, it is deciding what will have strategic impact."
 date: 2026-10-12
 minutes: 10

@@ -1,5 +1,6 @@
 ---
-title: "The Hidden Machinery Behind Agentic AI, Part 2: A Hands-on LangChain Memory Demo"
+title: "LangChain Memory: How Does an Agent Actually Remember? (Hands-on, Part 2)"
+medium_title: "The Hidden Machinery Behind Agentic AI, Part 2: A Hands-on LangChain Memory Demo"
 subtitle: "How LangChain Fakes Memory, Reasoning, and Autonomy"
 date: 2025-12-30
 minutes: 5

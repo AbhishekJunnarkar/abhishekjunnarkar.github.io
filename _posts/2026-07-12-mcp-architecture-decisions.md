@@ -1,5 +1,7 @@
 ---
-title: "MCP Architecture Decisions: One Server or Many?"
+title: "MCP Architecture: Should You Build One Server or Many?"
+medium_title: "MCP Architecture Decisions: One Server or Many?"
+video: soon
 subtitle: "One giant server or several small ones? Why I start modular."
 date: 2026-07-12
 featured: true
@@ -11,6 +13,16 @@ canonical_url: https://medium.com/@abhishekjunnarkar/mcp-architecture-decisions-
 medium_url: https://medium.com/@abhishekjunnarkar/mcp-architecture-decisions-efa3b0b175fb
 full_text: true
 image: https://miro.medium.com/v2/resize:fit:700/0*YHwuOD2yUbmrHpfI
+hook: >-
+  One endpoint. One deployment. One place to manage everything. A single MCP server that connects your AI to every system you own sounds like the tidy answer, and it's the one most teams reach for first. So why do I tell people to resist it?
+plot: >-
+  Because tidy on day one becomes tangled by day ninety. Every new data source lands in the same server. A change for one team breaks another. Security boundaries blur, releases slow down, and when something fails it takes everything else with it.
+climax: >-
+  The turning point is a simple rule: **optimise for tomorrow's scale, not today's complexity.** Start modular, one server per domain, prove the highest-value one first, and grow from there.
+questions:
+  - "What actually goes wrong when one MCP server connects to everything?"
+  - "How do you split servers so ownership and blast radius stay small?"
+  - "Which data source should you connect first, and why only one?"
 ---
 
 <hr><p>“If you’re deploying Model Context Protocol integrations, do you build one giant MCP server that connects to everything, or multiple servers for different data sources?”</p>

@@ -1,5 +1,7 @@
 ---
-title: "From Answering to Acting: RAG vs. Agents with Tools"
+title: "RAG vs Agents: When Should Your AI Stop Answering and Start Acting?"
+medium_title: "From Answering to Acting: RAG vs. Agents with Tools"
+video: soon
 subtitle: "One finds information. The other takes action. Knowing which you need is a design decision."
 date: 2026-03-01
 minutes: 3

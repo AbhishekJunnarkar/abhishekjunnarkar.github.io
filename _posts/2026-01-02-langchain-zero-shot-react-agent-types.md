@@ -1,5 +1,6 @@
 ---
-title: "ZERO_SHOT_REACT_DESCRIPTION vs CHAT_ZERO_SHOT_REACT_DESCRIPTION in LangChain: Agent Type Differences Explained"
+title: "LangChain Agent Types: What Really Changes Between ZERO_SHOT_REACT and CHAT_ZERO_SHOT_REACT?"
+medium_title: "ZERO_SHOT_REACT_DESCRIPTION vs CHAT_ZERO_SHOT_REACT_DESCRIPTION in LangChain: Agent Type Differences Explained"
 subtitle: "A practical breakdown of LangChain agent types, ReAct pattern, tool usage, and when to use each agent"
 date: 2026-01-02
 minutes: 6

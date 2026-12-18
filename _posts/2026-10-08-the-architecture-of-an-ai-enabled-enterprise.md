@@ -1,5 +1,6 @@
 ---
-title: "The Architecture of an AI-Enabled Enterprise"
+title: "AI Architecture: What Happens When Your Components Stop Being Predictable?"
+medium_title: "The Architecture of an AI-Enabled Enterprise"
 subtitle: "The architectural question is no longer how to integrate models. It is where judgement is allowed to live, and what it is allowed to touch."
 date: 2026-10-08
 minutes: 7

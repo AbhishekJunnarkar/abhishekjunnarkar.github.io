@@ -1,5 +1,7 @@
 ---
-title: "Innovation Is Not Invention, and It Is Not a Straight Line"
+title: "Innovation vs Invention: Why Do Great Ideas So Often Fail to Create Value?"
+medium_title: "Innovation Is Not Invention, and It Is Not a Straight Line"
+video: soon
 subtitle: "Why new technology rarely becomes economic value on its own, and what technology leaders must build so that it does."
 date: 2026-10-13
 featured: true

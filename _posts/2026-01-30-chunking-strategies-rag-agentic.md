@@ -1,5 +1,6 @@
 ---
-title: "Chunking Strategies in AI: RAG, Agentic Systems, and Machine Learning"
+title: "Chunking Strategies: Why Does How You Split Text Decide What Your AI Finds?"
+medium_title: "Chunking Strategies in AI: RAG, Agentic Systems, and Machine Learning"
 date: 2026-01-30
 minutes: 3
 series: agentic-systems

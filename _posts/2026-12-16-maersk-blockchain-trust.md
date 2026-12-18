@@ -1,5 +1,6 @@
 ---
-title: "The Box of Roses That Needed 30 People: What Maersk’s Blockchain Bet Taught Me About Trust"
+title: "Maersk Blockchain: Why Did One Box of Roses Need 30 People, and What Broke the Fix?"
+medium_title: "The Box of Roses That Needed 30 People: What Maersk’s Blockchain Bet Taught Me About Trust"
 subtitle: "Seven “did you know” questions about one of shipping’s boldest experiments, and why the technology was the easy part."
 date: 2026-12-16
 minutes: 3
@@ -10,6 +11,16 @@ canonical_url: https://medium.com/@abhishekjunnarkar/the-box-of-roses-that-neede
 medium_url: https://medium.com/@abhishekjunnarkar/the-box-of-roses-that-needed-30-people-what-maersks-blockchain-bet-taught-me-about-trust-aa9f79807a22
 full_text: true
 image: https://miro.medium.com/v2/resize:fit:700/0*3Fe1_I0wamVEjLW_
+hook: >-
+  A farmer in Kenya packs a box of roses. Before it reaches a vase in Europe, around 30 people and organisations will touch it, and more than 200 documents will chase it across two continents. Lose one form and the flowers wilt at the port. So why couldn't two of the biggest names in shipping and technology fix that with software?
+plot: >-
+  Maersk and IBM thought they could. They built TradeLens, one shared ledger that every party would write to, so the whole journey of a box sat in one place nobody could quietly edit. The pilots worked. The technology worked. Then they asked Maersk's competitors to put their shipping data on a platform Maersk owned 51% of, and the room went quiet.
+climax: >-
+  In November 2022 they announced it had not reached commercial viability, and early in 2023 it went offline. The code didn't fail. Trust did. **When a platform only works if everyone joins, the ecosystem is the product.**
+questions:
+  - "Why does a single box of flowers need around 30 helpers?"
+  - "What did Maersk's own Chief Commercial Officer say would make or break it?"
+  - "Which three lessons would I bring to any platform that needs rivals to join?"
 ---
 
 <hr><figure><img src="https://cdn-images-1.medium.com/max/800/0*3Fe1_I0wamVEjLW_" alt="" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@thewozzvisions?utm_source=medium&amp;utm_medium=referral">Norman Wozny</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral">Unsplash</a></figcaption></figure>

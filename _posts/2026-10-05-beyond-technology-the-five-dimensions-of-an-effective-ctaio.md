@@ -1,5 +1,6 @@
 ---
-title: "What Does It Take to Lead Technology in the Age of AI?"
+title: "CTAIO Leadership: What Does It Really Take to Lead Technology in the Age of AI?"
+medium_title: "What Does It Take to Lead Technology in the Age of AI?"
 subtitle: "The next great technology leader may not be the best technologist in the room. The job is moving to the seams between strategy, delivery, risk and people."
 date: 2026-10-05
 minutes: 7

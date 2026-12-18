@@ -1,5 +1,6 @@
 ---
-title: "Factfulness: The Thinking Upgrade I Didn’t Know I Needed"
+title: "Factfulness: Why Is the World Better Than Your Instincts Say?"
+medium_title: "Factfulness: The Thinking Upgrade I Didn’t Know I Needed"
 date: 2026-08-20
 minutes: 2
 series: leadership-and-thinking

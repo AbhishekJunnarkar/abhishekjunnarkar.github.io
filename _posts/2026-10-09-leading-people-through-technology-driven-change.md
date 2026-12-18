@@ -1,5 +1,6 @@
 ---
-title: "Leading People Through Technology-Driven Change"
+title: "Leading Change: What Are You Really Asking People to Accept?"
+medium_title: "Leading People Through Technology-Driven Change"
 subtitle: "You are asking people to change how they work while being unable to tell them what their work becomes. That is the actual leadership problem."
 date: 2026-10-09
 minutes: 7

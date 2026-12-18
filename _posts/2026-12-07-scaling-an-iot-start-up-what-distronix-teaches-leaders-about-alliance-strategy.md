@@ -1,5 +1,6 @@
 ---
-title: "Scaling an IoT Start-up: What Distronix Teaches Leaders About Alliance Strategy"
+title: "IoT Start-up Scaling: How Did Alliances Beat Hiring Sprees at Distronix?"
+medium_title: "Scaling an IoT Start-up: What Distronix Teaches Leaders About Alliance Strategy"
 subtitle: "A tiny Indian IIoT start-up grew its revenue about 150x between FY2015–16 and FY2018–19 by partnering instead of hiring. Here is how it did it, and the question it still had to answer."
 date: 2026-12-07
 minutes: 6

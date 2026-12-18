@@ -159,3 +159,14 @@ Career facts that the site, the chat, the MCP server and the agents may use live
 ## MCP endpoint and page-view counter
 
 `/mcp/index.json` is the content index the site's MCP server reads; it rebuilds itself on every push, so new stories and notes need no extra step. The Worker that serves the MCP endpoint and the anonymous page-view counter lives in `worker/`; setup and how the counter works are in `worker/README.md`. `worker_url` in `_config.yml` switches the MCP address and footer counters on.
+
+## Titles, story arc, sketches and video spaces
+
+- **Title formula:** lead with the keyword a reader would search for, then a curious question. `Keyword: Question that makes them need the answer?` Keep the original Medium title as `medium_title:`; the URL comes from the file name, so changing the title never breaks links.
+- **Story arc (optional front matter, rendered above the body):**
+  - `hook:` a moment, a surprising number or a tension, ending on a question.
+  - `plot:` what was at stake, what got in the way, what was tried. Only cleared, public facts.
+  - `climax:` the turning point in one memorable line (bold it).
+  - `questions:` two or three questions the story answers, shown as "Keep reading to find out".
+- **Pencil sketch:** every story shows `_includes/sketches/<slug>.svg` under the header. Add a sketch for each new story, or set `sketch: false`.
+- **Video space:** `video: soon` shows a 16:9 "Video explanation, coming soon" player. Replace it with the real video when it exists.

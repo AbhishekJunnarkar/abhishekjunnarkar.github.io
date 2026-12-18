@@ -1,5 +1,6 @@
 ---
-title: "The World Runs on Debt. Who Pays When the System Changes?"
+title: "Global Debt: Who Really Pays When the System Changes?"
+medium_title: "The World Runs on Debt. Who Pays When the System Changes?"
 subtitle: "From the dollar’s dominance to BRICS and de-dollarisation, the real story is who can borrow, at what cost, and who bears the consequences when the system changes."
 date: 2026-10-11
 minutes: 13

@@ -1,5 +1,6 @@
 ---
-title: "How Nations Innovate: The Four Forces That Shape Economic Growth"
+title: "National Innovation: What Four Forces Decide Which Countries Grow?"
+medium_title: "How Nations Innovate: The Four Forces That Shape Economic Growth"
 subtitle: "From government-funded research and consumer demand to industrial ecosystems and open innovation, how technology transforms economies — and why some nations turn ideas into prosperity faster than others."
 date: 2026-10-13
 minutes: 16

@@ -1,5 +1,6 @@
 ---
-title: "Responsible AI Is a Leadership Responsibility"
+title: "Responsible AI: Has Your Framework Ever Stopped You Shipping Anything?"
+medium_title: "Responsible AI Is a Leadership Responsibility"
 subtitle: "Principles are cheap and nearly universal. What distinguishes enterprises is whether anyone is accountable when the principles are inconvenient."
 date: 2026-10-08
 minutes: 7

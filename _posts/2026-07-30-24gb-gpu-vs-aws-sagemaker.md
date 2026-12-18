@@ -1,5 +1,6 @@
 ---
-title: "Should You Buy a 24 GB GPU or Use AWS SageMaker? A Practical Cost-Benefit Analysis"
+title: "24 GB GPU vs AWS SageMaker: Which Is Cheaper Once You Do the Real Maths?"
+medium_title: "Should You Buy a 24 GB GPU or Use AWS SageMaker? A Practical Cost-Benefit Analysis"
 date: 2026-07-30
 minutes: 4
 series: builders-notebook

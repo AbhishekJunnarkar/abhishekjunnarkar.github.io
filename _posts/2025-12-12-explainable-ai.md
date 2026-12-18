@@ -1,5 +1,6 @@
 ---
-title: "What Is Explainable AI, and Why Does It Matter?"
+title: "Explainable AI: Why Can't a Bank Ship a Model It Cannot Explain?"
+medium_title: "What Is Explainable AI, and Why Does It Matter?"
 subtitle: "What if the model’s answer is correct, but its reasoning isn’t?"
 date: 2025-12-12
 minutes: 4

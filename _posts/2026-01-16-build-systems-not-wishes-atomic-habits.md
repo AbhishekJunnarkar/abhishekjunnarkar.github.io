@@ -1,5 +1,6 @@
 ---
-title: "Build Systems, Not Wishes: Lessons from Atomic Habits"
+title: "Atomic Habits: Why Do Systems Beat Goals Every Single Time?"
+medium_title: "Build Systems, Not Wishes: Lessons from Atomic Habits"
 subtitle: "How small, repeatable habits drive real career growth."
 date: 2026-01-16
 minutes: 4

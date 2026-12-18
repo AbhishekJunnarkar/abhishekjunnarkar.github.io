@@ -1,5 +1,6 @@
 ---
-title: "The CTAIO’s Role in Building an AI-Ready Enterprise"
+title: "AI-Ready Enterprise: Why Can So Many Companies Demo AI and So Few Run It?"
+medium_title: "The CTAIO’s Role in Building an AI-Ready Enterprise"
 subtitle: "Readiness is not a model strategy. It is whether your organisation can safely put a probabilistic system into a process that matters."
 date: 2026-10-06
 minutes: 7

@@ -1,5 +1,6 @@
 ---
-title: "Ground Truth for Evaluating LLM-Based Agents"
+title: "Agent Evaluation: What Does Ground Truth Look Like When Every Answer Can Be Different?"
+medium_title: "Ground Truth for Evaluating LLM-Based Agents"
 subtitle: "Ground truth is what makes generative AI work in the enterprise."
 date: 2026-01-13
 featured: true

@@ -1,5 +1,6 @@
 ---
-title: "The Dark Side of LLMs"
+title: "LLM Risks: What Is the Dark Side Nobody Shows in the Demo?"
+medium_title: "The Dark Side of LLMs"
 subtitle: "Limitations and risks of LLMs: what every practitioner should know."
 date: 2025-11-23
 minutes: 4

@@ -1,5 +1,6 @@
 ---
-title: "8 String Patterns That Solve Almost Every String Problem"
+title: "String Algorithms: Can 8 Patterns Really Solve Almost Every String Problem?"
+medium_title: "8 String Patterns That Solve Almost Every String Problem"
 date: 2025-12-02
 minutes: 8
 series: builders-notebook

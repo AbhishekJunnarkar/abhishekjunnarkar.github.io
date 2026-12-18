@@ -1,5 +1,6 @@
 ---
-title: "Using Generative AI to Convert Database Schemas"
+title: "Database Migration with GenAI: Can AWS Turn Months of Schema Rewrites Into Days?"
+medium_title: "Using Generative AI to Convert Database Schemas"
 date: 2025-08-06
 minutes: 2
 series: builders-notebook

@@ -1,5 +1,6 @@
 ---
-title: "The Evolution of Agentic AI: Planning, Memory, Tool Use and Reflection"
+title: "Agentic AI Evolution: How Did Planning, Memory, Tools and Reflection Turn Chatbots Into Agents?"
+medium_title: "The Evolution of Agentic AI: Planning, Memory, Tool Use and Reflection"
 subtitle: "A practical anatomy of planning, memory, tool use and reflection."
 date: 2026-01-11
 minutes: 4
