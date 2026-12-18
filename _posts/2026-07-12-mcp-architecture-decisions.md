@@ -1,67 +1,40 @@
 ---
-title: "MCP Architecture Decisions"
-subtitle: "I’ve been asked recently about MCP architecture decisions"
+title: "MCP Architecture Decisions: One Server or Many?"
+subtitle: "One giant server or several small ones? Why I start modular."
 date: 2026-07-12
 minutes: 1
 series: agentic-systems
 tags: ["MCP", "Architecture"]
-description: "I’ve been asked recently about MCP architecture decisions"
+description: "Should you build one MCP server that connects to everything, or several small ones? Why I start modular, and when that changes."
 canonical_url: https://medium.com/@abhishekjunnarkar/mcp-architecture-decisions-efa3b0b175fb
 medium_url: https://medium.com/@abhishekjunnarkar/mcp-architecture-decisions-efa3b0b175fb
-full_text: false
+full_text: true
 image: https://miro.medium.com/v2/resize:fit:700/0*YHwuOD2yUbmrHpfI
 ---
 
-“If you’re deploying Model Context Protocol integrations, do you build one giant MCP server that connects to everything, or multiple servers for different data sources?”
-
-My answer is simple:
-
-Start modular.
-
-![](https://miro.medium.com/v2/resize:fit:700/0*YHwuOD2yUbmrHpfI)
-
-Photo by [Vlado Paunovic](https://unsplash.com/@vlado?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com/?utm_source=medium&utm_medium=referral)
-
-A single MCP server sounds attractive in the beginning. One deployment, one endpoint, one place to manage everything.
-
-But architecture decisions shouldn’t optimize for today’s complexity.
-
-They should optimize for tomorrow’s scale.
-
-As systems grow, monolithic integration layers become bottlenecks.
-
-A change to one data source affects everything else.
-
-Security boundaries blur.
-
-Maintenance becomes slower.
-
-And failures spread further than they should.
-
-That’s why I prefer modular MCP servers, each responsible for a specific domain or data source.
-
-One for CRM.
-
-One for internal knowledge bases.
-
-One for financial systems.
-
-One for operational data.
-
-The result is better isolation, easier maintenance, clearer ownership, and a much smaller blast radius when something breaks.
-
-The rollout strategy follows the same principle.
-
-Don’t connect everything at once.
-
-Start with the highest-value data source.
-
-Prove the workflow.
-
-Measure adoption.
-
-Then expand incrementally.
-
-Because in architecture, the goal isn’t to build the biggest system.
-
-It’s to build a system that can evolve without breaking.
+<hr><p>“If you’re deploying Model Context Protocol integrations, do you build one giant MCP server that connects to everything, or multiple servers for different data sources?”</p>
+<p>My answer is simple:</p>
+<p>Start modular.</p>
+<figure><img src="https://cdn-images-1.medium.com/max/800/0*YHwuOD2yUbmrHpfI" alt="" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@vlado?utm_source=medium&amp;utm_medium=referral">Vlado Paunovic</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral">Unsplash</a></figcaption></figure>
+<p>A single MCP server sounds attractive in the beginning. One deployment, one endpoint, one place to manage everything.</p>
+<p>But architecture decisions shouldn’t optimise for today’s complexity.</p>
+<p>They should optimise for tomorrow’s scale.</p>
+<p>As systems grow, monolithic integration layers become bottlenecks.</p>
+<p>A change to one data source affects everything else.</p>
+<p>Security boundaries blur.</p>
+<p>Maintenance becomes slower.</p>
+<p>And failures spread further than they should.</p>
+<p>That’s why I prefer modular MCP servers, each responsible for a specific domain or data source.</p>
+<p>One for CRM.</p>
+<p>One for internal knowledge bases.</p>
+<p>One for financial systems.</p>
+<p>One for operational data.</p>
+<p>The result is better isolation, easier maintenance, clearer ownership, and a much smaller blast radius when something breaks.</p>
+<p>The rollout strategy follows the same principle.</p>
+<p>Don’t connect everything at once.</p>
+<p>Start with the highest-value data source.</p>
+<p>Prove the workflow.</p>
+<p>Measure adoption.</p>
+<p>Then expand incrementally.</p>
+<p>Because in architecture, the goal isn’t to build the biggest system.</p>
+<p>It’s to build a system that can evolve without breaking.</p>

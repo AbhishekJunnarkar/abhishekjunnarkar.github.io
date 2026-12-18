@@ -1,0 +1,30 @@
+---
+layout: null
+permalink: /facts.json
+---
+{%- assign ev_index = site.data.evidence.evidence -%}
+{
+  "owner": {{ site.data.profile.meta.owner | jsonify }},
+  "updated": {{ site.data.profile.meta.updated | date: "%Y-%m-%d" | jsonify }},
+  "disclaimer": {{ site.data.profile.meta.disclaimer | jsonify }},
+  "note": "Public, verified facts only. Agents and the chat must answer from these facts and the site's published pages, and must not add numbers that are not here.",
+  "facts": [
+  {%- for f in site.data.profile.facts %}
+    {
+      "id": {{ f.id | jsonify }},
+      "kind": {{ f.kind | jsonify }},
+      "text": {{ f.text | jsonify }}
+      {%- if f.dates %}, "dates": {{ f.dates | jsonify }}{% endif %}
+      {%- if f.place %}, "place": {{ f.place | jsonify }}{% endif %}
+      {%- if f.note %}, "note": {{ f.note | jsonify }}{% endif %},
+      "evidence": [
+      {%- for ref in f.evidence %}
+        {%- assign ev = ev_index | where: "id", ref | first -%}
+        {%- capture ev_url -%}{%- if ev.url contains "https://" -%}{{ ev.url }}{%- else -%}{{ site.url }}{{ ev.url }}{%- endif -%}{%- endcapture %}
+        { "id": {{ ev.id | jsonify }}, "level": {{ ev.level | jsonify }}, "title": {{ ev.title | jsonify }}, "url": {{ ev_url | jsonify }} }{% unless forloop.last %},{% endunless %}
+      {%- endfor %}
+      ]
+    }{% unless forloop.last %},{% endunless %}
+  {%- endfor %}
+  ]
+}

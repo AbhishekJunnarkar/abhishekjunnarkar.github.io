@@ -69,3 +69,24 @@
     - name: Strategy
       note: Deciding what is worth building
       stories: [ai-engineering-leader-business-strategist, maersk-blockchain-trust]
+
+- slug: strategy-and-economics
+  name: Strategy and Economics
+  short: Strategy
+  blurb: What a Chief Technology and AI Officer has to understand beyond technology, from operating models and resilience to debt, innovation and the economics of AI.
+  layers:
+    - name: Leading technology
+      note: What the CTAIO role really asks for
+      stories: [beyond-technology-the-five-dimensions-of-an-effective-ctaio, the-ctaios-role-in-building-an-ai-ready-enterprise, leading-people-through-technology-driven-change, the-relevance-imperative-why-adaptability-and-innovation-define-the-future-of-technology]
+    - name: Strategy and execution
+      note: Why plans stall and how value is proved
+      stories: [why-technology-strategy-often-fails-at-execution, from-cloud-adoption-to-enterprise-transformation, from-technology-investment-to-measurable-business-value]
+    - name: Architecture and risk
+      note: Where judgement lives and who owns it
+      stories: [the-architecture-of-an-ai-enabled-enterprise, engineering-resilience-as-a-business-imperative, responsible-ai-is-a-leadership-responsibility]
+    - name: Economics
+      note: The conditions every roadmap runs in
+      stories: [the-ctaio-must-read-the-economy-not-just-the-technology-roadmap, the-world-runs-on-debt-who-pays-when-the-system-changes, every-technology-strategy-has-an-economic-philosophy, the-ai-economy-will-reward-some-skills-and-devalue-others]
+    - name: Innovation
+      note: How ideas become economic value
+      stories: [innovation-is-not-invention-how-ideas-become-economic-value, how-nations-innovate-the-four-forces-that-shape-economic-growth, scaling-an-iot-start-up-what-distronix-teaches-leaders-about-alliance-strategy]

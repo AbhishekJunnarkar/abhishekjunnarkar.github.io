@@ -144,6 +144,18 @@ If there is no real example, the page is `mode: approach` and the section is
 "How I'd approach it". No internal system names, ticket numbers, internal
 URLs or code.
 
+## The fact layer (_data/profile.yml and _data/evidence.yml)
+
+Career facts that the site, the chat, the MCP server and the agents may use live in `_data/profile.yml`, with their proof in `_data/evidence.yml`. Jekyll publishes them as `/facts.json`.
+
+- This repository is public, so only public facts go in. Private or uncleared facts stay in the private source-of-truth file.
+- Each fact has an `id`, `kind`, `text`, `sot` (the source-of-truth section it comes from) and `clearance`: `on-site` (already published here), `cleared-15dec` (internal metric cleared on 15 Dec 2026) or `public-repo` (personal project in a public repo).
+- Personal projects start with "Personal project" and are never described as employer work.
+- Evidence `level` is `verified-external`, `public-artefact` or `self-reported`. Photos follow the site rules: signers blurred, no ticket numbers or room details.
+- To add a fact: add the line to the source-of-truth file first, then add it here with its `sot` section and clearance.
+
+`tools/check_facts.py` runs in GitHub Actions on every push and pull request. It checks the schema and evidence links, and fails if any page contains an internal ticket reference or a term on the private blocklist (`tools/blocked_terms.sha256`, stored as hashes so the names are not published). Run it locally with `python3 tools/check_facts.py`; add a blocked term with `python3 tools/check_facts.py --hash "Term"`.
+
 ## MCP endpoint and page-view counter
 
 `/mcp/index.json` is the content index the site's MCP server reads; it rebuilds itself on every push, so new stories and notes need no extra step. The Worker that serves the MCP endpoint and the anonymous page-view counter lives in `worker/`; setup and how the counter works are in `worker/README.md`. `worker_url` in `_config.yml` switches the MCP address and footer counters on.

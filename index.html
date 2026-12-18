@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261217c">
+<link rel="stylesheet" href="styles.css?v=20261218a">
 <link rel="alternate" type="application/atom+xml" title="Stories by Abhishek Junnarkar" href="/feed.xml">
 <script>
 (function(){var d=document.documentElement;
@@ -157,7 +157,7 @@
           <h3>Senior Vice President — Agentic Platform Engineering &amp; Applied AI</h3>
           <span>J.P. Morgan Chase &amp; Co. · Hyderabad (Glasgow until May 2026) · Jan 2026 — Present</span>
         </div>
-        <div class="impact-badges"><span>173M+ MCP requests in 6 weeks</span><span>100k Terraform runs/day protected</span><span>28 AI opportunities · 4 in production</span><span>18 people led</span></div>
+        <div class="impact-badges"><span>173M+ MCP requests in 6 weeks</span><span>100k Terraform runs/day protected</span><span>28 AI opportunities · 4 in production</span><span>Leading teams since 2016</span></div>
         <p class="job-summary">Global AI Ambassador and India AI Lead for Terraform Enterprise. I architect agentic AI platforms on the firm's cloud foundation and build the first production version.</p>
         <button class="toggle-btn">Hide Details</button>
         <div class="collapsible" style="display:block;">
@@ -417,38 +417,55 @@
   <div class="about-links"><a href="stories/">All stories and series</a><a href="field-manual/">The Architect's Field Manual</a><a href="speaking/">Speaking and talks</a><a href="stories/subscribe/">Follow by RSS</a></div>
 </section>
 
-<section id="moments" class="section moments">
-    <h2>Moments</h2>
-    <div class="moments-grid">
-        <figure class="m-wide">
-            <img src="images/moments/talk-live-demo.jpg" alt="Abhishek presenting a live demo to a room of engineers" loading="lazy" width="1400" height="957">
-            <figcaption>Live demo for engineers at an internal tech community event, Hyderabad</figcaption>
-        </figure>
-        <figure>
-            <img src="images/moments/talk-mcp-server.jpg" alt="Abhishek presenting a slide titled Part 2: TFE MCP Server" loading="lazy" width="945" height="798">
-            <figcaption>Walking engineers through the Terraform Enterprise MCP server</figcaption>
-        </figure>
-        <figure>
-            <img src="images/moments/award-certificates.jpg" alt="Three Avenues to celebrate excellence award certificates" loading="lazy" width="1400" height="1050">
-            <figcaption>Three Annual 2026 excellence awards: Tech &amp; AI Innovation, Client Impact and Operational Excellence</figcaption>
-        </figure>
-        <figure>
-            <img src="images/moments/football-trophy.jpg" alt="Abhishek holding the inter-LoB football runners-up trophy" loading="lazy" width="710" height="930">
-            <figcaption>Runners-up, inter-LoB football tournament, Hyderabad 2026</figcaption>
-        </figure>
+<section id="moments" class="section moments" aria-roledescription="carousel" aria-label="Moments">
+    <div class="reel-head">
+        <h2>Moments</h2>
+        <div class="reel-controls">
+            <span class="reel-count" aria-live="polite"><b id="reel-now">1</b> / <span id="reel-total">4</span></span>
+            <button type="button" class="reel-btn" data-dir="-1" aria-label="Previous moment">&#8592;</button>
+            <button type="button" class="reel-btn" data-dir="1" aria-label="Next moment">&#8594;</button>
+        </div>
+    </div>
+    <div class="reel" tabindex="0" aria-label="Swipe or use arrow keys to move through moments">
+        <ol class="reel-track">
+            <li class="frame">
+                <figure>
+                    <div class="frame-img"><img src="images/moments/talk-live-demo.jpg" alt="Abhishek presenting a live demo to a room of engineers" loading="lazy" width="1400" height="957"></div>
+                    <figcaption><span class="frame-no">01</span>Live demo for engineers, Hyderabad tech community event</figcaption>
+                </figure>
+            </li>
+            <li class="frame">
+                <figure>
+                    <div class="frame-img"><img src="images/moments/talk-mcp-server.jpg" alt="Abhishek presenting a slide titled Part 2: TFE MCP Server" loading="lazy" width="945" height="798"></div>
+                    <figcaption><span class="frame-no">02</span>Walking engineers through the Terraform Enterprise MCP server</figcaption>
+                </figure>
+            </li>
+            <li class="frame">
+                <figure>
+                    <div class="frame-img"><img src="images/moments/award-certificates.jpg" alt="Three Avenues to celebrate excellence award certificates" loading="lazy" width="1400" height="1050"></div>
+                    <figcaption><span class="frame-no">03</span>Three Annual 2026 excellence awards: innovation, client impact, operations</figcaption>
+                </figure>
+            </li>
+            <li class="frame">
+                <figure>
+                    <div class="frame-img"><img src="images/moments/football-trophy.jpg" alt="Abhishek holding the inter-LoB football runners-up trophy" loading="lazy" width="710" height="930" style="object-position:50% 30%"></div>
+                    <figcaption><span class="frame-no">04</span>Runners-up, inter-LoB football tournament, Hyderabad 2026</figcaption>
+                </figure>
+            </li>
+        </ol>
     </div>
 </section>
 
 <section id="about" class="section about">
     <h2>About</h2>
     <p>
-        I'm an SVP and Enterprise AI Architect at J.P. Morgan, and a Global AI Ambassador. I've led teams since 2016, now 18 people across several groups, and I split my time roughly 60% on architecture and governance and 40% building in Python, from prototype to production.
+        I'm an SVP and Enterprise AI Architect at J.P. Morgan, where I lead agentic platform engineering and applied AI engineering. I'm also a Global AI Ambassador and the India AI Lead for Terraform Enterprise. I've led engineering teams since 2016 and today lead people across several groups, and I split my time roughly 60% on architecture and governance and 40% building in Python, from prototype to production.
     </p>
     <p style="margin-top:20px;">
-        My focus is the intersection of innovation and governance: making sure agentic AI and cloud platforms meet the security and compliance standards of global financial services while still moving at the pace the business needs.
+        My work sits where innovation meets governance: agentic AI and cloud platforms that meet the security and compliance bar of global financial services and still move at the pace the business needs. I architected and built the firm's first customer-released MCP server, which handled 173M+ MCP requests in its first six weeks. In 2026 I taught RAG, agent architectures and MCP across 10,300+ engineer attendances.
     </p>
     <p style="margin-top:20px;">
-        Outside engineering, I'm a marathon runner, and I bring the same discipline and long-term mindset to complex technology transformations.
+        I write up what I learn in my <a href="/stories/">Stories</a> and the <a href="/field-manual/">Field Manual</a>. Outside engineering, I run marathons, which is where I learned that long programmes are won on consistency, not sprints.
     </p>
     <div class="about-links">
         <a href="https://www.linkedin.com/in/abhishekjunnarkar/" target="_blank">LinkedIn</a>
@@ -478,7 +495,7 @@
   <p>© 2026 Abhishek Junnarkar · Enterprise AI Architect · <a href="mcp/">MCP</a><span data-count-wrap hidden> · <span data-count="site">0</span> page views since <span data-count="since">launch</span></span></p>
 </footer>
 
-<script src="script.js?v=20261217b"></script>
+<script src="script.js?v=20261217c"></script>
 <script src="assets/visits.js" defer></script>
 <script>
 (function(){
