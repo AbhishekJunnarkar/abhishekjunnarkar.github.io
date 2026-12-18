@@ -12,13 +12,14 @@ full_text: true
 hook: >-
   Every website wants to know how many people visited. Almost every counter answers that by watching people: cookies, IP addresses, fingerprints. I wanted a number visitors could see live on my own site, that survives every redeploy, and that tracks nobody. Is that even possible on free tiers?
 plot: >-
-  It meant a tiny Cloudflare Worker, a D1 database, and a set of rules I wouldn't bend: no cookies, no IPs, no user agents, bots ignored, Do Not Track respected. Then real life arrived. My Node version crashed the deploy tool, the database config still held a placeholder ID, and the dashboard showed blanks where the history should be.
-climax: >-
-  Each fix pointed the same way: **count events, not people.** One upsert per page per day, totals kept apart from history, and the whole design fits comfortably inside free limits.
+  It meant a tiny Cloudflare Worker, a D1 database, and rules I wouldn't bend: no cookies, no IPs, no user agents, bots ignored, Do Not Track respected. Then real life arrived. My Node version crashed the deploy tool, the database config still held a placeholder ID, and the dashboard showed blanks where the history should be. Each fix taught me something, and in the end they all pointed at the same idea.
 questions:
   - "How do you stop one visitor refreshing the page from inflating the count?"
   - "Why two tables instead of one, and what does each answer?"
   - "How far do free tiers actually stretch before you pay a penny?"
+burning: "What's the one idea that made a private, free, live counter possible?"
+climax: >-
+  **Count events, not people.** Once you stop trying to know who visited, cookies, IPs and fingerprints become unnecessary. One atomic upsert per page per day, totals kept apart from history, and the whole design fits comfortably inside free limits, with an honest label: page views, never visitors.
 ---
 
 <p class="sd-lead">A design breakdown of a page-view counter for a static website: count every page view, show live totals and daily history, keep counting across redeploys, and do it without cookies or storing anything about the visitor. It is the counter running on this site, so the numbers and the mistakes below are real. The structure is the one I use for any design: requirements, estimates, entities and API, a high-level design built requirement by requirement, then deep dives.</p>

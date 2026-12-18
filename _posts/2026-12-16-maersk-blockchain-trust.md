@@ -14,13 +14,13 @@ image: https://miro.medium.com/v2/resize:fit:700/0*3Fe1_I0wamVEjLW_
 hook: >-
   A farmer in Kenya packs a box of roses. Before it reaches a vase in Europe, around 30 people and organisations will touch it, and more than 200 documents will chase it across two continents. Lose one form and the flowers wilt at the port. So why couldn't two of the biggest names in shipping and technology fix that with software?
 plot: >-
-  Maersk and IBM thought they could. They built TradeLens, one shared ledger that every party would write to, so the whole journey of a box sat in one place nobody could quietly edit. The pilots worked. The technology worked. Then they asked Maersk's competitors to put their shipping data on a platform Maersk owned 51% of, and the room went quiet.
-climax: >-
-  In November 2022 they announced it had not reached commercial viability, and early in 2023 it went offline. The code didn't fail. Trust did. **When a platform only works if everyone joins, the ecosystem is the product.**
+  Maersk and IBM thought they could. They built TradeLens, one shared ledger that every party would write to, so the whole journey of a box sat in one place nobody could quietly edit. The pilots worked. The technology worked. Then they asked Maersk's competitors to put their shipping data on a platform Maersk owned 51% of, and the room went quiet. Four years later, the platform was gone.
 questions:
   - "Why does a single box of flowers need around 30 helpers?"
   - "What did Maersk's own Chief Commercial Officer say would make or break it?"
-  - "Which three lessons would I bring to any platform that needs rivals to join?"
+burning: "If the technology worked, what actually killed TradeLens?"
+climax: >-
+  Not the code. Trust. In November 2022 Maersk and IBM said TradeLens had not reached commercial viability, and early in 2023 it went offline, because too few rivals, ports and customs offices would write in a notebook their biggest competitor held the pen for. **When a platform only works if everyone joins, the ecosystem is the product, and neutrality has to be built in from day one.**
 ---
 
 <hr><figure><img src="https://cdn-images-1.medium.com/max/800/0*3Fe1_I0wamVEjLW_" alt="" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@thewozzvisions?utm_source=medium&amp;utm_medium=referral">Norman Wozny</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral">Unsplash</a></figcaption></figure>

@@ -163,10 +163,12 @@ Career facts that the site, the chat, the MCP server and the agents may use live
 ## Titles, story arc, sketches and video spaces
 
 - **Title formula:** lead with the keyword a reader would search for, then a curious question. `Keyword: Question that makes them need the answer?` Keep the original Medium title as `medium_title:`; the URL comes from the file name, so changing the title never breaks links.
-- **Story arc (optional front matter, rendered above the body):**
-  - `hook:` a moment, a surprising number or a tension, ending on a question.
-  - `plot:` what was at stake, what got in the way, what was tried. Only cleared, public facts.
-  - `climax:` the turning point in one memorable line (bold it).
-  - `questions:` two or three questions the story answers, shown as "Keep reading to find out".
+- **Story arc (front matter, rendered by the layout):**
+  - `hook:` make the reader information-hungry. A moment, a surprising number or a tension that raises questions in their mind.
+  - `questions:` the questions the hook raises, shown as "Keep reading to find out".
+  - `burning:` the single most interesting question from the hook. Do not answer it in the plot; keep raising its stakes.
+  - `plot:` maximum value in minimum time. It answers the other hook questions and builds up the burning one. Read every line and ask whether it adds value to the reader; cut it if not. Read it aloud to check whether it is boring.
+  - `climax:` shown at the END of the story, after the body: the burning question, answered in one memorable line (bold it).
+  - The story body is the long plot, so it must not give away the burning answer early.
 - **Pencil sketch:** every story shows `_includes/sketches/<slug>.svg` under the header. Add a sketch for each new story, or set `sketch: false`.
 - **Video space:** `video: soon` shows a 16:9 "Video explanation, coming soon" player. Replace it with the real video when it exists.

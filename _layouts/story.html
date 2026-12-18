@@ -15,14 +15,13 @@ layout: base
   {% if page.hook %}
   <section class="st-arc" aria-label="The story in three beats">
     <p class="st-beat"><span class="st-beat-l">Hook</span>{{ page.hook | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
-    {% if page.plot %}<p class="st-beat"><span class="st-beat-l">Plot</span>{{ page.plot | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>{% endif %}
-    {% if page.climax %}<p class="st-beat st-beat-c"><span class="st-beat-l">Climax</span>{{ page.climax | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>{% endif %}
-    {% if page.questions %}
+    {% if page.questions or page.burning %}
     <div class="st-curious">
       <p class="st-curious-h">Keep reading to find out</p>
-      <ul>{% for q in page.questions %}<li>{{ q }}</li>{% endfor %}</ul>
+      <ul>{% for q in page.questions %}<li>{{ q }}</li>{% endfor %}{% if page.burning %}<li class="st-burn-q">And the burning one: {{ page.burning }} <em>(answered at the end)</em></li>{% endif %}</ul>
     </div>
     {% endif %}
+    {% if page.plot %}<p class="st-beat"><span class="st-beat-l">Plot</span>{{ page.plot | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>{% endif %}
   </section>
   {% endif %}
 
@@ -38,6 +37,14 @@ layout: base
   <div class="st-prose">
     {{ content }}
   </div>
+
+  {% if page.climax %}
+  <section class="st-climax" aria-label="Climax">
+    <p class="st-climax-l">Climax · the burning question</p>
+    {% if page.burning %}<h2>{{ page.burning }}</h2>{% endif %}
+    <p>{{ page.climax | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+  </section>
+  {% endif %}
 
   {% if page.full_text == false %}
   <aside class="st-continue">
