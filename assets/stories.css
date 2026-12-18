@@ -466,3 +466,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #2f5f
 .st-climax h2{margin:0 0 12px;font-size:1.5rem;line-height:1.3;color:#fff}
 .st-climax p{margin:0;font-size:1.12rem;line-height:1.7}.st-climax strong{color:#ffd2ad}
 .st-curious + .st-beat{margin-top:26px}
+/* Story arc reads as prose: no visible labels */
+.st-beat{padding-left:0}
+.st-beat-h{font-size:1.3rem;line-height:1.65}
+.st-curious{margin-left:0}
+.st-arc{max-width:760px;padding:0 0}@media(max-width:800px){.st-arc{padding:0 20px}}
