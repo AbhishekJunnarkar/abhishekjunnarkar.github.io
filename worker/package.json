@@ -1,0 +1,17 @@
+{
+  "name": "abhishek-site-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Public read-only MCP server and anonymous page-view counter for abhishekjunnarkar.github.io",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:migrate": "wrangler d1 migrations apply site-stats --remote",
+    "db:migrate:local": "wrangler d1 migrations apply site-stats --local",
+    "test": "node test/smoke.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.175.0"
+  }
+}

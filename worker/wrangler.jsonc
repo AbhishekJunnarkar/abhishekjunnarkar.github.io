@@ -1,0 +1,32 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Public address after deploy: https://abhishek-mcp.<your-subdomain>.workers.dev
+  "name": "abhishek-mcp",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "observability": { "enabled": true },
+
+  "vars": {
+    "SITE_URL": "https://abhishekjunnarkar.github.io",
+    // Origins allowed to count page views (comma-separated). Add http://localhost:4000 to test locally.
+    "ALLOWED_ORIGINS": "https://abhishekjunnarkar.github.io"
+  },
+
+  // Page-view counts. Create once with: npx wrangler d1 create site-stats
+  // then paste the database_id it prints here, and run: npm run db:migrate
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "site-stats",
+      "database_id": "PASTE-DATABASE-ID-HERE",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  // Per-IP limits, counted in memory by Cloudflare per location. Nothing is stored.
+  "ratelimits": [
+    { "name": "MCP_LIMITER", "namespace_id": "4101", "simple": { "limit": 60, "period": 60 } },
+    { "name": "HIT_LIMITER", "namespace_id": "4102", "simple": { "limit": 30, "period": 60 } }
+  ]
+}

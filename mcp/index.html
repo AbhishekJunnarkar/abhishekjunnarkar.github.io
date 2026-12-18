@@ -1,0 +1,115 @@
+---
+layout: base
+title: Ask my writing from your AI assistant (MCP)
+description: A public, read-only Model Context Protocol server for this site. Connect it to Claude, ChatGPT, VS Code or Claude Code and ask questions across my stories and Field Manual notes.
+permalink: /mcp/
+---
+{%- assign endpoint = site.worker_url | append: '/mcp' -%}
+<section class="st-hero">
+  <span class="st-kicker">Model Context Protocol · Live</span>
+  <h1>Ask my writing from your own AI assistant</h1>
+  <p class="st-lede">This site runs its own MCP server. Add one address to Claude, ChatGPT, VS Code or Claude Code, and your assistant can search and read every story and Field Manual note here, then answer with links back to the source. It is the same pattern I use at work to put platforms in front of AI clients: read-only tools, a clear contract and guardrails, here at personal scale.</p>
+  {%- if site.worker_url != "" %}
+  <div class="st-feedbox mcp-endpoint">
+    <code id="mcp-url">{{ endpoint }}</code>
+    <button type="button" class="st-btn" id="copy-mcp">Copy address</button>
+  </div>
+  <p class="mcp-facts">Streamable HTTP · No sign-in · Read-only · <span data-count-wrap="mcp" hidden><b data-count="mcp">0</b> tool calls answered so far</span></p>
+  {%- endif %}
+</section>
+
+<section class="st-section" aria-labelledby="connect-h">
+  <h2 class="st-h2" id="connect-h">Connect in a minute</h2>
+  <div class="sp-topics">
+    <article class="sp-topic">
+      <h3>Claude (web and desktop)</h3>
+      <p>Open <b>Customize › Connectors</b>, choose <b>Add custom connector</b>, paste the address and pick <b>No sign-in</b>. Then turn it on for a chat from the <b>+</b> menu under Connectors. Works on Free, Pro and Max plans.</p>
+    </article>
+    <article class="sp-topic">
+      <h3>ChatGPT</h3>
+      <p>Open <b>Plugins</b>, select <b>+</b> and <b>Add custom MCP server</b>, paste the address and choose <b>No authentication</b>. Depending on your plan you may need to switch on developer mode first.</p>
+    </article>
+    <article class="sp-topic">
+      <h3>Claude Code</h3>
+      <pre class="mcp-code"><code>claude mcp add --transport http abhishek {{ endpoint }}</code></pre>
+    </article>
+    <article class="sp-topic">
+      <h3>VS Code, Cursor and other clients</h3>
+      <pre class="mcp-code"><code>{ "servers": { "abhishek": {
+    "type": "http",
+    "url": "{{ endpoint }}" } } }</code></pre>
+    </article>
+  </div>
+</section>
+
+<section class="st-section" aria-labelledby="ask-h">
+  <h2 class="st-h2" id="ask-h">Things to ask</h2>
+  <ul class="mcp-asks">
+    <li>“What does Abhishek recommend when designing an MCP server for an enterprise platform? Cite the pages.”</li>
+    <li>“Summarise his view on RAG versus agents with tools, with links.”</li>
+    <li>“Which Field Manual notes cover resilience, and what trade-offs does he defend?”</li>
+    <li>“List his stories on AI governance and evaluation, newest first.”</li>
+  </ul>
+</section>
+
+<section class="st-section" aria-labelledby="tools-h">
+  <h2 class="st-h2" id="tools-h">The tools</h2>
+  <div class="sp-topics">
+    <article class="sp-topic"><h3><code>search</code></h3><p>Ranked keyword search over stories, Field Manual notes and planned topics, with snippets and ids.</p></article>
+    <article class="sp-topic"><h3><code>fetch</code></h3><p>The full text of one piece by id or URL, with its date, series, tags and a link to the original.</p></article>
+    <article class="sp-topic"><h3><code>list_writing</code></h3><p>Everything on the site, newest first, filtered by type, series or tag.</p></article>
+    <article class="sp-topic"><h3><code>about_author</code></h3><p>A short public profile, the series I write and links to my other pages.</p></article>
+  </div>
+  <p class="sp-formats">All four are marked read-only. Search and fetch follow the shape ChatGPT expects for research connectors, so the same server works across clients.</p>
+</section>
+
+<section class="st-section" aria-labelledby="how-h">
+  <h2 class="st-h2" id="how-h">How it is built</h2>
+  <figure class="fm-figure mcp-figure" role="group" aria-labelledby="mcp-fig-cap">
+    <svg viewBox="0 0 760 210" role="img" aria-label="AI clients call a Cloudflare Worker over MCP. The Worker reads a JSON index that GitHub Pages rebuilds from the site on every push, and keeps anonymous counts in Cloudflare D1.">
+      <defs><marker id="mcp-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4A78B0"/></marker></defs>
+      <text x="20" y="34" font-size="11" font-weight="600" letter-spacing="1.6" fill="#4A78B0">AI CLIENTS</text>
+      <rect x="20" y="48" width="150" height="34" rx="12" fill="#fff" stroke="#CED5E0"/><text x="95" y="70" text-anchor="middle" font-size="12.5" fill="#0F1B31">Claude</text>
+      <rect x="20" y="92" width="150" height="34" rx="12" fill="#fff" stroke="#CED5E0"/><text x="95" y="114" text-anchor="middle" font-size="12.5" fill="#0F1B31">ChatGPT</text>
+      <rect x="20" y="136" width="150" height="34" rx="12" fill="#fff" stroke="#CED5E0"/><text x="95" y="158" text-anchor="middle" font-size="12.5" fill="#0F1B31">VS Code · Claude Code</text>
+      <path d="M176 109H262" stroke="#4A78B0" stroke-width="1.6" marker-end="url(#mcp-a)"/>
+      <text x="219" y="100" text-anchor="middle" font-size="11" fill="#59627E">MCP over HTTPS</text>
+      <rect x="270" y="40" width="220" height="150" rx="16" fill="#0F1B31"/>
+      <text x="380" y="68" text-anchor="middle" font-size="13.5" font-weight="600" fill="#fff">Cloudflare Worker</text>
+      <text x="380" y="94" text-anchor="middle" font-size="11.5" fill="#C9D6EA">4 read-only tools</text>
+      <text x="380" y="114" text-anchor="middle" font-size="11.5" fill="#C9D6EA">per-IP rate limit</text>
+      <text x="380" y="134" text-anchor="middle" font-size="11.5" fill="#C9D6EA">stateless, no sign-in</text>
+      <text x="380" y="154" text-anchor="middle" font-size="11.5" fill="#C9D6EA">5-minute content cache</text>
+      <path d="M496 80H582" stroke="#4A78B0" stroke-width="1.6" marker-end="url(#mcp-a)"/>
+      <text x="539" y="71" text-anchor="middle" font-size="11" fill="#59627E">reads</text>
+      <rect x="590" y="50" width="150" height="58" rx="12" fill="#fff" stroke="#CED5E0"/>
+      <text x="665" y="74" text-anchor="middle" font-size="12.5" fill="#0F1B31">GitHub Pages</text>
+      <text x="665" y="93" text-anchor="middle" font-size="11" fill="#59627E">/mcp/index.json</text>
+      <path d="M496 150H582" stroke="#4A78B0" stroke-width="1.6" marker-end="url(#mcp-a)"/>
+      <text x="539" y="141" text-anchor="middle" font-size="11" fill="#59627E">counts</text>
+      <rect x="590" y="122" width="150" height="58" rx="12" fill="#fff" stroke="#CED5E0"/>
+      <text x="665" y="146" text-anchor="middle" font-size="12.5" fill="#0F1B31">Cloudflare D1</text>
+      <text x="665" y="165" text-anchor="middle" font-size="11" fill="#59627E">anonymous totals</text>
+    </svg>
+    <figcaption id="mcp-fig-cap" class="st-meta">Publishing a story rebuilds the index, and the Worker picks it up within five minutes. No redeploy, no database of content.</figcaption>
+  </figure>
+  <div class="sp-topics mcp-choices">
+    <article class="sp-topic"><h3>Read-only by design</h3><p>No tool can change anything, and every tool is marked read-only so clients know it is safe to call.</p></article>
+    <article class="sp-topic"><h3>Public content only</h3><p>The server only sees what is already published here. Drafts and unpublished pieces never reach the index.</p></article>
+    <article class="sp-topic"><h3>Guardrails</h3><p>Per-IP rate limits, capped request and response sizes, strict input schemas and clear errors instead of guesses.</p></article>
+    <article class="sp-topic"><h3>Current and backward compatible</h3><p>Speaks the stateless 2026-07-28 MCP revision and the earlier initialize handshake, so new and existing clients both connect.</p></article>
+    <article class="sp-topic"><h3>Private by default</h3><p>Questions and tool arguments are never stored. Only a running count per tool is kept, with no IP addresses or user ids.</p></article>
+    <article class="sp-topic"><h3>Open source</h3><p>About 550 lines of dependency-free JavaScript. <a href="https://github.com/AbhishekJunnarkar/abhishekjunnarkar.github.io/tree/master/worker">Read the code</a>.</p></article>
+  </div>
+  <p class="sp-formats">For the full design review of an MCP server at enterprise scale, read <a href="{{ '/field-manual/mcp-server-design/' | relative_url }}">An MCP server for an infrastructure-as-code platform</a>. Prefer plain text? There is also <a href="{{ '/llms.txt' | relative_url }}">llms.txt</a>.</p>
+</section>
+<script>
+  (function () {
+    var b = document.getElementById('copy-mcp'); if (!b) return;
+    b.addEventListener('click', function () {
+      navigator.clipboard.writeText(document.getElementById('mcp-url').textContent.trim()).then(function () {
+        b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy address'; }, 2000);
+      });
+    });
+  })();
+</script>

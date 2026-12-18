@@ -155,3 +155,7 @@ Career facts that the site, the chat, the MCP server and the agents may use live
 - To add a fact: add the line to the source-of-truth file first, then add it here with its `sot` section and clearance.
 
 `tools/check_facts.py` runs in GitHub Actions on every push and pull request. It checks the schema and evidence links, and fails if any page contains an internal ticket reference or a term on the private blocklist (`tools/blocked_terms.sha256`, stored as hashes so the names are not published). Run it locally with `python3 tools/check_facts.py`; add a blocked term with `python3 tools/check_facts.py --hash "Term"`.
+
+## MCP endpoint and page-view counter
+
+`/mcp/index.json` is the content index the site's MCP server reads; it rebuilds itself on every push, so new stories and notes need no extra step. The Worker that serves the MCP endpoint and the anonymous page-view counter lives in `worker/`; setup and how the counter works are in `worker/README.md`. `worker_url` in `_config.yml` switches the MCP address and footer counters on.

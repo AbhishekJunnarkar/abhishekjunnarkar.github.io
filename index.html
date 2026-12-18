@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261217c">
+<link rel="stylesheet" href="styles.css?v=20261218a">
 <link rel="alternate" type="application/atom+xml" title="Stories by Abhishek Junnarkar" href="/feed.xml">
 <script>
 (function(){var d=document.documentElement;
@@ -123,6 +123,27 @@
             <p>A six-layer reference architecture for agentic and RAG systems: consent gate, layered guardrails, PII redaction with Presidio, tracing with Langfuse, audit logging in ChromaDB and evaluation with TruLens. <a href="https://github.com/mlmarketplace" target="_blank">github.com/mlmarketplace</a></p>
         </div>
     </div>
+</section>
+
+<section id="mcp" class="section mcp-band-wrap" aria-labelledby="mcp-h">
+  <div class="mcp-band">
+    <div class="mcp-band-text">
+      <span class="mcp-live"><i></i>Live on this site · Model Context Protocol</span>
+      <h2 id="mcp-h">Ask my writing from your own AI assistant</h2>
+      <p>This portfolio runs its own MCP server. Connect it to Claude, ChatGPT, VS Code or Claude Code and your assistant can search and read every story and Field Manual note here, then answer with links back to the source. Read-only, rate-limited and open source: the same pattern I use to put enterprise platforms in front of AI clients.</p>
+      <div class="mcp-band-cta">
+        <a class="mcp-btn" href="mcp/">Connect your assistant</a>
+        <a class="mcp-btn ghost" href="field-manual/mcp-server-design/">Read the enterprise design review</a>
+      </div>
+      <p class="mcp-band-count" data-count-wrap="mcp" hidden><b data-count="mcp">0</b> tool calls answered through the MCP endpoint so far</p>
+    </div>
+    <ul class="mcp-band-tools" aria-label="MCP tools">
+      <li><code>search</code><span>across stories and notes</span></li>
+      <li><code>fetch</code><span>full text with citations</span></li>
+      <li><code>list_writing</code><span>by series, tag or type</span></li>
+      <li><code>about_author</code><span>public profile and links</span></li>
+    </ul>
+  </div>
 </section>
 
 <section id="experience" class="section">
@@ -471,10 +492,11 @@
 </main>
 
 <footer>
-  <p>© 2026 Abhishek Junnarkar · Enterprise AI Architect</p>
+  <p>© 2026 Abhishek Junnarkar · Enterprise AI Architect · <a href="mcp/">MCP</a><span data-count-wrap hidden> · <span data-count="site">0</span> page views since <span data-count="since">launch</span></span></p>
 </footer>
 
 <script src="script.js?v=20261217c"></script>
+<script src="assets/visits.js" defer></script>
 <script>
 (function(){
   var d=document.documentElement; if(!d.classList.contains('pre')) return;
