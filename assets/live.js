@@ -117,7 +117,20 @@
     if (!API || !window.fetch) { $('lv-status').textContent = 'Telemetry is switched off on this build.'; return; }
     fetch(API + '/stats/series?days=' + days).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (d) { last = d; drawTelemetry(d); })
-      .catch(function () { $('lv-status').textContent = 'Telemetry is offline right now. Writing numbers are still current.'; document.querySelector('.lv').classList.remove('is-live'); });
+      .catch(function () {
+        // Older Worker without /stats/series: still show the running totals.
+        fetch(API + '/stats?path=/').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+          $('k-site').textContent = fmt(d.site_views);
+          $('k-mcp').textContent = fmt(d.mcp_tool_calls);
+          var since = d.counting_since ? 'since ' + new Date(d.counting_since + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : '';
+          $('k-site-d').textContent = since; $('k-mcp-d').textContent = since;
+          var wait = '<p class="lv-empty">Daily history appears once the Worker is updated.</p>';
+          $('ch-tools').innerHTML = wait; $('top-pages').innerHTML = '';
+          var s = clear($('ch-traffic')); el(s, 'text', { x: 12, y: 24 }, 'Daily history appears once the Worker is updated.');
+          $('lv-status').textContent = 'Live totals · daily history pending a Worker update';
+          document.querySelector('.lv').classList.add('is-live');
+        }).catch(function () { $('lv-status').textContent = 'Telemetry is offline right now. Writing numbers are still current.'; document.querySelector('.lv').classList.remove('is-live'); });
+      });
   }
   document.querySelectorAll('.lv-range button').forEach(function (b) {
     b.addEventListener('click', function () {
