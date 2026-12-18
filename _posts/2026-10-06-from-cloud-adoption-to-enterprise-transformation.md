@@ -11,6 +11,16 @@ canonical_url: https://medium.com/@realagentic/from-cloud-adoption-to-enterprise
 medium_url: https://medium.com/@realagentic/from-cloud-adoption-to-enterprise-transformation-a7020db058da
 full_text: true
 image: https://miro.medium.com/v2/resize:fit:700/0*VMoHgG8e0ZYwQixf
+hook: >-
+  Years of migration. Real engineering effort. Genuine complexity navigated. And at the end, instead of triumph, a quiet question in the room: was that it? The bill went up, delivery is a bit faster in places, and the promised transformation never quite arrived. Why?
+questions:
+  - "What's the difference between migrating to the cloud and transforming on it?"
+  - "Which five tests tell you which one you did?"
+burning: "What is the half of cloud transformation that most enterprises never deliver, and why does it matter for AI?"
+plot: >-
+  I've come to think this disappointment is predictable, the result of a category error. Moving workloads is a technical programme with a finish line. Changing how the organisation moves is something else, and it can't be delivered by a migration plan. Five tests separate the enterprises that transformed from the ones that just moved.
+climax: >-
+  **The organisational half: operating models, decision rights, accountability for cost and reliability, and the shape of central functions.** It's the half the AI agenda will be built on. Those who complete it will find AI governable and fast; those who didn't will discover, one initiative at a time, which foundations they skipped.
 ---
 
 ![](https://miro.medium.com/v2/resize:fit:700/0*VMoHgG8e0ZYwQixf)

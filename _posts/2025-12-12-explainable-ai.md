@@ -11,6 +11,17 @@ canonical_url: https://medium.com/@abhishekjunnarkar/explainable-ai-all-i-learne
 medium_url: https://medium.com/@abhishekjunnarkar/explainable-ai-all-i-learned-and-you-need-to-know-is-here-8f21224f29c7
 full_text: true
 image: https://miro.medium.com/v2/resize:fit:700/1*ZYQ8qqB0BWkS5tjFHz-MYg.png
+hook: >-
+  A loan-approval model approves the right customer. Everyone is happy. Then someone looks inside and finds it didn't weigh income or credit history at all. It latched onto a shortcut in the data. The answer was correct. Was the decision?
+questions:
+  - "What's the difference between a model that reasons and one that predicts?"
+  - "What warning signs show a model is right for the wrong reasons?"
+  - "How does explainable AI differ from traditional AI?"
+burning: "Why can't a bank simply use a model that gets the right answers?"
+plot: >-
+  Many models, especially large language models, don't truly reason. They predict patterns, so they can land on the right answer by luck, coincidence or shortcuts. In a loan model or a fraud detector that means correct outputs today and real failures tomorrow, because nobody can see the logic that produced them.
+climax: >-
+  **Because if a bank can't explain a decision, it legally can't use it.** Explainability isn't a bonus feature; it's a safety requirement. If AI is going to influence real people's lives, it must explain itself clearly and honestly.
 ---
 
 <hr><p>A clear guide to how “Explainable AI” works, why models make flawed decisions, and why banks must understand their AI systems.</p>

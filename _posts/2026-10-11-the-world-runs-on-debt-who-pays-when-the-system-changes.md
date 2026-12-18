@@ -11,6 +11,17 @@ canonical_url: https://medium.com/@realagentic/the-world-runs-on-debt-who-pays-w
 medium_url: https://medium.com/@realagentic/the-world-runs-on-debt-who-pays-when-the-system-changes-d5653a68dfb1
 full_text: true
 image: https://cdn-images-1.medium.com/max/1024/0*NFhWJ-TqOAZhcSjk
+hook: >-
+  A government wants a new power plant. A company wants to expand. A country needs to import energy. A tech giant wants billions for data centres and chips. All four face the same question: where will the money come from? And when the cost of that money changes, who ends up paying?
+questions:
+  - "Why did the US dollar become central to the global system?"
+  - "What's the hidden danger of borrowing in a foreign currency?"
+  - "What is actually changing with BRICS and de-dollarisation?"
+burning: "So who pays when debt servicing becomes more expensive?"
+plot: >-
+  Debt finances roads, hospitals, businesses and technological progress, letting societies invest before they've saved. But it brings obligations: interest, repayment and, for foreign-currency loans, exchange-rate risk. Decisions made years ago can suddenly constrain today. The dollar's dominance, the petrodollar story and talk of de-dollarisation all shape who can borrow, and at what cost.
+climax: >-
+  **Not just bondholders and finance ministries.** When debt service gets more expensive, it absorbs money that could have gone to infrastructure, education, healthcare and electricity, so the cost lands on public services and future growth. Developing countries' external debt alone stood at $12.3 trillion in 2025, according to UNCTAD. For technology leaders, the cost of money decides which investments are worth making.
 ---
 
 <figure><img alt="" src="https://cdn-images-1.medium.com/max/1024/0*NFhWJ-TqOAZhcSjk" /></figure>

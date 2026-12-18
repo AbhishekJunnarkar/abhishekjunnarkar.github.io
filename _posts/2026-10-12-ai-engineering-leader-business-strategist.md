@@ -11,6 +11,16 @@ canonical_url: https://medium.com/ai-in-plain-english/why-every-ai-engineering-l
 medium_url: https://medium.com/ai-in-plain-english/why-every-ai-engineering-leader-must-think-like-a-business-strategist-87651d640cb3
 full_text: true
 image: https://miro.medium.com/v2/resize:fit:700/0*P_-43UksFn2aM5D_
+hook: >-
+  Every proposal that lands on a technology leader's desk hides two questions. The first, can we build this, is the one engineers are trained and rewarded to answer. The second is harder, and most of us skip it. What is it?
+questions:
+  - "Why is strategy as much about what you don't build?"
+  - "Which six questions should you ask before committing capacity?"
+burning: "As AI makes building easier, which organisations will the future belong to?"
+plot: >-
+  The second question is: should we build this at all, given everything else the same people, time and money could do? Answering it means looking beyond feasibility to where the business is heading, what's already committed and what must be deprioritised to make room for something more valuable. That is strategy, and it's becoming the engineering leader's job too.
+climax: >-
+  **Not those that build the most AI, but those that know what to build, why it matters and when not to build at all.** As building gets cheaper, choosing wisely becomes one of the most important responsibilities of technology leadership.
 ---
 
 <hr><figure><img src="https://cdn-images-1.medium.com/max/800/0*P_-43UksFn2aM5D_" alt="" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@jeshoots?utm_source=medium&amp;utm_medium=referral">JESHOOTS.COM</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral">Unsplash</a></figcaption></figure>

@@ -10,6 +10,17 @@ description: "As artificial intelligence changes the economics of knowledge work
 canonical_url: https://medium.com/@realagentic/the-ai-economy-will-reward-some-skills-and-devalue-others-35f962924efe
 medium_url: https://medium.com/@realagentic/the-ai-economy-will-reward-some-skills-and-devalue-others-35f962924efe
 full_text: true
+hook: >-
+  A first draft, a software function, a financial summary, a market analysis: AI can now produce each in seconds. Tasks that took years of practice are open to people with far less experience. So here's the uncomfortable question every professional should ask: what exactly makes my contribution valuable now?
+questions:
+  - "Which skills are getting cheaper, and which more valuable?"
+  - "Is AI weakening the traditional apprenticeship?"
+  - "What does this mean for a CTAIO building a team?"
+burning: "What single question should you build your career, and your AI strategy, around?"
+plot: >-
+  Careers used to be built on accumulating expertise and producing reliable output faster than others. AI is splitting work into two paths. The advantage shifts from producing information to interpreting it, from executing instructions to framing problems, from specialist execution to systems thinking, and from individual expertise to accountable judgement. The awkward part: if juniors no longer do the routine work, how do they learn?
+climax: >-
+  **"What can I contribute that becomes more valuable when AI is part of the equation?"** Not just what you can do, but what grows in value alongside AI. Keep reassessing where your value comes from, and so should your organisation.
 ---
 
 <p>There is an uncomfortable question every professional should be asking:</p>

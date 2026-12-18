@@ -2,7 +2,7 @@
 title: "MCP Architecture: Should You Build One Server or Many?"
 medium_title: "MCP Architecture Decisions: One Server or Many?"
 video: soon
-subtitle: "One giant server or several small ones? Why I start modular."
+subtitle: "One giant server or several small ones? The choice decides how your MCP estate ages."
 date: 2026-07-12
 featured: true
 minutes: 1
@@ -26,8 +26,7 @@ climax: >-
 ---
 
 <hr><p>“If you’re deploying Model Context Protocol integrations, do you build one giant MCP server that connects to everything, or multiple servers for different data sources?”</p>
-<p>My answer is simple:</p>
-<p>Start modular.</p>
+<p>Before I give my answer, look at what happens to each option as it grows.</p>
 <figure><img src="https://cdn-images-1.medium.com/max/800/0*YHwuOD2yUbmrHpfI" alt="" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@vlado?utm_source=medium&amp;utm_medium=referral">Vlado Paunovic</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral">Unsplash</a></figcaption></figure>
 <p>A single MCP server sounds attractive in the beginning. One deployment, one endpoint, one place to manage everything.</p>
 <p>But architecture decisions shouldn’t optimise for today’s complexity.</p>
@@ -37,7 +36,7 @@ climax: >-
 <p>Security boundaries blur.</p>
 <p>Maintenance becomes slower.</p>
 <p>And failures spread further than they should.</p>
-<p>That’s why I prefer modular MCP servers, each responsible for a specific domain or data source.</p>
+<p>That’s why my answer is simple: start modular. I prefer modular MCP servers, each responsible for a specific domain or data source.</p>
 <p>One for CRM.</p>
 <p>One for internal knowledge bases.</p>
 <p>One for financial systems.</p>

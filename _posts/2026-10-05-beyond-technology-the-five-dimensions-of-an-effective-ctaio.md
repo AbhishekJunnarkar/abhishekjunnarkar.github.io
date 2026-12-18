@@ -11,6 +11,16 @@ canonical_url: https://medium.com/@realagentic/beyond-technology-the-five-dimens
 medium_url: https://medium.com/@realagentic/beyond-technology-the-five-dimensions-of-an-effective-ctaio-cab78a18e393
 full_text: true
 image: https://miro.medium.com/v2/resize:fit:700/0*unvy614u_etbODJE
+hook: >-
+  The next great CTO may not be the best technologist in the room. That should worry every technology leader who built a career on knowing the most. So what will the job be judged on instead?
+questions:
+  - "Why does AI move the hardest problems outside the technology?"
+  - "What are the five dimensions a CTAIO has to hold together?"
+burning: "Who would I rather be led by in the age of AI?"
+plot: >-
+  For a long time, the most senior technologist was the person who understood the technology best: who could judge an architecture, kill a bad build-versus-buy decision and keep systems running at scale. AI changes that. The hardest problems now sit between technology, strategy, people, governance and execution, and that's where the role is won or lost.
+climax: >-
+  **Someone who integrates all five dimensions adequately, rather than someone exceptional at one and blind to four.** The second profile is more impressive in a meeting. The first one survives contact with an enterprise.
 ---
 
 > **The next great CTO may not be the best technologist in the room. That should worry every technology leader who built a career on knowing the most.**

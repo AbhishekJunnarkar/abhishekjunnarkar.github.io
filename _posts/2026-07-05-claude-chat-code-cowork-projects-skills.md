@@ -10,6 +10,16 @@ description: "A simple guide to each Claude workspace and how to choose the righ
 canonical_url: https://medium.com/@abhishekjunnarkar/claude-chat-vs-code-vs-cowork-vs-projects-vs-skills-everything-you-need-to-know-047fe4c368ad
 medium_url: https://medium.com/@abhishekjunnarkar/claude-chat-vs-code-vs-cowork-vs-projects-vs-skills-everything-you-need-to-know-047fe4c368ad
 full_text: true
+hook: >-
+  Most people use Claude the way they use every chatbot: open a chat, type a prompt, get an answer, start over. It works, and it's exactly why so many feel AI only gives them small gains. What are they missing?
+questions:
+  - "What is each Claude workspace designed for?"
+  - "How steep is the learning curve to switch between them?"
+burning: "How do you choose the right Claude mode for a piece of work?"
+plot: >-
+  Claude isn't evolving into one ever-smarter chatbot. It's becoming a set of specialised workspaces: Chat for conversation, Code for building software, Cowork for working with files and tasks, Projects for long-term context and Skills for repeatable workflows. Using them all the same is like using a Swiss Army knife only for its screwdriver.
+climax: >-
+  **Choose the workflow first, and the mode follows.** Thinking? Chat. Building? Code. Files and tasks? Cowork. Consistent outputs? Skills. Long-term context? Projects. The future isn't more complex prompts; it's smarter workflows.
 ---
 
 <hr><p>Most people use Claude the same way they use every other AI chatbot.</p>

@@ -11,6 +11,16 @@ canonical_url: https://medium.com/@realagentic/why-technology-strategy-often-fai
 medium_url: https://medium.com/@realagentic/why-technology-strategy-often-fails-at-execution-c83d97996897
 full_text: true
 image: https://miro.medium.com/v2/resize:fit:700/0*TAFbEG85u-vavIqm
+hook: >-
+  Everyone agrees with the strategy. The town halls went well. People nodded. A year later, nothing much has changed. This might be the most revealing question in enterprise technology: if everyone agrees, why isn't it happening?
+questions:
+  - "Why are the usual explanations, discipline, alignment, communication, almost always wrong?"
+  - "Which five mechanisms should you test before you commit to a strategy?"
+burning: "If people aren't following the announced strategy, which one are they following?"
+plot: >-
+  The standard explanations all describe a motivation or comprehension problem. But in most enterprises I've seen, people understood the strategy and wanted it to succeed. They went to work and behaved rationally, inside funding models, decision rights and incentives that still encoded the old strategy.
+climax: >-
+  **The one your funding, decision rights and incentives actually describe.** Look honestly and you'll usually find a coherent, well-executed strategy running inside your organisation. It just isn't the one you announced, and until the structure changes, people will keep being right to follow it.
 ---
 
 ![](https://miro.medium.com/v2/resize:fit:700/0*TAFbEG85u-vavIqm)

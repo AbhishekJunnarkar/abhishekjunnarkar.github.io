@@ -10,6 +10,17 @@ canonical_url: https://medium.com/@abhishekjunnarkar/summary-of-the-attention-is
 medium_url: https://medium.com/@abhishekjunnarkar/summary-of-the-attention-is-all-you-need-white-paper-66cd57da8641
 full_text: true
 image: https://miro.medium.com/v2/resize:fit:700/1*aONn0DHhev3KSgBLkC1ZmQ.png
+hook: >-
+  In 2017 a team at Google Brain published an eight-page paper with a title that sounded like a slogan. Almost every AI model you use today, from GPT onwards, is built on what it introduced. Yet most people who use the word Transformer can't say what it actually changed. Can you?
+questions:
+  - "What are Query, Key and Value, in plain words?"
+  - "Why use several attention heads instead of one?"
+  - "How does a Transformer know word order without reading left to right?"
+burning: "Why did attention make Transformers so much faster than the models before them?"
+plot: >-
+  Before 2017, language models read text one word at a time, carrying memory forward like a relay baton. The Transformer threw out that recurrence. Self-attention lets every word look at every other word and decide what matters, multi-head attention does that from several angles at once, and positional encoding puts back the sense of order. The encoder and decoder build on top of that.
+climax: >-
+  **Parallelisation.** Because nothing waits for the previous word, a whole sentence is processed at once, so training scales on modern hardware. That single change is why the paper's ideas became GPT, BERT, Vision Transformers and much of modern AI.
 ---
 
 <hr><p>This paper “Attention is all you need”reshaped modern AI, here its explained simply.</p>

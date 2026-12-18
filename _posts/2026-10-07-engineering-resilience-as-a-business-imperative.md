@@ -11,6 +11,16 @@ canonical_url: https://medium.com/@realagentic/engineering-resilience-as-a-busin
 medium_url: https://medium.com/@realagentic/engineering-resilience-as-a-business-imperative-d5e4bf69344b
 full_text: true
 image: https://miro.medium.com/v2/resize:fit:700/0*Fj_GXpoY8ZxVdZEw
+hook: >-
+  Ask anyone in your organisation who decided how reliable your systems should be. The usual answer is silence, followed by something about best practice. That silence is the problem. Why?
+questions:
+  - "How do reliability targets emerge when nobody chooses them?"
+  - "Which five questions should you ask for every service?"
+burning: "What single act turns resilience from an argument engineers lose into a commitment the business owns?"
+plot: >-
+  In most enterprises reliability targets are never decided; they accumulate from individual engineering judgements, past incidents and whatever the last architect thought was sensible. Nobody chose them, so nobody owns them, funds them or trades them consciously. Meanwhile the business makes promises to customers, regulators and counterparties that depend entirely on them.
+climax: >-
+  **Make each reliability target a business decision, on the record, with a price.** Otherwise you already have the alternative: targets nobody chose, funded by nobody's budget, protecting promises nobody mapped, discovered for the first time during an incident.
 ---
 
 ![](https://miro.medium.com/v2/resize:fit:700/0*Fj_GXpoY8ZxVdZEw)

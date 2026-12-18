@@ -12,6 +12,17 @@ canonical_url: https://medium.com/@abhishekjunnarkar/why-task-decomposition-is-t
 medium_url: https://medium.com/@abhishekjunnarkar/why-task-decomposition-is-the-foundation-of-reliable-agentic-systems-d08b088e9dc7
 full_text: true
 image: https://miro.medium.com/v2/resize:fit:700/0*1zhIhODpgQrAPh6B
+hook: >-
+  Models keep getting smarter, yet reliable AI agents are still hard to build. Give a capable model a complex job and it still fails in ways you can't trace or recover from. If intelligence isn't the bottleneck, what is?
+questions:
+  - "What happens when you split a task too little?"
+  - "What happens when you split it too much?"
+  - "Which decomposition patterns exist: sequential, parallel, hierarchical or hybrid?"
+burning: "Where should the boundaries actually be drawn?"
+plot: >-
+  Complex tasks are rarely one reasoning problem. They're a sequence of decisions, dependencies, actions and constraints. Task decomposition breaks the objective into units that can be validated, observed and recovered on their own. But split too little and failures hide in an opaque chain; split too much and you build a maze of agents, hand-offs and latency. I've hit this repeatedly building AI products around Claude and MCP.
+climax: >-
+  **Draw boundaries where you need to validate, observe or recover, and nowhere else.** Pick sequential, parallel, hierarchical or hybrid based on where failures must be caught. The goal isn't more agents; it's the right structure around the problem.
 ---
 
 <hr><figure><img src="https://cdn-images-1.medium.com/max/800/0*1zhIhODpgQrAPh6B" alt="" loading="lazy"></figure>

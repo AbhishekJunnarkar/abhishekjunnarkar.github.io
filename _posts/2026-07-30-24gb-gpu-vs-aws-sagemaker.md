@@ -9,6 +9,17 @@ description: "Buy a 24 GB GPU or rent one on AWS SageMaker? A practical cost-ben
 canonical_url: https://medium.com/@abhishekjunnarkar/should-you-buy-a-24-gb-gpu-or-use-aws-sagemaker-a-practical-cost-benefit-analysis-f3b129dfddc4
 medium_url: https://medium.com/@abhishekjunnarkar/should-you-buy-a-24-gb-gpu-or-use-aws-sagemaker-a-practical-cost-benefit-analysis-f3b129dfddc4
 full_text: true
+hook: >-
+  Sooner or later every AI builder hits the same moment: the laptop can't keep up, and the shopping cart holds a 24 GB graphics card. Owning your own GPU feels like the smart long-term investment. Is it?
+questions:
+  - "What can a 24 GB card such as an RTX 4090 actually run?"
+  - "Where do SageMaker and plain EC2 GPU instances fit?"
+  - "Who should buy, and who should rent?"
+burning: "At what point does buying a GPU actually beat paying for the cloud?"
+plot: >-
+  A 24 GB card comfortably runs local LLMs, Stable Diffusion and FLUX, LoRA fine-tuning, computer vision and RAG pipelines, and it's always there. But it costs money up front, sits idle between experiments and needs looking after. SageMaker charges by the hour, scales up when you need it and costs nothing when idle; EC2 GPU instances sit in between.
+climax: >-
+  **At the break-even point, when your usage is steady and heavy enough to keep the card busy.** Until then, the smartest investment isn't more hardware; it's paying only for the compute you actually use. In AI engineering, optimising infrastructure matters as much as optimising models.
 ---
 
 <hr><p>Artificial Intelligence has made one thing painfully obvious: GPUs are no longer a luxury. Whether you’re building AI agents, fine-tuning large language models, generating images, or experimenting with Retrieval-Augmented Generation (RAG), sooner or later you’ll face the same question:</p>

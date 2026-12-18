@@ -10,6 +10,16 @@ description: "How LangChain simulates memory, reasoning and autonomy, built step
 canonical_url: https://medium.com/@abhishekjunnarkar/the-hidden-machinery-behind-agentic-ai-81cb245c5de1
 medium_url: https://medium.com/@abhishekjunnarkar/the-hidden-machinery-behind-agentic-ai-81cb245c5de1
 full_text: true
+hook: >-
+  You ask a chatbot your name and it remembers. You start a new chat and it has no idea who you are. Large language models are stateless, so where does that memory actually live, and why does it vanish?
+questions:
+  - "How do you set up a LangChain memory demo step by step?"
+  - "What happens when you ask a context-dependent question in a fresh chain?"
+burning: "If the model itself remembers nothing, what really makes an agent reliable?"
+plot: >-
+  In this hands-on cookbook we load the keys, initialise the model, hold a conversation, then deliberately start a fresh chain and ask a question that should fail. Watching it fail is the lesson. Memory isn't in the model; it's a component you wire around it, alongside prompts, chains, tools and vector stores.
+climax: >-
+  **Better orchestration, not bigger models.** The LLM predicts, prompts instruct, chains control flow, agents coordinate, tools act, vector stores ground, and memory glues the context together. Put them together correctly and the system behaves reliably.
 ---
 
 <hr><h2>Part 2/2: A Step-By-Step Cookbook: Hands-on LangChain Memory Demo</h2>

@@ -11,6 +11,16 @@ canonical_url: https://medium.com/@realagentic/responsible-ai-is-a-leadership-re
 medium_url: https://medium.com/@realagentic/responsible-ai-is-a-leadership-responsibility-36143030bef4
 full_text: true
 image: https://miro.medium.com/v2/resize:fit:700/0*9iduFIK05fmB79iW
+hook: >-
+  Fairness. Transparency. Accountability. Privacy. Human oversight. Safety. Nearly every large enterprise has published the same responsible AI principles, and none of them are wrong. So how can you tell which programmes are real?
+questions:
+  - "Why does the near-universality of principles prove they aren't doing much work?"
+  - "What happens when a principle collides with a deadline?"
+burning: "What are the three questions that reveal the true state of a responsible AI programme?"
+plot: >-
+  Principles describe intentions. Behaviour is decided by what happens when an intention collides with a commercial deadline, a launch date or a senior sponsor. A statement every organisation can sign can't distinguish anyone's behaviour. One question cuts through it: has your framework ever stopped you from shipping something?
+climax: >-
+  **For each AI system: who is accountable for it, what authority do they hold, and under what conditions would they switch it off?** If those can't be answered today, that is the real state of your programme. Responsible AI isn't a statement; it's an accountability structure you either have or don't.
 ---
 
 ![](https://miro.medium.com/v2/resize:fit:700/0*9iduFIK05fmB79iW)

@@ -10,6 +10,16 @@ canonical_url: https://medium.com/@abhishekjunnarkar/generative-ai-for-schema-co
 medium_url: https://medium.com/@abhishekjunnarkar/generative-ai-for-schema-conversion-73945baf7eff
 full_text: true
 image: https://miro.medium.com/v2/resize:fit:700/0*yTKAlpyI6zXy2HKY
+hook: >-
+  Picture a migration project where the hardest part isn't moving the data. It's rewriting thousands of stored procedures and triggers by hand, one engine's dialect at a time, for months. What if most of that rewrite could be done before your first coffee?
+questions:
+  - "What exactly does AWS DMS Schema Conversion do with generative AI?"
+  - "Which source and target engines does it support?"
+burning: "How much of a real schema can it actually convert on its own?"
+plot: >-
+  Moving from a commercial engine such as Microsoft SQL Server to Aurora PostgreSQL has always meant long setups and manual conversions, with every complex object a small project of its own. Since December 2024, AWS has added generative AI to its schema conversion service. The promise is big, so the only fair test is a real schema.
+climax: >-
+  AWS puts it at **up to 90% of a schema, including complex objects like stored procedures and triggers**, and in my own migration a large share of objects converted automatically. The last stretch still needs an engineer, but the months of grind shrink to the part that actually needs judgement.
 ---
 
 <hr><blockquote><em>Imagine you’re stuck with a migration project — long setups, complex manual conversions, and countless hours spent transforming database schemas. Now, what if I told you that AWS has found a way to turn this nightmare into a seamless, cost-effective, and automated journey?</em></blockquote>

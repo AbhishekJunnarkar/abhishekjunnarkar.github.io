@@ -10,6 +10,17 @@ canonical_url: https://medium.com/@abhishekjunnarkar/8-string-patterns-that-cove
 medium_url: https://medium.com/@abhishekjunnarkar/8-string-patterns-that-covered-it-all-for-me-58433985c366
 full_text: true
 image: https://miro.medium.com/v2/resize:fit:700/1*KNYqpTfKFH_BJKkFvpiddA.png
+hook: >-
+  You open a new coding problem: longest substring, anagram check, valid brackets, palindrome. Each one looks different. Each one feels like starting from scratch. But what if they are mostly the same handful of solutions wearing different clothes?
+questions:
+  - "What do O(1), O(n) and O(n log n) actually mean when you work with strings?"
+  - "When should you reach for two pointers instead of a sliding window?"
+  - "Why is building strings in a loop a hidden performance trap?"
+burning: "Is there really a small set of patterns that cracks almost every string problem, and how do you make them stick?"
+plot: >-
+  Start with one hard truth: if you need to examine every character, no trick makes it faster than O(n). From there the patterns appear. Two pointers for palindromes and duplicates. A sliding window for the longest substring without repeats. Frequency counting for anagrams and brackets. Efficient string building for joins. And four more, each with its time complexity.
+climax: >-
+  **Yes: eight patterns cover most of it, and they stick through deliberate practice.** Pick five problems for each pattern and solve them until you can write the solution without notes. The patterns are simple; mastery is repetition.
 ---
 
 <hr><p>Every problem looks different until you notice it’s the same solution (in disguise</p>

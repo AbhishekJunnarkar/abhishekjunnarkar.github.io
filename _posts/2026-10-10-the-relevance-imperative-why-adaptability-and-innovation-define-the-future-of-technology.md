@@ -11,6 +11,17 @@ canonical_url: https://medium.com/@realagentic/the-relevance-imperative-why-adap
 medium_url: https://medium.com/@realagentic/the-relevance-imperative-why-adaptability-and-innovation-define-the-future-of-technology-49bfb0ab3762
 full_text: true
 image: https://cdn-images-1.medium.com/max/1024/0*AGXkBcdtcyqyM_XP
+hook: >-
+  In 1931 John B. Sparks drew 4,000 years of world history on a single chart, and one pattern jumps out: no centre of power stays on top forever. Yahoo once defined the internet. Netflix once posted DVDs. Why do some organisations keep reinventing themselves while others fade?
+questions:
+  - "Why is success a position but relevance an ongoing responsibility?"
+  - "How does macroeconomic change test whether a strategy can adapt?"
+  - "What does a practical relevance framework for a CTAIO look like?"
+burning: "What is the real test of technology leadership?"
+plot: >-
+  Civilisations rise, institutions evolve and new forces reshape the order. The same happens in business: Google changed how we find information, Netflix moved from rentals to streaming to original content. Adaptability is more than reacting to change, and innovation must create value, not just novelty. Purpose, economics and innovation have to pull in the same direction.
+climax: >-
+  **Whether your architecture will keep the organisation valuable in the world that's emerging, not whether it's excellent today.** Adaptability enables change, innovation creates possibilities, and relevance is the value you must keep earning. The job is keeping all three working together.
 ---
 
 <figure><img alt="" src="https://cdn-images-1.medium.com/max/1024/0*AGXkBcdtcyqyM_XP" /><figcaption>Photo by <a href="https://unsplash.com/@ameenfahmy?utm_source=medium&amp;utm_medium=referral">ameenfahmy</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral">Unsplash</a></figcaption></figure>

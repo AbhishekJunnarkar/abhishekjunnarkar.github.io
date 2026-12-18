@@ -9,6 +9,17 @@ featured: true
 tags: ["System design", "MCP", "Cloudflare Workers", "Architecture"]
 description: "How to design a public, read-only MCP endpoint that lets any AI assistant search and cite a static website: requirements, API, high-level design and the trade-offs that matter."
 full_text: true
+hook: >-
+  AI assistants are becoming how people find information. Ask one about your website and it either guesses or scrapes. What if any assistant could search and cite your site directly, safely, with no server to run?
+questions:
+  - "What does the API look like, and which tools should it expose?"
+  - "How does new content reach the server without a redeploy?"
+  - "How do you get good search without a vector database?"
+burning: "Does the same design hold up at enterprise scale, and what actually changes?"
+plot: >-
+  This is the public, read-only MCP endpoint I built and run for this site, so every number comes from shipped code. We go requirement by requirement: discovery, search, read and list, then deep dives into content freshness, search quality, protocol versions, abuse and safety, and how you know it's used.
+climax: >-
+  **Yes. The core shape holds: read-only tools, a clear contract and guardrails in front of the platform.** It's the same shape I used at work for an enterprise MCP server that now handles 120M+ MCP requests a month. At that scale the difference is identity, entitlements and an audit trail, not the core design.
 ---
 
 <p class="sd-lead">A design breakdown of a small, real system: a public, read-only Model Context Protocol (MCP) endpoint that lets any AI assistant search and read a website. It is the one I built and run for this site, so every number below comes from the shipped code rather than a whiteboard. The shape is the one I use in any design discussion: requirements first, then entities and the API, then a high-level design built one requirement at a time, then the deep dives where the real trade-offs live.</p>

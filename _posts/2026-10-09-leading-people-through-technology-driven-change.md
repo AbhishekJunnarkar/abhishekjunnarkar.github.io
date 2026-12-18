@@ -11,6 +11,16 @@ canonical_url: https://medium.com/@realagentic/leading-people-through-technology
 medium_url: https://medium.com/@realagentic/leading-people-through-technology-driven-change-2584b359240d
 full_text: true
 image: https://miro.medium.com/v2/resize:fit:700/0*NEuXv64rqxVchOxO
+hook: >-
+  Most change programmes rest on a quiet promise: there is a defined future, we're heading there, and here's what your role looks like when we arrive. With AI, nobody can honestly make that promise. So what are you really asking your people to accept?
+questions:
+  - "Why can't a leader describe what a role will look like in three years?"
+  - "Which five commitments can a leader actually keep?"
+burning: "If you can't promise people a destination, what can you promise them?"
+plot: >-
+  I don't know precisely what a platform engineer's work will look like in three years. I have views, and I hold them loosely. The shape of the work is being decided as we go, by what these systems turn out to be good at and by choices not yet made. Communication, training and transition plans that assume a known destination quietly lose credibility.
+climax: >-
+  **How they will be treated on the way.** People have mostly accepted that nobody knows the destination; they're asking whether they can trust the journey. Answer that honestly and you get an organisation willing to move. Answer it with reassurance you can't back and you get compliance, quiet disengagement and a programme that reports well and delivers nothing.
 ---
 
 ![](https://miro.medium.com/v2/resize:fit:700/0*NEuXv64rqxVchOxO)
