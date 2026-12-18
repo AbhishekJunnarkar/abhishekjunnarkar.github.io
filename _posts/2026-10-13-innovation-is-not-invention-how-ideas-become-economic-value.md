@@ -1,5 +1,7 @@
 ---
-title: "Innovation Is Not Invention, and It Is Not a Straight Line"
+title: "Innovation vs Invention: Why Do Great Ideas So Often Fail to Create Value?"
+medium_title: "Innovation Is Not Invention, and It Is Not a Straight Line"
+video: soon
 subtitle: "Why new technology rarely becomes economic value on its own, and what technology leaders must build so that it does."
 date: 2026-10-13
 featured: true
@@ -11,6 +13,17 @@ canonical_url: https://medium.com/@realagentic/innovation-is-not-invention-how-i
 medium_url: https://medium.com/@realagentic/innovation-is-not-invention-how-ideas-become-economic-value-9ac59e3fdfd7
 full_text: true
 image: https://cdn-images-1.medium.com/max/1024/0*cpnvqKBDyJV6WtQT
+hook: >-
+  Organisations spend billions on research, AI, innovation labs and pilots. They hire specialists and buy start-ups. And many still can't point to a measurable business outcome. Where does all that investment go?
+questions:
+  - "Why is knowledge only an economic asset when it's applied?"
+  - "What did Schumpeter mean by creative destruction?"
+  - "What are dynamic capabilities: sensing, seizing and transforming?"
+burning: "What is the most expensive misconception about innovation?"
+plot: >-
+  A company can build an impressive AI model without changing how it serves customers, migrate everything to the cloud without improving its economics, or automate a process without making it better. Innovation is a process, not a moment, and it isn't a straight line from lab to market. It's evolutionary: organisations must learn, adapt, and sometimes find the best idea outside their own walls.
+climax: >-
+  **Confusing invention with innovation.** An invention introduces something new. Innovation turns knowledge into products, services, processes or business models that create value. Technology leaders have to build the capabilities that make that conversion happen.
 ---
 
 <figure><img alt="" src="https://cdn-images-1.medium.com/max/1024/0*cpnvqKBDyJV6WtQT" /><figcaption>Photo by <a href="https://unsplash.com/@skyestudios?utm_source=medium&amp;utm_medium=referral">Skye Studios</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral">Unsplash</a></figcaption></figure>

@@ -1,5 +1,6 @@
 ---
-title: "Every Technology Strategy Has an Economic Philosophy"
+title: "Technology Strategy and Economics: Which Economic Philosophy Is Hiding in Your Roadmap?"
+medium_title: "Every Technology Strategy Has an Economic Philosophy"
 subtitle: "From Adam Smith to Keynes and modern behavioural economics, the ideas that shaped our understanding of markets still influence how organisations invest, innovate, compete and respond to uncertainty."
 date: 2026-10-12
 minutes: 10
@@ -9,6 +10,16 @@ description: "From Adam Smith to Keynes and modern behavioural economics, the id
 canonical_url: https://medium.com/@realagentic/every-technology-strategy-has-an-economic-philosophy-0ba6816336f9
 medium_url: https://medium.com/@realagentic/every-technology-strategy-has-an-economic-philosophy-0ba6816336f9
 full_text: true
+hook: >-
+  Three leaders face the same expensive, uncertain AI investment. One says let the market find the winners. One asks whether you're underinvesting out of fear. One asks who bears the cost if it fails. All three are right. So whose view is hiding in your roadmap?
+questions:
+  - "What do classical, neoclassical and Keynesian economics each ask of an AI investment?"
+  - "Where do neoliberal and heterodox ideas change the answer?"
+burning: "Why does every technology strategy have an economic philosophy, even when nobody named one?"
+plot: >-
+  From Adam Smith to Keynes to behavioural economics, each school asks a different question: how is value created, how should scarce resources be allocated, what happens when markets don't self-correct, what should markets decide and what needs safeguards, and what does the standard model miss? Run one AI investment through all five and you get five different strategies.
+climax: >-
+  **Because every investment decision rests on assumptions about value, risk and how people behave, and those assumptions are economics.** A CTAIO who can name the philosophy behind a strategy can test it, rather than inherit it.
 ---
 
 <p>Imagine three leaders confronting the same decision.</p>

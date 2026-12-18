@@ -1,5 +1,6 @@
 ---
-title: "From Technology Investment to Measurable Business Value"
+title: "Technology ROI: When Did a Value Measurement Last Change Your Mind?"
+medium_title: "From Technology Investment to Measurable Business Value"
 subtitle: "Most technology value measurement is designed to justify decisions already made. Measuring honestly means being willing to discover you were wrong"
 date: 2026-10-09
 minutes: 7
@@ -10,6 +11,16 @@ canonical_url: https://medium.com/@realagentic/from-technology-investment-to-mea
 medium_url: https://medium.com/@realagentic/from-technology-investment-to-measurable-business-value-1b6656f31c94
 full_text: true
 image: https://miro.medium.com/v2/resize:fit:700/0*tCFUAhhICxv_T6t5
+hook: >-
+  Business cases. Benefit tracking. Portfolio reviews. Value dashboards. Enterprises spend enormous effort measuring technology investment. So here's an uncomfortable question: when did any of it last make you stop something?
+questions:
+  - "Why is most value measurement a justification tool rather than a decision tool?"
+  - "Which six questions make an investment claim honest?"
+burning: "What does it mean if your value framework has never stopped anything?"
+plot: >-
+  For most enterprises the honest answer is rarely. That tells you what the measurement is really for: defending funding already secured and showing commitments were kept. Six questions turn it back into a decision instrument, by forcing each claim to name what would prove it wrong.
+climax: >-
+  **It isn't measuring value; it's producing reassurance.** And you pay for it twice: once for the measurement machinery, and again for the commitments it should have ended and didn't.
 ---
 
 ![](https://miro.medium.com/v2/resize:fit:700/0*tCFUAhhICxv_T6t5)

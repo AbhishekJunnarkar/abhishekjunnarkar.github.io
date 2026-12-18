@@ -1,5 +1,7 @@
 ---
-title: "From Answering to Acting: RAG vs. Agents with Tools"
+title: "RAG vs Agents: When Should Your AI Stop Answering and Start Acting?"
+medium_title: "From Answering to Acting: RAG vs. Agents with Tools"
+video: soon
 subtitle: "One finds information. The other takes action. Knowing which you need is a design decision."
 date: 2026-03-01
 minutes: 3
@@ -9,6 +11,17 @@ description: "RAG finds the right information to answer a question. Agents with 
 canonical_url: https://medium.com/codeelevation/from-answering-to-acting-rag-vs-agents-with-tools-b6add5a55314
 medium_url: https://medium.com/codeelevation/from-answering-to-acting-rag-vs-agents-with-tools-b6add5a55314
 full_text: true
+hook: >-
+  Every AI project hits the same question in the first design meeting: should this be RAG, or does it need an agent? People use the words almost interchangeably. Choose wrong and you either build something far too complex or something that can never finish the job. How do you tell?
+questions:
+  - "What does RAG actually do, step by step?"
+  - "How is an agent with tools built differently?"
+  - "What are typical use cases for each?"
+burning: "Where exactly is the line between a system that answers and one that acts?"
+plot: >-
+  RAG grounds a model's answer in external knowledge: retrieve relevant documents at query time, add them to the prompt, generate a source-based answer. Its goal is factual correctness. An agent with tools goes further: it plans, calls tools, observes results and loops. The architectures differ, and so do the failure modes.
+climax: >-
+  **Reading versus doing.** If the system only needs to retrieve information and give a grounded answer, it's RAG. If it must decide, act, use tools and carry a task through to completion, it's an agent.
 ---
 
 <hr><p>As large language model applications mature, one question comes up repeatedly:</p>

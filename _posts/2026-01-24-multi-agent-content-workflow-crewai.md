@@ -1,5 +1,6 @@
 ---
-title: "A Multi-Agent Content Workflow with CrewAI"
+title: "CrewAI Multi-Agent Workflow: Can Three Agents Write Better Than One?"
+medium_title: "A Multi-Agent Content Workflow with CrewAI"
 subtitle: "Planning, writing and editing as separate, coordinated agents."
 date: 2026-01-24
 minutes: 5
@@ -10,6 +11,16 @@ canonical_url: https://medium.com/python-in-plain-english/a-multi-agent-generati
 medium_url: https://medium.com/python-in-plain-english/a-multi-agent-generative-ai-workflow-for-content-creation-using-crewai-202d30fd0386
 full_text: true
 image: https://miro.medium.com/v2/resize:fit:1000/1*gw01Jgr71U13Yc5RCOvU9g.png
+hook: >-
+  Ask one AI model to plan, write and edit an article in a single prompt and you get something that's fine. Not great, not traceable, just fine. What happens if you split the job the way a real newsroom does?
+questions:
+  - "What does each agent, planner, writer and editor, actually do?"
+  - "How does CrewAI hand work from one agent to the next?"
+burning: "Is a crew of three agents really better than one, and what do you pay for it?"
+plot: >-
+  I built a sequential CrewAI pipeline. A planner analyses the topic and produces an outline. A writer turns it into a draft. An editor reviews and refines it. Each step consumes a concrete artefact from the one before, so every hand-off is visible.
+climax: >-
+  **Better structure, at a cost.** Separating roles gives traceability, separation of concerns and predictable outputs, while exposing the real trade-offs: coordination overhead and extensibility limits. Learn this simple sequential model first, then move to dynamic routing and adaptive collaboration.
 ---
 
 <hr><p>Generative AI is no longer just a single chatbot answering questions on demand. Modern applications increasingly rely on <strong>structured, multi-agent systems</strong> where specialised AI components collaborate to produce higher-quality, more reliable outcomes.</p>

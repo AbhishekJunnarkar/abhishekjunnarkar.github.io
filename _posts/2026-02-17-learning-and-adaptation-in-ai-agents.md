@@ -1,5 +1,6 @@
 ---
-title: "Learning and Adaptation in AI Agents, Part 1: How Machines Evolve"
+title: "AI Agent Learning: How Do Machines Adapt Without Being Reprogrammed? (Part 1)"
+medium_title: "Learning and Adaptation in AI Agents, Part 1: How Machines Evolve"
 date: 2026-02-17
 minutes: 6
 series: agentic-systems
@@ -8,6 +9,16 @@ description: "How intelligent systems move beyond fixed programming to become ad
 canonical_url: https://medium.com/ai-in-plain-english/learning-and-adaptation-in-ai-agents-a-deep-dive-into-how-machines-evolve-part-1-e65736bef42a
 medium_url: https://medium.com/ai-in-plain-english/learning-and-adaptation-in-ai-agents-a-deep-dive-into-how-machines-evolve-part-1-e65736bef42a
 full_text: true
+hook: >-
+  Most software does exactly what it was programmed to do on day one, forever. The world, meanwhile, keeps changing. What happens to a system that can't change with it, and can an AI agent do better?
+questions:
+  - "Why do static AI systems fail in dynamic environments?"
+  - "How does policy-driven adaptation work in code?"
+burning: "How does an agent actually learn from experience without being rewritten?"
+plot: >-
+  Static systems follow fixed rules, so the moment the environment shifts they become brittle. This first part of the series walks through a policy-driven agent: it acts, receives feedback, records the outcome in a policy history and builds its next prompt from what it learnt.
+climax: >-
+  **It updates its policy, not its code.** Each round of feedback changes how the agent decides next time, which is the core loop behind adaptation, and the bridge to reinforcement learning and RLHF in the rest of the series.
 ---
 
 <hr><p>Join me in discovering how intelligent systems transcend fixed programming to become truly adaptive systems</p>

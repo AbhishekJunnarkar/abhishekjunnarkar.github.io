@@ -1,5 +1,6 @@
 ---
-title: "Prompt Formatting and Response Parsing: The Part of “AI” Everyone Gets Wrong"
+title: "Prompt Engineering: Why Does Response Parsing Matter More Than the Clever Prompt?"
+medium_title: "Prompt Formatting and Response Parsing: The Part of “AI” Everyone Gets Wrong"
 date: 2025-12-11
 minutes: 4
 series: trustworthy-ai
@@ -9,6 +10,16 @@ canonical_url: https://medium.com/@abhishekjunnarkar/prompt-formatting-and-respo
 medium_url: https://medium.com/@abhishekjunnarkar/prompt-formatting-and-response-parsing-the-part-of-ai-everyone-gets-wrong-92d70675b53b
 full_text: true
 image: https://miro.medium.com/v2/resize:fit:700/1*3fiuwbTP98wb_d6xujSHHg.png
+hook: >-
+  Most people think prompt engineering is about finding the perfect clever phrasing. They tweak words for hours, and the system still breaks in production. What if they've been polishing the wrong half?
+questions:
+  - "What actually matters in a prompt?"
+  - "Why do structured outputs beat clever prompts?"
+burning: "If you could learn only one skill to make LLM systems reliable, which should it be?"
+plot: >-
+  A reliable LLM system rests on two things: how you structure the input and how you enforce structure on the output. Prompting is about constraining behaviour with a clear role, one task and explicit output rules, because there is no perfect prompt, only less ambiguous ones. Parsing is the contract: when the output shape drifts, the system should fail loudly instead of quietly corrupting data.
+climax: >-
+  **Learn parsing.** Prompts can be tweaked later; broken pipelines cost real money. Prompt engineering gets you better answers. Response parsing gets you reliable systems.
 ---
 
 <hr><p>Most people think prompt engineering is about clever phrasing. It’s not. The real stability of an LLM system comes from two things:</p>

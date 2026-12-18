@@ -1,5 +1,6 @@
 ---
-title: "ZERO_SHOT_REACT_DESCRIPTION vs CHAT_ZERO_SHOT_REACT_DESCRIPTION in LangChain: Agent Type Differences Explained"
+title: "LangChain Agent Types: What Really Changes Between ZERO_SHOT_REACT and CHAT_ZERO_SHOT_REACT?"
+medium_title: "ZERO_SHOT_REACT_DESCRIPTION vs CHAT_ZERO_SHOT_REACT_DESCRIPTION in LangChain: Agent Type Differences Explained"
 subtitle: "A practical breakdown of LangChain agent types, ReAct pattern, tool usage, and when to use each agent"
 date: 2026-01-02
 minutes: 6
@@ -10,6 +11,16 @@ canonical_url: https://medium.com/@abhishekjunnarkar/zero-shot-react-description
 medium_url: https://medium.com/@abhishekjunnarkar/zero-shot-react-description-vs-chat-zero-shot-react-description-in-langchain-agent-type-3ad90edd013a
 full_text: true
 image: https://miro.medium.com/v2/resize:fit:700/0*LF4MHrLd-uNWjqEp
+hook: >-
+  Two LangChain agent types. Almost identical names, almost identical code, and swapping one for the other is a one-word change. So why does the same question, with the same tools, behave so differently depending on which one you pick?
+questions:
+  - "How does each agent type build its prompt?"
+  - "How do they route to tools and handle context?"
+burning: "If they use the same model and the same tools, what does the choice really change?"
+plot: >-
+  Both ZERO_SHOT_REACT_DESCRIPTION and CHAT_ZERO_SHOT_REACT_DESCRIPTION follow the ReAct loop: think, act with a tool, observe, repeat. One speaks to the model as plain text, the other as chat messages. I ran the same example through both and compared prompt structure, runtime behaviour, tool routing and context handling side by side.
+climax: >-
+  **Not capability. Control flow, context framing and failure modes.** The agent type doesn't make the model smarter or the tools stronger. Choosing it is an engineering decision about runtime behaviour, not a feature upgrade.
 ---
 
 <hr><p>AI systems today are built to observe, decide, and act. This capability is enabled by intelligent agents—autonomous components that respond to their environment and carry out tasks based on the information available to them.</p>

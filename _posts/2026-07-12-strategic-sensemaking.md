@@ -1,5 +1,6 @@
 ---
-title: "Strategic Sensemaking: The Skill That Matters Most in an AI World"
+title: "Strategic Sensemaking: Why Is It the Skill That Matters Most When AI Does the Work?"
+medium_title: "Strategic Sensemaking: The Skill That Matters Most in an AI World"
 subtitle: "When output stops being scarce, judgement becomes the skill that matters."
 date: 2026-07-12
 minutes: 3
@@ -9,6 +10,16 @@ description: "When AI makes output cheap, judgement becomes scarce. Why strategi
 canonical_url: https://medium.com/@abhishekjunnarkar/strategic-sensemaking-the-skill-that-matters-most-in-an-ai-world-d352fb6451e5
 medium_url: https://medium.com/@abhishekjunnarkar/strategic-sensemaking-the-skill-that-matters-most-in-an-ai-world-d352fb6451e5
 full_text: true
+hook: >-
+  For years, expertise meant having the answers: who knew most, who produced fastest, who delivered the most. Now a model can write the report, summarise the research and generate the code in seconds. If output is cheap, what is your expertise worth?
+questions:
+  - "What does strategic sensemaking look like in practice?"
+  - "What are its five components?"
+burning: "Who wins when AI makes information cheap?"
+plot: >-
+  When output stops being scarce, judgement becomes scarce. Strategic sensemaking is the ability to take complex, fast-moving change and turn it into clear decisions and direction. It rests on five things: pattern recognition, reframing, systems thinking, judgement and communication, and it works best as a personal operating system, not an occasional exercise.
+climax: >-
+  **Translators.** As AI lowers the cost of information, its value falls, and interpretation, context and direction rise. The people who connect technology, business and human behaviour into a story others can act on will define the AI era.
 ---
 
 <hr><p>For years, expertise was measured by answers.</p>

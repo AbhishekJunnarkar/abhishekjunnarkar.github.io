@@ -1,5 +1,6 @@
 ---
-title: "Scaling an IoT Start-up: What Distronix Teaches Leaders About Alliance Strategy"
+title: "IoT Start-up Scaling: How Did Alliances Beat Hiring Sprees at Distronix?"
+medium_title: "Scaling an IoT Start-up: What Distronix Teaches Leaders About Alliance Strategy"
 subtitle: "A tiny Indian IIoT start-up grew its revenue about 150x between FY2015–16 and FY2018–19 by partnering instead of hiring. Here is how it did it, and the question it still had to answer."
 date: 2026-12-07
 minutes: 6
@@ -10,6 +11,16 @@ canonical_url: https://medium.com/@realagentic/scaling-an-iot-start-up-what-dist
 medium_url: https://medium.com/@realagentic/scaling-an-iot-start-up-what-distronix-teaches-leaders-about-alliance-strategy-27e8b6251f38
 full_text: true
 image: https://cdn-images-1.medium.com/max/1024/0*Gg9VODDpWa6zHeme.png
+hook: >-
+  December 2017. A small Indian IIoT start-up celebrates its third birthday, having survived when 38% of start-ups don't. Then the design lead asks the founders a blunt question: what next? Why should we stay? How does a tiny company scale faster than it can hire?
+questions:
+  - "What four walls stood between Distronix and scale?"
+  - "Which three alliances did it build instead of three hiring sprees?"
+burning: "How far did partnering instead of hiring actually take Distronix, and what problem did it create?"
+plot: >-
+  Distronix built sensors and software that watch motors, fans and conveyor belts in factories. To grow, it needed hardware manufacturing, talent and market reach, each a wall a start-up can't climb alone. Rather than hire for each, it partnered: an electronics manufacturer, colleges and consultancies. As the partner count rose, so did revenue.
+climax: >-
+  **Revenue grew about 150 times between FY2015–16 and FY2018–19**, but it left an open dilemma: how do you manage alliances when the technology stack keeps moving? When the market moves faster than you can hire, **your partners become part of your architecture**, so design them with the same care.
 ---
 
 <figure><img alt="" src="https://cdn-images-1.medium.com/max/1024/0*Gg9VODDpWa6zHeme.png" /><figcaption>Reference: <a href="https://innovationatwork.ieee.org/what-makes-a-city-smart/">https://innovationatwork.ieee.org/what-makes-a-city-smart/</a></figcaption></figure>

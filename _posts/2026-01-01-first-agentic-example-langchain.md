@@ -1,5 +1,6 @@
 ---
-title: "How I Built My First Agent with LangChain Tools"
+title: "LangChain Agents: How Did I Build My First Agent With Tools?"
+medium_title: "How I Built My First Agent with LangChain Tools"
 subtitle: "How an agent decides whether to use a tool or answer directly."
 date: 2026-01-01
 minutes: 5
@@ -10,6 +11,16 @@ canonical_url: https://medium.com/@abhishekjunnarkar/how-i-built-my-first-agenti
 medium_url: https://medium.com/@abhishekjunnarkar/how-i-built-my-first-agentic-example-using-langchain-tools-chatopenai-prompttemplate-and-agents-c8534935752b
 full_text: true
 image: https://miro.medium.com/v2/resize:fit:700/0*S4mDgR2LnUbrQ-rV.gif
+hook: >-
+  Ask an AI model today's date and it may answer confidently, and wrongly, because it is guessing from training data. So how does an agent know when to stop guessing and go and check?
+questions:
+  - "What is the smallest tool you can give an agent?"
+  - "What do the execution logs reveal about how it thinks?"
+burning: "How does an agent decide whether to answer directly or use a tool?"
+plot: >-
+  I set myself a deliberately tiny objective: one tool that returns the date from the system clock, and an agent that must use it. No guessing, no hallucinating. I built the tool, wrote the prompt template, initialised ChatOpenAI, created the agent and ran it, then read every line of the logs.
+climax: >-
+  **The tool's description and the prompt decide it.** The agent reads what each tool says it does and reasons about whether the question needs it; a clear description turns guessing into fetching. That is the whole agentic loop in miniature.
 ---
 
 <hr><figure><img src="https://cdn-images-1.medium.com/max/800/0*S4mDgR2LnUbrQ-rV.gif" alt="" loading="lazy"></figure>

@@ -1,5 +1,6 @@
 ---
-title: "The Python Cheatsheet That Makes You Dangerous in 10 Minutes"
+title: "Python Cheat Sheet: Which 10 Minutes of Basics Make You Dangerous?"
+medium_title: "The Python Cheatsheet That Makes You Dangerous in 10 Minutes"
 date: 2025-11-22
 minutes: 17
 series: builders-notebook
@@ -9,6 +10,16 @@ canonical_url: https://medium.com/python-in-plain-english/the-python-cheat-sheet
 medium_url: https://medium.com/python-in-plain-english/the-python-cheat-sheet-that-makes-you-dangerous-in-10-minutes-9ceefadc0965
 full_text: true
 image: https://miro.medium.com/v2/resize:fit:604/1*lmtifEi44xefyOAw6wbONQ.png
+hook: >-
+  For nearly 15 years I solved every business problem in Java. Then I picked up Python, and I could read it, write loops and functions, yet something felt off. I was speaking Python while still thinking in Java. How do you cross that gap without another year of tutorials?
+questions:
+  - "Which Python building blocks matter most when you come from another language?"
+  - "Why is the ternary IF my favourite shortcut?"
+burning: "What turns knowing Python's syntax into actually thinking in Python?"
+plot: >-
+  My school teacher had a rule for mastering any language: learn the fundamentals and practise them every single day, written and spoken. So I distilled Python into 22 building blocks, from variables and input to classes, modules and packages, each with something to try yourself. In an AI-driven engineering world, speed of abstraction is the difference between good and exceptional.
+climax: >-
+  **Fundamentals, practised daily, until they stop feeling like syntax.** The cheat sheet is not the goal. Keeping it at your fingertips until you no longer need it is.
 ---
 
 <hr><blockquote><a href="https://medium.com/python-in-plain-english/the-python-cheat-sheet-that-makes-you-dangerous-in-10-minutes-9ceefadc0965?sk=832856217af447c6006ad86a75ab2e76">Read this article for FREE using my friend link</a></blockquote>

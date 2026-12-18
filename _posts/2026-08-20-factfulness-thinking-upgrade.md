@@ -1,5 +1,6 @@
 ---
-title: "Factfulness: The Thinking Upgrade I Didn’t Know I Needed"
+title: "Factfulness: Why Is the World Better Than Your Instincts Say?"
+medium_title: "Factfulness: The Thinking Upgrade I Didn’t Know I Needed"
 date: 2026-08-20
 minutes: 2
 series: leadership-and-thinking
@@ -9,6 +10,16 @@ canonical_url: https://medium.com/@abhishekjunnarkar/factfulness-the-thinking-up
 medium_url: https://medium.com/@abhishekjunnarkar/factfulness-the-thinking-upgrade-i-didnt-know-i-needed-905f670d1a74
 full_text: true
 image: https://miro.medium.com/v2/resize:fit:700/1*UqJoCpuTWxpsHrw69oXTdQ.jpeg
+hook: >-
+  Every day the headlines tell you the world is getting worse: more danger, more poverty, more crisis. It feels true. But what if your brain is wired to believe that, whatever the data says?
+questions:
+  - "What are the instincts that distort how we see the world?"
+  - "How did this book change the way I read headlines and data?"
+burning: "What single question changed how I consume information and make decisions?"
+plot: >-
+  A mentor recommended Hans Rosling's Factfulness, and it rewired how I read the world. Its argument is that the world is often much better than we think, while still having serious problems that deserve attention. Rosling names ten instincts, from fear to urgency to the gap between "us" and "them", that quietly turn dramatic stories into false beliefs.
+climax: >-
+  **"Is this what the data actually says, or what my instincts want me to believe?"** That one pause changed how I consume news, make decisions and even hold conversations. Some books entertain you; a rare few permanently change how you see the world.
 ---
 
 <hr><p>The Best Book Recommendation I’ve Ever Received: This book by Hans Rosling was recommended to me by a mentor.</p>

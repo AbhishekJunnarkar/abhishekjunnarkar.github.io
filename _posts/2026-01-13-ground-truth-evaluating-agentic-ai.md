@@ -1,5 +1,6 @@
 ---
-title: "Ground Truth for Evaluating LLM-Based Agents"
+title: "Agent Evaluation: What Does Ground Truth Look Like When Every Answer Can Be Different?"
+medium_title: "Ground Truth for Evaluating LLM-Based Agents"
 subtitle: "Ground truth is what makes generative AI work in the enterprise."
 date: 2026-01-13
 featured: true
@@ -10,6 +11,17 @@ description: "Ground truth is the test suite for AI agents: how to check reasoni
 canonical_url: https://medium.com/@abhishekjunnarkar/ground-truth-for-evaluating-llm-based-agentic-ai-models-35c0f055ca31
 medium_url: https://medium.com/@abhishekjunnarkar/ground-truth-for-evaluating-llm-based-agentic-ai-models-35c0f055ca31
 full_text: true
+hook: >-
+  Your unit test expects "42". Your AI agent answers "forty-two", "The answer is 42" and "It's 42, based on the tool result." All correct. All fail the test. How do you test something that is right in a hundred different ways?
+questions:
+  - "What does a single ground truth test case contain?"
+  - "How do you document which tools an agent should call?"
+  - "How do you keep ground truth maintainable as the agent changes?"
+burning: "What does a good test suite for an AI agent actually look like?"
+plot: >-
+  Agents don't just return values. They reason, choose tools and phrase answers differently every run, so exact-match tests break. Ground truth has to judge reasoning, tool use and the answer itself. That means clear evaluation dimensions, several acceptable answers, positive and negative cases, versioning, and a balance between coverage and upkeep.
+climax: >-
+  **Ground truth is the agent's test suite: a reference standard that checks behaviour, not exact words.** Define the dimensions, accept multiple right answers, record expected tool use, and version it like code. Start small with a starter set and grow it as the agent grows.
 ---
 
 <hr><p>Here is the <a href="https://medium.com/@abhishekjunnarkar/ground-truth-for-evaluating-llm-based-agentic-ai-models-35c0f055ca31?sk=b0a9512a4e236da5d5000f4b37721479">friend link</a> for this article</p>

@@ -1,5 +1,6 @@
 ---
-title: "The Architecture of an AI-Enabled Enterprise"
+title: "AI Architecture: What Happens When Your Components Stop Being Predictable?"
+medium_title: "The Architecture of an AI-Enabled Enterprise"
 subtitle: "The architectural question is no longer how to integrate models. It is where judgement is allowed to live, and what it is allowed to touch."
 date: 2026-10-08
 minutes: 7
@@ -10,6 +11,16 @@ canonical_url: https://medium.com/@realagentic/the-architecture-of-an-ai-enabled
 medium_url: https://medium.com/@realagentic/the-architecture-of-an-ai-enabled-enterprise-7ff254f78b83
 full_text: true
 image: https://miro.medium.com/v2/resize:fit:700/0*QwIqAxCSeaCJ_qQv
+hook: >-
+  Every architecture practice you've ever used rests on one unspoken assumption: components do what they're specified to do. Same input, same output. Failures that are bounded and detectable. What happens when you plug in a component that breaks that promise?
+questions:
+  - "Why do AI components break architecture's assumptions rather than complicate them?"
+  - "Which six boundary questions should you ask?"
+burning: "What is the most consequential architectural decision a technology leader can make right now?"
+plot: >-
+  Integration patterns, testing, change management, failure analysis and capacity planning all assume determinism, with error handling for the exceptions. AI-enabled components are probabilistic by design. The question stops being how to integrate them and becomes where judgement may live and what it may touch.
+climax: >-
+  **The boundary that decides where AI judgement may act, enforced by architecture, not policy.** Policy is a request; structure is a constraint. In most enterprises that boundary is being set by default, by whoever last wired a model into a process.
 ---
 
 ![](https://miro.medium.com/v2/resize:fit:700/0*QwIqAxCSeaCJ_qQv)

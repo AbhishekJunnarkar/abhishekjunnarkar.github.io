@@ -1,5 +1,6 @@
 ---
-title: "Chunking Strategies in AI: RAG, Agentic Systems, and Machine Learning"
+title: "Chunking Strategies: Why Does How You Split Text Decide What Your AI Finds?"
+medium_title: "Chunking Strategies in AI: RAG, Agentic Systems, and Machine Learning"
 date: 2026-01-30
 minutes: 3
 series: agentic-systems
@@ -9,6 +10,17 @@ canonical_url: https://medium.com/@abhishekjunnarkar/chunking-strategies-in-ai-r
 medium_url: https://medium.com/@abhishekjunnarkar/chunking-strategies-in-ai-rag-agentic-systems-and-machine-learning-32d29ea2ad43
 full_text: true
 image: https://miro.medium.com/v2/resize:fit:700/0*KXEDz8JjrHV2XpUn
+hook: >-
+  Two teams build a RAG system on the same documents with the same model. One gives sharp, accurate answers. The other misses obvious facts. The only difference is a decision most people make in five minutes and never revisit. Which one?
+questions:
+  - "Why do we split documents at all?"
+  - "What chunk size and overlap should you start with?"
+  - "How does chunking change in agentic systems and in ML training?"
+burning: "Which chunking strategy should you actually choose?"
+plot: >-
+  Language models can only read so much at once, so large manuals, papers and knowledge bases must be split into chunks before they go into a vector database. Size matters, typically 256 to 1,024 tokens, and so does overlap. Get it wrong and the answer your user needs is cut in half across two chunks that never get retrieved together.
+climax: >-
+  **It depends on what you must preserve.** Fixed-size is simple, semantic chunking keeps meaning at a compute cost, recursive chunking gives multi-level retrieval, and sliding windows make sure nothing is lost at the boundaries. Chunking is the hidden architecture behind effective AI.
 ---
 
 <hr><p>Chunking Is The Hidden Architecture Behind Effective AI</p>

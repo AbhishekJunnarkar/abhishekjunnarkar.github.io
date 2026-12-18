@@ -1,5 +1,6 @@
 ---
-title: "Build Systems, Not Wishes: Lessons from Atomic Habits"
+title: "Atomic Habits: Why Do Systems Beat Goals Every Single Time?"
+medium_title: "Build Systems, Not Wishes: Lessons from Atomic Habits"
 subtitle: "How small, repeatable habits drive real career growth."
 date: 2026-01-16
 minutes: 4
@@ -10,6 +11,16 @@ canonical_url: https://medium.com/@abhishekjunnarkar/2026-build-systems-not-wish
 medium_url: https://medium.com/@abhishekjunnarkar/2026-build-systems-not-wishes-quotes-from-atomic-habits-by-james-clear-4018fccb25b5
 full_text: true
 image: https://miro.medium.com/v2/resize:fit:700/0*Aqqeqc0Bjv2OboB4
+hook: >-
+  Every January, millions of people set bigger goals. By February most of them have quietly given up. The goals were ambitious and the intentions were real. So what went wrong?
+questions:
+  - "What does James Clear mean by \"every action is a vote\"?"
+  - "How do these ideas apply to careers and organisations, not just personal life?"
+burning: "If goals don't deliver results, what does?"
+plot: >-
+  James Clear's Atomic Habits makes the case through a handful of sharp lines. New goals don't deliver new results; new lifestyles do. Every action is a vote for the person you want to become. For professionals, that means every decision and task shapes your identity, and for organisations it means a culture of continuous improvement beats a target on a slide.
+climax: >-
+  **"We don't rise to the level of our goals; we fall to the level of our systems."** Small, consistent actions compound into significant results. Focus on the system and the goal takes care of itself.
 ---
 
 <hr><blockquote><strong><em>“New goals don’t deliver new results. New lifestyles do.”— James Clear, Atomic Habits</em></strong></blockquote>

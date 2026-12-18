@@ -1,5 +1,6 @@
 ---
-title: "The Dark Side of LLMs"
+title: "LLM Risks: What Is the Dark Side Nobody Shows in the Demo?"
+medium_title: "The Dark Side of LLMs"
 subtitle: "Limitations and risks of LLMs: what every practitioner should know."
 date: 2025-11-23
 minutes: 4
@@ -10,6 +11,17 @@ canonical_url: https://medium.com/@abhishekjunnarkar/limitations-and-risks-of-ll
 medium_url: https://medium.com/@abhishekjunnarkar/limitations-and-risks-of-llms-what-you-as-a-practitioner-should-know-d066a52bcf1a
 full_text: true
 image: https://miro.medium.com/v2/resize:fit:700/1*BGoeAnqa9D2j-lxhKXCRqg.png
+hook: >-
+  Every LLM demo shows the magic: the essay written in seconds, the code that runs first time. What the demo never shows is the answer that was confidently invented, the bias nobody noticed, or the bill that arrived at month end. What else is hiding behind the curtain?
+questions:
+  - "How does bias get into a model, and how do you reduce it?"
+  - "Why can't you just give the model a bigger context window?"
+  - "What do training and inference really cost an enterprise?"
+burning: "Why do LLMs hallucinate, and what is the most practical way to reduce it?"
+plot: >-
+  Models like GPT, Claude, Llama, Gemini and Mistral are the biggest leap in AI capability we've seen, and knowing their limits matters as much as knowing their strengths. The risks fall into five groups: bias and fairness, hallucinations, context window limits, cost and compute, and safety and misuse. Each has a cause, a business consequence and a mitigation.
+climax: >-
+  Hallucinations happen because the model predicts plausible text, not verified facts. **The most practical fix is grounding: retrieval-augmented generation that hands the model real documents to answer from**, which cuts invented details and stretches what it can work with.
 ---
 
 <hr><figure><img src="https://cdn-images-1.medium.com/max/800/1*BGoeAnqa9D2j-lxhKXCRqg.png" alt="" loading="lazy"><figcaption>Reference: Certificate Diploma in Agentic AI — IIT Madras</figcaption></figure>

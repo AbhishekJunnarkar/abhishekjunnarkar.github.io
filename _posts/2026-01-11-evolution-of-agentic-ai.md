@@ -1,5 +1,6 @@
 ---
-title: "The Evolution of Agentic AI: Planning, Memory, Tool Use and Reflection"
+title: "Agentic AI Evolution: How Did Planning, Memory, Tools and Reflection Turn Chatbots Into Agents?"
+medium_title: "The Evolution of Agentic AI: Planning, Memory, Tool Use and Reflection"
 subtitle: "A practical anatomy of planning, memory, tool use and reflection."
 date: 2026-01-11
 minutes: 4
@@ -10,6 +11,16 @@ canonical_url: https://medium.com/@abhishekjunnarkar/the-evolution-of-agentic-ai
 medium_url: https://medium.com/@abhishekjunnarkar/the-evolution-of-agentic-ai-a-practical-anatomy-of-planning-memory-tool-use-and-reflection-e25e8a0a3975
 full_text: true
 image: https://miro.medium.com/v2/resize:fit:421/1*_b14jSAf1Mv4mIM0u3O5-A.png
+hook: >-
+  A chatbot answers your question about flights. An agent books the flight. Same underlying model, completely different outcome. What happened in between?
+questions:
+  - "What are the core components of an agentic system?"
+  - "Where are today's agents still immature, and what are the real trade-offs?"
+burning: "If it isn't a smarter model, what actually turns a chatbot into an agent?"
+plot: >-
+  Agentic AI describes systems that understand a goal, make a plan and take action, instead of waiting for you to spell out every step. Think of an orchestra where each instrument has a distinct part. The field moved fast from curiosity to capability, but the honest picture includes limits: foundational ideas, not a production blueprint, with real conceptual constraints.
+climax: >-
+  **Better architecture, not more magic.** Planning that decides, memory that remembers, tools that act and reflection that guards the journey, layered together with disciplined engineering. That stack is what moves a prompt to a result.
 ---
 
 <hr><p><em>Agentic AI describes systems that can plan, remember, and act toward goals with a degree of autonomy. It refers to systems that decide, plan, and act autonomously to achieve goals, not just answer questions.</em></p>
