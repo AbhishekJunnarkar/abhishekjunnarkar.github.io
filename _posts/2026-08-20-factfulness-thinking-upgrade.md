@@ -11,49 +11,24 @@ full_text: true
 image: https://miro.medium.com/v2/resize:fit:700/1*UqJoCpuTWxpsHrw69oXTdQ.jpeg
 ---
 
-The Best Book Recommendation I’ve Ever Received: This book by Hans Rosling was recommended to me by my mentor [Mike Hepburn](https://medium.com/u/977d7239e1a1) at JPMorgan Chase.
-
-![](https://miro.medium.com/v2/resize:fit:700/1*UqJoCpuTWxpsHrw69oXTdQ.jpeg)
-
-> Let’s explore a fact-based worldview and how this book upgraded my mental operating system
-
-This book, according to me, is about realising that our brains are wired to misunderstand the world.
-
-Every day we’re surrounded by dramatic headlines, emotional stories, social media debates, and endless opinions. Over time, they quietly shape how we interpret reality. _Factfulness_ challenged me to pause and ask a simple question:
-
-> **“Is this what the data actually says, or is this what my instincts want me to believe?”**
-
-That single question has changed how I consume information, make decisions, and even have conversations.
-
-> The main argument is that the world is often much better than we think, while still having serious problems that deserve attention.
-
-_The book introduces ten instincts that frequently distort our judgement. I found myself recognising almost every one of them in my own thinking._
-
-![](https://miro.medium.com/v2/resize:fit:700/1*w-Meb9TKE6XLzQ8qpUiT7g.jpeg)
-
-[**Reading Factfulness didn’t make me more optimistic; it made me more evidence-driven.**](https://www.gapminder.org/answers/)
-
-### Going forward, my new approach is:
-
-- Separate facts from narratives.
-- Look for data before forming opinions.
-- Question my own assumptions more than other people’s.
-- Avoid binary thinking.
-- Seek multiple perspectives before making decisions.
-- Remember that progress and problems can exist at the same time.
-
-> Perhaps the biggest shift was realising that **being informed isn’t the same as being accurate**.
-
-In a world overflowing with opinions, the ability to think in facts has become a competitive advantage.
-
-## Final Thoughts
-
-_Factfulness_ wasn't just a book about global development—it's a book about thinking.
-
-Whether you’re a leader, engineer, investor, policymaker, student, or simply someone trying to make better decisions, the lessons extend far beyond the pages.
-
-> I’m grateful to Mike Hepburn for recommending it. Some recommendations entertain you, some educate you.
->
-> A rare few permanently change how you interpret the world. For me, _Factfulness_ was one of those books.
-
-**What book has fundamentally changed the way you think? I’d love to hear your recommendations.**
+<hr><p>The Best Book Recommendation I’ve Ever Received: This book by Hans Rosling was recommended to me by a mentor.</p>
+<figure><img src="https://cdn-images-1.medium.com/max/800/1*UqJoCpuTWxpsHrw69oXTdQ.jpeg" alt="" loading="lazy"></figure>
+<blockquote>Let’s explore a fact-based worldview and how this book upgraded my mental operating system</blockquote>
+<p>This book, according to me, is about realising that our brains are wired to misunderstand the world.</p>
+<p>Every day we’re surrounded by dramatic headlines, emotional stories, social media debates, and endless opinions. Over time, they quietly shape how we interpret reality. <em>Factfulness</em> challenged me to pause and ask a simple question:</p>
+<blockquote><strong>“Is this what the data actually says, or is this what my instincts want me to believe?”</strong></blockquote>
+<p>That single question has changed how I consume information, make decisions, and even have conversations.</p>
+<blockquote>The main argument is that the world is often much better than we think, while still having serious problems that deserve attention.</blockquote>
+<p><em>The book introduces ten instincts that frequently distort our judgement. I found myself recognising almost every one of them in my own thinking.</em></p>
+<figure><img src="https://cdn-images-1.medium.com/max/800/1*w-Meb9TKE6XLzQ8qpUiT7g.jpeg" alt="" loading="lazy"></figure>
+<p><a href="https://www.gapminder.org/answers/"><strong>Reading Factfulness didn’t make me more optimistic; it made me more evidence-driven.</strong></a></p>
+<h3>Going forward, my new approach is:</h3>
+<ul><li>Separate facts from narratives.</li><li>Look for data before forming opinions.</li><li>Question my own assumptions more than other people’s.</li><li>Avoid binary thinking.</li><li>Seek multiple perspectives before making decisions.</li><li>Remember that progress and problems can exist at the same time.</li></ul>
+<blockquote>Perhaps the biggest shift was realising that <strong>being informed isn’t the same as being accurate</strong>.</blockquote>
+<p>In a world overflowing with opinions, the ability to think in facts has become a competitive advantage.</p>
+<h2>Final Thoughts</h2>
+<p><em>Factfulness</em> wasn't just a book about global development—it's a book about thinking.</p>
+<p>Whether you’re a leader, engineer, investor, policymaker, student, or simply someone trying to make better decisions, the lessons extend far beyond the pages.</p>
+<blockquote>I’m grateful to the mentor who recommended it. Some recommendations entertain you, some educate you.</blockquote>
+<blockquote>A rare few permanently change how you interpret the world. For me, <em>Factfulness</em> was one of those books.</blockquote>
+<p><strong>What book has fundamentally changed the way you think? I’d love to hear your recommendations.</strong></p>

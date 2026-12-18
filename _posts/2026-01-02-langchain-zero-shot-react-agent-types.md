@@ -8,44 +8,48 @@ tags: ["LangChain", "ReAct"]
 description: "A practical breakdown of two LangChain agent types, the ReAct pattern, tool use, and when to choose each."
 canonical_url: https://medium.com/@abhishekjunnarkar/zero-shot-react-description-vs-chat-zero-shot-react-description-in-langchain-agent-type-3ad90edd013a
 medium_url: https://medium.com/@abhishekjunnarkar/zero-shot-react-description-vs-chat-zero-shot-react-description-in-langchain-agent-type-3ad90edd013a
-full_text: false
+full_text: true
 image: https://miro.medium.com/v2/resize:fit:700/0*LF4MHrLd-uNWjqEp
 ---
 
-AI systems today are built to observe, decide, and act. This capability is enabled by intelligent agents—autonomous components that respond to their environment and carry out tasks based on the information available to them.
-
-These agents can range from simple rule-based systems to advanced learning systems powered by [large language models](https://www.ibm.com/think/topics/large-language-models) (LLMs) that adapt and improve over time.
-
-![](https://miro.medium.com/v2/resize:fit:700/0*LF4MHrLd-uNWjqEp)
-
-Photo by [Pratik Chitte](https://unsplash.com/@pratikchitte?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com/?utm_source=medium&utm_medium=referral)
-
-LangChain offers multiple ReAct agent types, but two are commonly misunderstood: **ZERO\_SHOT\_REACT\_DESCRIPTION** and **CHAT\_ZERO\_SHOT\_REACT\_DESCRIPTION**.
-
-They look similar in code and behave differently in practice.
-
-This article explains the difference from an execution and tooling perspective.
-
-![](https://miro.medium.com/v2/resize:fit:700/1*eFuAkX1JHvedg119rHS0uA.png)
-
-Breaking down how LangChain agents simulate memory, reasoning, and autonomy using tools and ReAct loops is explained in this article [here](https://medium.com/@abhishekjunnarkar/the-hidden-machinery-behind-agentic-ai-586667d0a913?postPublishedType=repub)
-
-![](https://miro.medium.com/v2/resize:fit:700/1*wlWZHk3_1lu8-p9--i1VSA.png)
-
-Link: [https://medium.com/@abhishekjunnarkar/the-hidden-machinery-behind-agentic-ai-586667d0a913?postPublishedType=repub](https://medium.com/@abhishekjunnarkar/the-hidden-machinery-behind-agentic-ai-586667d0a913?postPublishedType=repub)
-
-How Lanchain fakes memory, reasoning and autonomy is described in this hands-on article [here](https://medium.com/@abhishekjunnarkar/the-hidden-machinery-behind-agentic-ai-81cb245c5de1)
-
-![](https://miro.medium.com/v2/resize:fit:700/1*flwzJdrI2GYJ9CSUWclFrQ.png)
-
-Link: [https://medium.com/@abhishekjunnarkar/the-hidden-machinery-behind-agentic-ai-81cb245c5de1](https://medium.com/@abhishekjunnarkar/the-hidden-machinery-behind-agentic-ai-81cb245c5de1)
-
-How i built my first Agentic AI example is described in this [article](https://medium.com/@abhishekjunnarkar/how-i-built-my-first-agentic-example-using-langchain-tools-chatopenai-prompttemplate-and-agents-c8534935752b)
-
-![](https://miro.medium.com/v2/resize:fit:700/1*tbnO761AWAR1-PMnApAMog.png)
-
-Link: [https://medium.com/@abhishekjunnarkar/how-i-built-my-first-agentic-example-using-langchain-tools-chatopenai-prompttemplate-and-agents-c8534935752b](https://medium.com/@abhishekjunnarkar/how-i-built-my-first-agentic-example-using-langchain-tools-chatopenai-prompttemplate-and-agents-c8534935752b)
-
-> Assuming you have gone through above articles or already know them, let's begin the journey to understand this concept…
-
-## Understanding the Agent…
+<hr><p>AI systems today are built to observe, decide, and act. This capability is enabled by intelligent agents—autonomous components that respond to their environment and carry out tasks based on the information available to them.</p>
+<p>These agents can range from simple rule-based systems to advanced learning systems powered by <a href="https://www.ibm.com/think/topics/large-language-models">large language models</a> (LLMs) that adapt and improve over time.</p>
+<figure><img src="https://cdn-images-1.medium.com/max/800/0*LF4MHrLd-uNWjqEp" alt="" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@pratikchitte?utm_source=medium&amp;utm_medium=referral">Pratik Chitte</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral">Unsplash</a></figcaption></figure>
+<p>LangChain offers multiple ReAct agent types, but two are commonly misunderstood: <strong>ZERO_SHOT_REACT_DESCRIPTION</strong> and <strong>CHAT_ZERO_SHOT_REACT_DESCRIPTION</strong>.<br>They look similar in code and behave differently in practice.<br>This article explains the difference from an execution and tooling perspective.</p>
+<figure><img src="https://cdn-images-1.medium.com/max/800/1*eFuAkX1JHvedg119rHS0uA.png" alt="" loading="lazy"></figure>
+<hr><p>Breaking down how LangChain agents simulate memory, reasoning, and autonomy using tools and ReAct loops is explained in this article <a href="https://medium.com/@abhishekjunnarkar/the-hidden-machinery-behind-agentic-ai-586667d0a913?postPublishedType=repub">here</a></p>
+<figure><img src="https://cdn-images-1.medium.com/max/800/1*wlWZHk3_1lu8-p9--i1VSA.png" alt="" loading="lazy"><figcaption>Link: <a href="https://medium.com/@abhishekjunnarkar/the-hidden-machinery-behind-agentic-ai-586667d0a913?postPublishedType=repub">https://medium.com/@abhishekjunnarkar/the-hidden-machinery-behind-agentic-ai-586667d0a913?postPublishedType=repub</a></figcaption></figure>
+<hr><p>How Lanchain fakes memory, reasoning and autonomy is described in this hands-on article <a href="https://medium.com/@abhishekjunnarkar/the-hidden-machinery-behind-agentic-ai-81cb245c5de1">here</a></p>
+<figure><img src="https://cdn-images-1.medium.com/max/800/1*flwzJdrI2GYJ9CSUWclFrQ.png" alt="" loading="lazy"><figcaption>Link: <a href="https://medium.com/@abhishekjunnarkar/the-hidden-machinery-behind-agentic-ai-81cb245c5de1">https://medium.com/@abhishekjunnarkar/the-hidden-machinery-behind-agentic-ai-81cb245c5de1</a></figcaption></figure>
+<hr><p>How i built my first Agentic AI example is described in this <a href="https://medium.com/@abhishekjunnarkar/how-i-built-my-first-agentic-example-using-langchain-tools-chatopenai-prompttemplate-and-agents-c8534935752b">article</a></p>
+<figure><img src="https://cdn-images-1.medium.com/max/800/1*tbnO761AWAR1-PMnApAMog.png" alt="" loading="lazy"><figcaption>Link: <a href="https://medium.com/@abhishekjunnarkar/how-i-built-my-first-agentic-example-using-langchain-tools-chatopenai-prompttemplate-and-agents-c8534935752b">https://medium.com/@abhishekjunnarkar/how-i-built-my-first-agentic-example-using-langchain-tools-chatopenai-prompttemplate-and-agents-c8534935752b</a></figcaption></figure>
+<blockquote>Assuming you have gone through above articles or already know them, let's begin the journey to understand this concept…</blockquote>
+<h2>Understanding the Agent Types</h2>
+<p>LangChain exposes multiple agent types, each defining a different execution model for how an agent processes input, selects tools, and produces output.</p>
+<blockquote>The choice of agent type directly affects control flow, tool-calling behaviour, and how context is handled across interactions.</blockquote>
+<p>Let's now focus on the two commonly used but often misunderstood agent types: <strong>ZERO_SHOT_REACT_DESCRIPTION</strong> and <strong>CHAT_ZERO_SHOT_REACT_DESCRIPTION</strong>. Although they appear similar at the API level, they differ in how they structure prompts, handle conversational context, and behave at runtime.</p>
+<p>The goal here is not to catalogue agent types but to clearly explain how these two work, where they differ, and when choosing the wrong one leads to subtle failures in real systems.</p>
+<hr><h3>Example 1: <strong>ZERO_SHOT_REACT_DESCRIPTION</strong></h3>
+<pre>from langchain.tools import Tool<br>from langchain_openai import ChatOpenAI<br>from langchain.agents import initialize_agent, AgentType<br>from datetime import datetime<br><br># Tools<br>today_tool = Tool(<br>    name="Date Today",<br>    func=lambda x: datetime.now().strftime("%Y-%m-%d"),<br>    description="Returns the current date"<br>)<br><br>current_time_tool = Tool(<br>    name="Current Time",<br>    func=lambda x: datetime.now().strftime("%H:%M:%S"),<br>    description="Returns the current system time"<br>)<br><br>days_between_tool = Tool(<br>    name="Days Between",<br>    func=lambda x: "10",<br>    description="Returns number of days between two dates"<br>)<br><br># LLM<br>llm = ChatOpenAI(temperature=0)<br><br># Agent<br>agent = initialize_agent(<br>    tools=[today_tool, days_between_tool, current_time_tool],<br>    llm=llm,<br>    agent=AgentType.ZERO_SHOT_REACT_DESCRIPTION,<br>    verbose=True,<br>    handle_parsing_errors=True<br>)<br><br>agent.run("What is today's date?")</pre>
+<p><strong>Execution Result of Example 1: agent type in ZERO_SHOT… mode</strong></p>
+<pre>&gt; Entering new AgentExecutor chain...<br>I should start by getting the current date using the Date Today tool.<br>Action: Date Today<br>Action Input: x<br>Observation: 2026-01-02<br>Thought:Now that I have the current date, I can proceed to answer the user's questions. Let's get the current time next.<br>Action: Current Time<br>Action Input: x<br>Observation: 20:42:10<br>Thought:With the current time in hand, I can now answer the user's question about the date today.<br>Action: Date Today<br>Action Input: x<br>Observation: 2026-01-02<br>Thought:I now know the final answer to the user's question.<br>Final Answer: The date today is 2026-01-02.<br><br>&gt; Finished chain.<br>The date today is 2026-01-02.</pre>
+<hr><h3>Example 2: <strong>CHAT_ZERO_SHOT_REACT_DESCRIPTION</strong></h3>
+<pre>from langchain.tools import Tool<br>from langchain_openai import ChatOpenAI<br>from langchain.agents import initialize_agent, AgentType<br>from datetime import datetime<br><br># Tools (same as above)<br>today_tool = Tool(<br>    name="Date Today",<br>    func=lambda x: datetime.now().strftime("%Y-%m-%d"),<br>    description="Returns the current date"<br>)<br><br>current_time_tool = Tool(<br>    name="Current Time",<br>    func=lambda x: datetime.now().strftime("%H:%M:%S"),<br>    description="Returns the current system time"<br>)<br><br>days_between_tool = Tool(<br>    name="Days Between",<br>    func=lambda x: "10",<br>    description="Returns number of days between two dates"<br>)<br><br># Chat LLM<br>llm = ChatOpenAI(temperature=0)<br><br># Agent<br>agent = initialize_agent(<br>    tools=[today_tool, days_between_tool, current_time_tool],<br>    llm=llm,<br>    agent=AgentType.CHAT_ZERO_SHOT_REACT_DESCRIPTION,<br>    verbose=True,<br>    handle_parsing_errors=True<br>)<br><br>agent.run("What is today's date?")</pre>
+<p><strong>Execution Result of Example 2: agent type in CHAT_ZERO… mode</strong></p>
+<pre> <br><br>&gt; Entering new AgentExecutor chain...<br>Question: what is the date today?<br>Thought: I can use the Date Today tool to get the current date.<br>Action:<br>```<br>{<br>  "action": "Date Today",<br>  "action_input": ""<br>}<br>```<br><br>Observation: 2026-01-02<br>Thought:I can use the Current Time tool to get the current time. <br><br>Action:<br>```<br>{<br>  "action": "Current Time",<br>  "action_input": ""<br>}<br>``` <br><br><br>Observation: 20:43:45<br>Thought:I can use the Days Between Dates tool to calculate the number of days between today and itself.<br><br>Action:<br>```<br>{<br>  "action": "Days Between Dates",<br>  "action_input": "2026-01-02,2026-01-02"<br>}<br>``` <br><br><br>Observation: 0<br>Thought:Final Answer: The date today is 2026-01-02.<br><br>&gt; Finished chain.<br>'The date today is 2026-01-02.'</pre>
+<p>As we see in both the examples, except the AgentType, everything is pretty much same. The main difference is happening at runtime, where due to the different agent types, the execution model that governs how inputs are processed, how tools are selected, and how outputs are produced is governed.</p>
+<blockquote>Both <strong>ZERO_SHOT_REACT_DESCRIPTION</strong> and <strong>CHAT_ZERO_SHOT_REACT_DESCRIPTION</strong> implement the ReAct pattern, but they differ in prompt structure, context handling, and runtime stability.</blockquote>
+<h2>Prompt structure</h2>
+<ul><li><strong>ZERO_SHOT_REACT_DESCRIPTION</strong> uses a single, instruction-style prompt. The user input, tool descriptions, and reasoning instructions are flattened into one text block.</li><li><strong>CHAT_ZERO_SHOT_REACT_DESCRIPTION</strong> uses chat-formatted messages internally (system/user/assistant roles). Tool descriptions and instructions are injected into a chat context aligned with chat-optimised models.</li></ul>
+<h2>Runtime behaviour</h2>
+<ul><li><strong>ZERO_SHOT_REACT_DESCRIPTION</strong> executes as a stateless, single-turn agent. Each call is isolated, with no conversational framing.</li><li><strong>CHAT_ZERO_SHOT_REACT_DESCRIPTION</strong> is also zero-shot but chat-native. It preserves structured context across turns within a conversation, improving stability for follow-ups.</li></ul>
+<h2>Tool routing</h2>
+<ul><li><strong>ZERO_SHOT_REACT_DESCRIPTION</strong> routes tools based solely on text similarity between the current input and tool descriptions. Ambiguity in the prompt or descriptions increases misrouting risk.</li><li><strong>CHAT_ZERO_SHOT_REACT_DESCRIPTION</strong> conditions tool selection on the current message plus prior chat turns, reducing accidental tool reuse and improving decision consistency.</li></ul>
+<h2>Context handling</h2>
+<ul><li><strong>ZERO_SHOT_REACT_DESCRIPTION</strong> does not maintain conversational context. Subsequent questions are treated as independent requests.</li><li><strong>CHAT_ZERO_SHOT_REACT_DESCRIPTION</strong> maintains chat context (not long-term memory), enabling cleaner multi-turn interactions without adding explicit memory components.</li></ul>
+<p>In both cases, tool calling remains text-driven, and neither agent adds validation, planning, or persistence. Differences emerge from how prompts are structured and how context is framed at runtime.</p>
+<hr><h2>Conclusion</h2>
+<ul><li>Use <strong>ZERO_SHOT_REACT_DESCRIPTION</strong> for single-turn tasks where determinism, simplicity, and minimal overhead matter. It is well-suited for isolated queries and straightforward tool calling.</li><li>Use <strong>CHAT_ZERO_SHOT_REACT_DESCRIPTION</strong> for conversational workflows that require stable follow-ups and clearer separation between instructions and user input.</li></ul>
+<p>Both are ReAct agents and part of the same agentic AI toolkit. The choice does not change tool execution or model capability; it changes control flow, context framing, and failure modes. Selecting the correct agent type is an engineering decision about runtime behaviour, not a feature upgrade.</p>
+<hr><p><strong>Thanks for Reading! </strong>If you had fun and you are looking for an unboring experience, kindly check out my other stories too.</p>
+<p><strong><em>P.S.</em></strong><em> Have you ever tried hitting the clap button here on Medium more than once to see what happens? </em>❤️</p>
