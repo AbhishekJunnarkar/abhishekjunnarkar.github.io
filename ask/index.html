@@ -1,0 +1,50 @@
+---
+layout: base
+title: Ask my work
+description: Ask a question about my stories, Field Manual notes and public career facts. A small team of AI agents answers with sources, on free model tiers, and shows you every step.
+permalink: /ask/
+---
+<section class="st-hero">
+  <span class="st-kicker">Ask my work · Agents</span>
+  <h1>Ask my work</h1>
+  <p class="st-lede">Ask about anything I've written or built. A small team of agents answers, and you can watch each one work: a guardrail, a retriever, a writer, an evidence checker on a different model, and a critic that removes anything it can't back with a source. Every answer cites the page it came from.</p>
+</section>
+
+<section class="ak" aria-label="Ask a question">
+  <form class="ak-form" id="ak-form">
+    <label for="ak-q" class="ak-label">Your question</label>
+    <div class="ak-row"><input id="ak-q" name="q" type="text" maxlength="300" autocomplete="off" placeholder="For example: how did you design the MCP endpoint for this site?" required><button type="submit" id="ak-go">Ask</button></div>
+    <div class="ak-chips" aria-label="Example questions">
+      <button type="button">How do you decide how much autonomy an AI agent gets?</button>
+      <button type="button">What did you learn migrating databases with change data capture?</button>
+      <button type="button">How does the page-view counter avoid tracking people?</button>
+      <button type="button">What is a circuit breaker and where have you used one?</button>
+    </div>
+  </form>
+
+  <ol class="ak-pipe" id="ak-pipe" aria-label="Agent pipeline">
+    <li data-agent="Guardrail"><b>Guardrail</b><span>Rules</span><em>Checks the question is about the published work</em></li>
+    <li data-agent="Retriever"><b>Retriever</b><span>Search</span><em>Finds passages in stories, notes and public facts</em></li>
+    <li data-agent="Writer"><b>Writer</b><span>Free model</span><em>Answers only from those passages, with citations</em></li>
+    <li data-agent="Evidence checker"><b>Evidence checker</b><span>Another free model</span><em>Flags any sentence its source doesn't support</em></li>
+    <li data-agent="Guardrail critic"><b>Critic</b><span>Rules</span><em>Drops unsupported or uncited sentences</em></li>
+  </ol>
+
+  <div class="ak-out" id="ak-out" aria-live="polite" hidden></div>
+  <details class="ak-trace" id="ak-trace" hidden><summary>Run trace</summary><div class="ak-scroll"><table><thead><tr><th>Agent</th><th>Provider</th><th>Model</th><th>Tokens in / out</th><th>Time</th><th>Outcome</th></tr></thead><tbody></tbody></table></div></details>
+</section>
+
+<section class="ak-tel lv" aria-label="Agent telemetry">
+  <div class="lv-top"><p class="lv-status"><i class="lv-dot"></i><span id="ak-status">Loading agent telemetry…</span></p></div>
+  <div class="lv-grid">
+    <div class="lv-p lv-c3"><h3>Runs today</h3><div class="lv-big" id="ak-today">–</div><div class="lv-d" id="ak-cap">&nbsp;</div></div>
+    <div class="lv-p lv-c3"><h3>Runs · 30 days</h3><div class="lv-big" id="ak-runs">–</div><div class="lv-d" id="ak-ans">&nbsp;</div></div>
+    <div class="lv-p lv-c3"><h3>Model calls</h3><div class="lv-big" id="ak-calls">–</div><div class="lv-d" id="ak-tok">&nbsp;</div></div>
+    <div class="lv-p lv-c3"><h3>Fallbacks</h3><div class="lv-big" id="ak-fb">–</div><div class="lv-d" id="ak-fbd">&nbsp;</div></div>
+    <div class="lv-p lv-c12"><h3>By agent and model · 30 days</h3><div id="ak-agents" class="lv-rows"></div></div>
+  </div>
+  <p class="lv-note">Runs only on free tiers: OpenRouter's free models first, then Cloudflare Workers AI. When both are used up for the day, the assistant says so and rests until tomorrow. Questions and answers are never stored, and no cookies are set; only daily counts per agent and model are kept.</p>
+</section>
+
+<script>window.ASK = { api: {{ site.worker_url | jsonify }} };</script>
+<script src="{{ '/assets/ask.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>

@@ -546,3 +546,53 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #2f5f
 .sk-note{font-size:12.5px;color:#7f8eab;margin:14px 4px 0}
 @media (max-width:820px){.sk-top{grid-template-columns:1fr}.sk-panel{padding:20px 16px}.sk-q{font-size:22px}}
 @media (prefers-reduced-motion:reduce){.sk-opt{transition:none}.sk-opt:hover{transform:none}}
+
+/* Ask my work (/ask/) */
+.ak{max-width:1080px;margin:0 auto}
+.ak-form{padding:22px;border-radius:20px;background:rgba(255,255,255,.7);border:1px solid var(--glass-border);box-shadow:var(--shadow)}
+.ak-label{display:block;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.ak-row{display:flex;gap:10px}
+.ak-row input{flex:1;min-width:0;font:inherit;font-size:17px;padding:13px 16px;border-radius:12px;border:1px solid #cfd9e8;background:#fff;color:var(--ink)}
+.ak-row input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.ak-row button{font:inherit;font-size:16px;font-weight:600;padding:0 22px;border-radius:12px;border:0;background:var(--ink);color:#fff;cursor:pointer}
+.ak-row button:disabled{opacity:.55;cursor:wait}
+.ak-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ak-chips button{font:inherit;font-size:13.5px;padding:7px 12px;border-radius:999px;border:1px solid #d7e0ee;background:#fff;color:var(--ink);cursor:pointer}
+.ak-chips button:hover{border-color:var(--accent)}
+.ak-pipe{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:ak}
+.ak-pipe li{position:relative;padding:14px 14px 14px;border-radius:14px;background:#0c1a33;border:1px solid #1b2a47;color:#c6d1e5;counter-increment:ak;transition:border-color .3s,background .3s}
+.ak-pipe li::before{content:counter(ak);position:absolute;top:12px;right:12px;font-size:11px;color:#5a6886}
+.ak-pipe li+li::after{content:"";position:absolute;left:-10px;top:50%;width:10px;height:2px;background:#1b2a47}
+.ak-pipe b{display:block;color:#fff;font-size:14.5px;font-weight:600}
+.ak-pipe span{display:block;font-size:12px;color:#8fa1c2;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ak-pipe em{display:block;font-style:normal;font-size:12.5px;line-height:1.45;margin-top:8px;color:#aab7cf}
+.ak-pipe li.run{border-color:#4A78B0;background:#10223f;box-shadow:0 0 0 3px rgba(74,120,176,.25)}
+.ak-pipe li.run span::after{content:" · working…";color:#9cc2ff}
+.ak-pipe li.wait{border-color:#2d4a74}
+.ak-pipe li.done{border-color:#18b26b}
+.ak-pipe li.done b::after{content:" ✓";color:#5fd39b}
+.ak-pipe li.fb b::after{content:" ✓ fallback";color:#ffcf8a}
+.ak-pipe li.bad{border-color:#d9534f}
+.ak-pipe li.skip{opacity:.45}
+.ak-out{margin-top:16px}
+.ak-ans,.ak-peak{padding:22px 24px;border-radius:18px;background:#fff;border:1px solid #d7e0ee;box-shadow:var(--shadow)}
+.ak-ans>p:first-child{font-size:17.5px;line-height:1.65;margin:0;color:var(--ink)}
+.ak-cite{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 4px;margin-left:2px;border-radius:9px;background:var(--accent);color:#fff;font-size:11px;font-weight:600;text-decoration:none;vertical-align:2px}
+.ak-src{margin:14px 0 0;padding-left:22px;font-size:14.5px}
+.ak-src li{margin:4px 0}
+.ak-meta{margin:12px 0 0;font-size:12.5px;color:#7f8eab}
+.ak-peak{border-color:#f0c37a;background:#fffaf0}
+.ak-peak b{font-size:17px}
+.ak-peak p{margin:6px 0 0;color:var(--muted)}
+.ak-trace{margin-top:12px;font-size:13.5px}
+.ak-trace summary{cursor:pointer;color:var(--muted)}
+.ak-scroll{overflow-x:auto;margin-top:8px;border:1px solid #e1e8f2;border-radius:12px;background:#fff}
+.ak-trace table{border-collapse:collapse;width:100%}
+.ak-trace th,.ak-trace td{padding:8px 12px;border-bottom:1px solid #edf1f7;text-align:left;white-space:nowrap}
+.ak-trace th{font-size:12px;color:var(--muted);font-weight:600}
+.ak-fb{font-style:normal;font-size:11px;padding:1px 6px;border-radius:6px;background:#fff1d6;color:#8a5a00}
+.ak-tel{max-width:1080px;margin:28px auto 40px}
+.lv-c12{grid-column:span 12}
+@media (max-width:900px){.ak-pipe{grid-template-columns:repeat(2,minmax(0,1fr))}.ak-pipe li+li::after{display:none}}
+@media (max-width:520px){.ak-pipe{grid-template-columns:1fr}.ak-row{flex-direction:column}.ak-row button{padding:12px}}
+@media (prefers-reduced-motion:reduce){.ak-pipe li{transition:none}}

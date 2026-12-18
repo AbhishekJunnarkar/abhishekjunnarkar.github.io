@@ -10,8 +10,15 @@
   "vars": {
     "SITE_URL": "https://abhishekjunnarkar.github.io",
     // Origins allowed to count page views (comma-separated). Add http://localhost:4000 to test locally.
-    "ALLOWED_ORIGINS": "https://abhishekjunnarkar.github.io"
+    "ALLOWED_ORIGINS": "https://abhishekjunnarkar.github.io",
+    // "Ask my work" (src/ask.js): most model-backed runs per day (India time), to stay inside free quotas.
+    // Optional overrides: WRITER_MODELS, CHECKER_MODELS (comma-separated OpenRouter :free ids), WORKERS_AI_MODEL.
+    "ASK_DAILY_RUNS": "20"
   },
+
+  // Cloudflare Workers AI, the free fallback when OpenRouter's free quota is spent.
+  // The OpenRouter key is a secret, never in this file: npx wrangler secret put OPENROUTER_API_KEY
+  "ai": { "binding": "AI" },
 
   // Page-view counts. Create once with: npx wrangler d1 create site-stats
   // then paste the database_id it prints here, and run: npm run db:migrate
