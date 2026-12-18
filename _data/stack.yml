@@ -1,0 +1,249 @@
+# Choose-your-stack matrices for /stack/.
+# Each matrix: criteria (rated 1-5 per product, my own judgement), products, and
+# step-by-step questions. Each answer adds weight to criteria and may boost products.
+# Score = sum(criterion weight x product rating) + boosts. Keep it vendor-neutral:
+# no prices, no version numbers that go stale, and a reason line for every product.
+updated: 2026-12-18
+
+matrices:
+  - id: app
+    name: Application and language
+    short: Application
+    intro: Pick the language and framework for your services from what the business needs, not from fashion.
+    criteria:
+      - {id: speed, name: Delivery speed}
+      - {id: perf, name: Performance}
+      - {id: ai, name: AI and data ecosystem}
+      - {id: ent, name: Enterprise maturity}
+      - {id: talent, name: Talent pool}
+      - {id: light, name: Small footprint}
+    products:
+      - id: python
+        name: Python with FastAPI
+        why: The default for AI, data and fast APIs; the richest ecosystem for models, agents and MCP servers.
+        ratings: {speed: 5, perf: 2, ai: 5, ent: 3, talent: 5, light: 3}
+      - id: java
+        name: Java with Spring Boot
+        why: The safest choice for long-lived, regulated, transaction-heavy enterprise systems.
+        ratings: {speed: 3, perf: 4, ai: 3, ent: 5, talent: 5, light: 2}
+      - id: ts
+        name: TypeScript on Node.js
+        why: One language from browser to API; quick to ship web back ends and edge functions.
+        ratings: {speed: 5, perf: 3, ai: 4, ent: 3, talent: 5, light: 4}
+      - id: go
+        name: Go
+        why: Small, fast binaries for network services, platforms and infrastructure tooling.
+        ratings: {speed: 4, perf: 5, ai: 2, ent: 4, talent: 3, light: 5}
+      - id: dotnet
+        name: C# with .NET
+        why: A strong fit where the estate already runs on Microsoft and Azure.
+        ratings: {speed: 4, perf: 4, ai: 3, ent: 5, talent: 4, light: 3}
+      - id: rust
+        name: Rust
+        why: Maximum performance and memory safety for the few components that truly need it.
+        ratings: {speed: 2, perf: 5, ai: 2, ent: 2, talent: 2, light: 5}
+    questions:
+      - q: What matters most to the business right now?
+        options:
+          - {label: Ship fast and learn, weights: {speed: 3, talent: 1}}
+          - {label: Lowest latency and cost per request, weights: {perf: 3, light: 2}}
+          - {label: Stable for ten years in a regulated estate, weights: {ent: 3, talent: 1}}
+          - {label: Build AI and data products, weights: {ai: 3, speed: 1}}
+      - q: What will the service mostly do?
+        options:
+          - {label: APIs and microservices, weights: {speed: 1, talent: 1}}
+          - {label: Data pipelines, models and agents, weights: {ai: 3}, boost: {python: 3}}
+          - {label: High-concurrency network or platform services, weights: {perf: 2, light: 2}, boost: {go: 3}}
+          - {label: Transactions and long business workflows, weights: {ent: 2}, boost: {java: 3, dotnet: 1}}
+      - q: What does your team already know best?
+        options:
+          - {label: Python or data science, boost: {python: 6}}
+          - {label: Java or the JVM, boost: {java: 6}}
+          - {label: JavaScript and the web, boost: {ts: 6}}
+          - {label: Microsoft and .NET, boost: {dotnet: 6}}
+          - {label: Mixed, or we are hiring fresh, weights: {talent: 2}}
+      - q: Where will it run?
+        options:
+          - {label: Serverless or edge functions, weights: {light: 3}, boost: {ts: 2}}
+          - {label: Containers on Kubernetes or ECS, weights: {light: 1, perf: 1}}
+          - {label: Long-running app servers, weights: {ent: 1}}
+
+  - id: frontend
+    name: Front end
+    short: Front end
+    intro: Choose how users will see and use the product, from a fast content site to a large enterprise app.
+    criteria:
+      - {id: interact, name: Rich interactivity}
+      - {id: seo, name: Speed and SEO}
+      - {id: scale, name: Large-team structure}
+      - {id: ease, name: Ease of learning}
+      - {id: talent, name: Talent pool}
+      - {id: eco, name: Component ecosystem}
+    products:
+      - id: next
+        name: React with Next.js
+        why: The broadest ecosystem and hiring pool; server rendering when you need search traffic.
+        ratings: {interact: 5, seo: 4, scale: 4, ease: 3, talent: 5, eco: 5}
+      - id: angular
+        name: Angular
+        why: Opinionated structure that keeps large enterprise teams consistent.
+        ratings: {interact: 4, seo: 3, scale: 5, ease: 2, talent: 4, eco: 4}
+      - id: vue
+        name: Vue with Nuxt
+        why: Gentle to learn, productive for small and mid-sized teams.
+        ratings: {interact: 4, seo: 4, scale: 3, ease: 5, talent: 3, eco: 4}
+      - id: svelte
+        name: SvelteKit
+        why: Very little JavaScript shipped, so pages stay fast on slow phones.
+        ratings: {interact: 4, seo: 5, scale: 3, ease: 4, talent: 2, eco: 3}
+      - id: astro
+        name: Astro or a static site generator
+        why: Content first, almost no JavaScript; ideal for docs, blogs and marketing pages.
+        ratings: {interact: 2, seo: 5, scale: 3, ease: 4, talent: 3, eco: 3}
+      - id: htmx
+        name: Server-rendered pages with htmx
+        why: Keeps logic on the server; a good fit for internal tools built by back-end teams.
+        ratings: {interact: 3, seo: 4, scale: 3, ease: 5, talent: 2, eco: 2}
+    questions:
+      - q: What are you building?
+        options:
+          - {label: A content site, blog or docs, weights: {seo: 3, ease: 1}, boost: {astro: 4}}
+          - {label: A rich customer-facing app, weights: {interact: 3, eco: 1}}
+          - {label: Internal dashboards and forms, weights: {ease: 2, scale: 1}, boost: {htmx: 2}}
+          - {label: A fast prototype to test an idea, weights: {ease: 2, eco: 2}}
+      - q: How big will the front-end team be?
+        options:
+          - {label: One to three people, weights: {ease: 2}}
+          - {label: Several teams on one product, weights: {scale: 3, talent: 1}}
+      - q: How much does search traffic and first-load speed matter?
+        options:
+          - {label: A lot, it is how customers find us, weights: {seo: 3}}
+          - {label: Some, weights: {seo: 1}}
+          - {label: Not at all, it sits behind a login, weights: {interact: 1}}
+      - q: What does the team already use?
+        options:
+          - {label: React, boost: {next: 6}}
+          - {label: Angular, boost: {angular: 6}}
+          - {label: Vue, boost: {vue: 6}}
+          - {label: Mostly back-end skills, boost: {htmx: 4}}
+          - {label: Nothing yet, weights: {talent: 2}}
+
+  - id: database
+    name: Database
+    short: Database
+    intro: Match the store to the shape of the data and the promises you must keep. Every extra store is one more thing to run.
+    criteria:
+      - {id: txn, name: Transactions and integrity}
+      - {id: flex, name: Flexible schema}
+      - {id: scale, name: Massive scale}
+      - {id: analytics, name: Analytics}
+      - {id: vector, name: AI search}
+      - {id: ops, name: Low operations}
+    products:
+      - id: postgres
+        name: PostgreSQL (managed, such as Aurora or Cloud SQL)
+        why: The safe default; relational integrity, JSON when needed and pgvector for AI search in one place.
+        ratings: {txn: 5, flex: 3, scale: 3, analytics: 3, vector: 4, ops: 4}
+      - id: mysql
+        name: MySQL (managed)
+        why: Proven and simple for web applications with straightforward relational data.
+        ratings: {txn: 4, flex: 2, scale: 3, analytics: 2, vector: 2, ops: 4}
+      - id: mongo
+        name: MongoDB
+        why: Documents whose shape changes often, with a developer-friendly model.
+        ratings: {txn: 3, flex: 5, scale: 4, analytics: 2, vector: 3, ops: 3}
+      - id: dynamo
+        name: Amazon DynamoDB
+        why: Predictable single-digit-millisecond access at any scale when you know your access patterns.
+        ratings: {txn: 3, flex: 4, scale: 5, analytics: 1, vector: 1, ops: 5}
+      - id: warehouse
+        name: A cloud warehouse (Snowflake, BigQuery or Redshift)
+        why: Questions over history and large aggregates, kept away from live transactions.
+        ratings: {txn: 1, flex: 3, scale: 5, analytics: 5, vector: 2, ops: 4}
+      - id: redis
+        name: Redis
+        why: A fast cache, counter and queue in front of another store, rarely the system of record.
+        ratings: {txn: 2, flex: 3, scale: 4, analytics: 1, vector: 3, ops: 3}
+      - id: vectordb
+        name: A dedicated vector database
+        why: Similarity search over very large embedding sets, when pgvector is no longer enough.
+        ratings: {txn: 1, flex: 3, scale: 4, analytics: 1, vector: 5, ops: 3}
+    questions:
+      - q: What does the data look like?
+        options:
+          - {label: Related records, like accounts and payments, weights: {txn: 3}}
+          - {label: Documents whose fields keep changing, weights: {flex: 3}}
+          - {label: Simple lookups by key, at huge volume, weights: {scale: 3, ops: 1}}
+          - {label: Years of history to analyse, weights: {analytics: 3}}
+          - {label: Text and files for AI to search by meaning, weights: {vector: 3}}
+      - q: What happens if two updates clash?
+        options:
+          - {label: It must never happen; money or records are at stake, weights: {txn: 3}}
+          - {label: The last write winning is fine, weights: {scale: 1, flex: 1}}
+      - q: How many reads and writes at peak?
+        options:
+          - {label: Hundreds a second, weights: {ops: 1}}
+          - {label: Thousands a second, weights: {scale: 1}}
+          - {label: Hundreds of thousands a second, weights: {scale: 3}}
+      - q: Who will run it?
+        options:
+          - {label: Nobody; it must be fully managed, weights: {ops: 3}}
+          - {label: A platform team with database skills, weights: {txn: 1}}
+
+  - id: model
+    name: AI model
+    short: AI model
+    intro: Pick the model tier by task, risk and volume. Start with the smallest model that passes your evaluations.
+    criteria:
+      - {id: reason, name: Reasoning and agents}
+      - {id: cost, name: Low cost at volume}
+      - {id: latency, name: Low latency}
+      - {id: control, name: Data stays in your boundary}
+      - {id: custom, name: Customisation}
+      - {id: easy, name: Ease of start}
+    products:
+      - id: frontier
+        name: A frontier hosted model (such as Claude Opus or the top GPT and Gemini tiers)
+        why: The strongest reasoning, coding and multi-step agent work, at the highest cost per call.
+        ratings: {reason: 5, cost: 1, latency: 2, control: 2, custom: 2, easy: 5}
+      - id: balanced
+        name: A balanced hosted model (such as Claude Sonnet or a mid-tier GPT or Gemini)
+        why: Most of the quality for much less; the usual default for production assistants.
+        ratings: {reason: 4, cost: 3, latency: 3, control: 2, custom: 2, easy: 5}
+      - id: small
+        name: A small hosted model (such as Claude Haiku, a mini GPT or Gemini Flash)
+        why: Fast and cheap for classification, extraction, routing and short answers.
+        ratings: {reason: 2, cost: 5, latency: 5, control: 2, custom: 2, easy: 5}
+      - id: openlarge
+        name: A large open-weight model you host (such as Llama, Qwen, Mistral or DeepSeek)
+        why: Strong results with data kept inside your own cloud, if you can run GPUs.
+        ratings: {reason: 4, cost: 3, latency: 3, control: 5, custom: 4, easy: 2}
+      - id: opensmall
+        name: A small open-weight model, fine-tuned (such as Llama, Gemma or Phi)
+        why: Cheap, private and specialised for one narrow, high-volume task.
+        ratings: {reason: 2, cost: 5, latency: 5, control: 5, custom: 5, easy: 2}
+      - id: cloudhosted
+        name: A model through your cloud's AI service (such as Amazon Bedrock, Azure or Vertex AI)
+        why: Hosted models under your existing cloud contract, network and access controls.
+        ratings: {reason: 4, cost: 3, latency: 3, control: 4, custom: 3, easy: 4}
+    questions:
+      - q: What is the main job?
+        options:
+          - {label: Multi-step agents, planning or complex coding, weights: {reason: 3}}
+          - {label: Answering questions over our documents, weights: {reason: 1, cost: 1, latency: 1}}
+          - {label: Classifying, extracting or routing at volume, weights: {cost: 3, latency: 2}}
+          - {label: One narrow task we do millions of times, weights: {cost: 2, custom: 3}}
+      - q: Can the data leave your own environment?
+        options:
+          - {label: Yes, public or low-risk data, weights: {easy: 2}}
+          - {label: Only to providers under our cloud contract, weights: {control: 2}, boost: {cloudhosted: 4}}
+          - {label: No, it must stay inside our boundary, weights: {control: 4}}
+      - q: How many calls a day?
+        options:
+          - {label: Hundreds, weights: {reason: 1}}
+          - {label: Tens of thousands, weights: {cost: 1}}
+          - {label: Millions, weights: {cost: 3, latency: 1}}
+      - q: Who will run it?
+        options:
+          - {label: A small team, no GPUs, weights: {easy: 3}}
+          - {label: A platform team that can host models, weights: {control: 1, custom: 1}}

@@ -1,0 +1,22 @@
+---
+layout: base
+title: Choose your technology stack
+description: Answer a few business questions and get a reasoned starting point for your application language, front end, database and AI model, with the full comparison matrix.
+permalink: /stack/
+---
+<section class="st-hero">
+  <span class="st-kicker">Tools · Stack chooser</span>
+  <h1>Choose your technology stack</h1>
+  <p class="st-lede">Answer a few questions about what the business needs, one step at a time. You get a ranked starting point with the reasons, and the full matrix behind it, so you can disagree with the weighting rather than with a verdict.</p>
+</section>
+
+<section class="sk" aria-label="Stack chooser">
+  <div class="sk-tabs" role="tablist" aria-label="What to choose">
+    {% for m in site.data.stack.matrices %}<button type="button" role="tab" data-m="{{ m.id }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">{{ m.short }}</button>{% endfor %}
+  </div>
+  <div class="sk-panel" id="sk-panel" aria-live="polite"></div>
+  <p class="sk-note">Ratings and weights are my own judgement from architecture work, not vendor endorsements, and are meant as a starting point for a design review. Check current pricing, licences and your organisation's approved list before you decide. Updated {{ site.data.stack.updated | date: "%-d %B %Y" }}.</p>
+</section>
+
+<script>window.STACK = {{ site.data.stack.matrices | jsonify }};</script>
+<script src="{{ '/assets/stack.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>
