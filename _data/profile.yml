@@ -63,7 +63,7 @@ facts:
   # --- Leadership --------------------------------------------------------
   - id: lead-since-2016
     kind: leadership
-    text: Has led teams since 2016; now leads 18 people, direct and indirect, across several groups.
+    text: Has led engineering teams since 2016; now leads people across several groups.
     sot: "3b"
     clearance: on-site
   - id: lead-vp-team
