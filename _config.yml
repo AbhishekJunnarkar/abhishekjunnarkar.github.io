@@ -20,9 +20,9 @@ logo: /images/profile.png
 # and the anonymous page-view counter. Source and deploy guide: worker/README.md.
 # Leave empty to hide the counter; the MCP page needs it to show the address.
 worker_url: "https://abhishek-mcp.realagentic.workers.dev"
-# The "Live" strip under the home-page hero stays hidden until the site has
-# this many page views (add ?live=1 to the home page URL to preview it).
-live_strip_min_views: 500
+# The "Live" strip at the top of the home page hides itself while the site has
+# fewer page views than this (0 = always show). ?live=1 forces it on.
+live_strip_min_views: 0
 
 permalink: /stories/:title/
 timezone: Asia/Kolkata
