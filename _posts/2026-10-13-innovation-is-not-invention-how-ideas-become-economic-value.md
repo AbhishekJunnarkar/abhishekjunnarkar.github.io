@@ -2,6 +2,7 @@
 title: "Innovation Is Not Invention, and It Is Not a Straight Line"
 subtitle: "Why new technology rarely becomes economic value on its own, and what technology leaders must build so that it does."
 date: 2026-10-13
+featured: true
 minutes: 14
 series: strategy-and-economics
 tags: ["Innovation", "Strategy"]

@@ -90,3 +90,15 @@
     - name: Innovation
       note: How ideas become economic value
       stories: [innovation-is-not-invention-how-ideas-become-economic-value, how-nations-innovate-the-four-forces-that-shape-economic-growth, scaling-an-iot-start-up-what-distronix-teaches-leaders-about-alliance-strategy]
+
+- slug: system-design
+  name: System Design Breakdowns
+  short: System design
+  blurb: Real systems I have built, broken down the way a design review should run, from requirements and estimates to the deep dives where the trade-offs live.
+  layers:
+    - name: Interfaces for AI clients
+      note: Letting assistants use what you have built
+      stories: [design-an-mcp-endpoint-for-a-website]
+    - name: Data and telemetry
+      note: Measuring honestly, at a known cost
+      stories: [design-a-live-page-view-counter]

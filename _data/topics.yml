@@ -1,0 +1,24 @@
+# Topic clusters for the story index table on /stories/. A story's topic is
+# its `topic:` front matter if set, otherwise the first of its tags that is
+# listed here, otherwise its series. Order sets the order of the clusters.
+- name: System Design
+  color: "#ff9f6e"
+  tags: [System design]
+- name: Agents and MCP
+  color: "#6ea8ff"
+  tags: [Agentic AI, MCP, LangChain, ReAct, Multi-agent, CrewAI, Tools, Planning, Memory, Learning]
+- name: RAG and LLMs
+  color: "#7fd6e8"
+  tags: [RAG, Chunking, LLMs, Transformers, Prompting, Hugging Face]
+- name: Evaluation and Governance
+  color: "#b48cff"
+  tags: [Evaluation, Explainability, Risk, AI governance, Reliability, AI value]
+- name: Builder's Toolkit
+  color: "#5fd39b"
+  tags: [Python, Algorithms, Claude, AI tooling, AWS, SageMaker, AWS DMS, Migration, GenAI, Cost]
+- name: Leadership
+  color: "#ffb35c"
+  tags: [Leadership, AI leadership, CTAIO, Books, Habits, Decision making, Change, Careers]
+- name: Strategy and Economics
+  color: "#ff7d9c"
+  tags: [Strategy, Economics, Innovation, Value, Operating model, Cloud, Resilience, Architecture, Ecosystems, Case study]

@@ -14,6 +14,61 @@ scripts: true
   <p class="st-lede">What I learn while designing and shipping agentic systems, AI governance and cloud platforms, written up as I go. {{ site.posts.size }} stories in {{ site.data.series.size }} series.</p>
 </section>
 
+{%- assign featured_n = site.posts | where: "featured", true | size -%}
+<section class="st-section si" aria-labelledby="si-h" id="index">
+  <div class="si-head">
+    <div>
+      <span class="st-kicker">Featured · Live index</span>
+      <h2 class="st-h2" id="si-h">Story index</h2>
+    </div>
+    <p class="si-sum" id="si-sum" aria-live="polite">{{ featured_n }} featured of {{ site.posts.size }} stories</p>
+  </div>
+  <div class="si-controls">
+    <label class="st-search si-search"><span class="sr">Filter the index</span><input type="search" id="si-q" placeholder="Filter by title, tag or topic" autocomplete="off"></label>
+    <div class="si-seg" role="group" aria-label="Show">
+      <button type="button" data-si-scope="featured" aria-pressed="true">★ Featured</button><button type="button" data-si-scope="all" aria-pressed="false">All {{ site.posts.size }}</button>
+    </div>
+    <label class="si-toggle"><input type="checkbox" id="si-group"> Group by topic</label>
+  </div>
+  <div class="si-topics" role="group" aria-label="Filter by topic">
+    <button type="button" class="si-topic is-on" data-si-topic="">All topics</button>
+    {%- for tp in site.data.topics %}<button type="button" class="si-topic" data-si-topic="{{ tp.name }}" style="--c:{{ tp.color }}"><i></i>{{ tp.name }} <span data-si-count="{{ tp.name }}"></span></button>{% endfor %}
+  </div>
+  <div class="si-wrap">
+    <table class="si-table" id="si-table">
+      <thead><tr>
+        <th scope="col" class="si-star"><span class="sr">Featured</span></th>
+        <th scope="col"><button type="button" data-si-sort="title">Story</button></th>
+        <th scope="col"><button type="button" data-si-sort="topic">Topic</button></th>
+        <th scope="col" class="si-hide-s"><button type="button" data-si-sort="series">Series</button></th>
+        <th scope="col"><button type="button" data-si-sort="date" aria-sort="descending">Published</button></th>
+        <th scope="col" class="si-num"><button type="button" data-si-sort="mins">Read</button></th>
+        <th scope="col" class="si-hide-s"><button type="button" data-si-sort="format">Format</button></th>
+      </tr></thead>
+      <tbody>
+      {%- for p in site.posts %}
+        {%- assign topic = p.topic -%}
+        {%- unless topic -%}{%- for t in p.tags -%}{%- unless topic -%}{%- for tp in site.data.topics -%}{%- if tp.tags contains t -%}{%- assign topic = tp.name -%}{%- break -%}{%- endif -%}{%- endfor -%}{%- endunless -%}{%- endfor -%}{%- endunless -%}
+        {%- assign s = site.data.series | where: "slug", p.series | first -%}
+        {%- unless topic -%}{%- assign topic = s.name -%}{%- endunless -%}
+        {%- assign tpc = site.data.topics | where: "name", topic | first -%}
+        {%- if p.minutes -%}{%- assign mins = p.minutes -%}{%- else -%}{%- assign w = p.content | strip_html | number_of_words -%}{%- assign mins = w | divided_by: 200 | plus: 1 -%}{%- endif -%}
+        <tr data-featured="{% if p.featured %}1{% else %}0{% endif %}" data-title="{{ p.title | escape }}" data-topic="{{ topic }}" data-series="{{ s.name }}" data-date="{{ p.date | date: '%Y-%m-%d' }}" data-mins="{{ mins }}" data-format="{% if p.full_text == false %}Opening{% else %}Full text{% endif %}" data-text="{{ p.title | append: ' ' | append: p.description | append: ' ' | append: topic | append: ' ' | append: s.name | downcase | escape }} {{ p.tags | join: ' ' | downcase | escape }}"{% unless p.featured %} hidden{% endunless %}>
+          <td class="si-star">{% if p.featured %}<span title="Featured">★</span>{% endif %}</td>
+          <td class="si-story"><a href="{{ p.url | relative_url }}">{{ p.title }}</a><span>{{ p.description | truncate: 110 }}</span></td>
+          <td><span class="si-chip" style="--c:{{ tpc.color | default: '#8fa1c2' }}"><i></i>{{ topic }}</span></td>
+          <td class="si-hide-s si-muted">{{ s.short | default: s.name }}</td>
+          <td class="si-date">{{ p.date | date: "%-d %b %Y" }}</td>
+          <td class="si-num">{{ mins }} min</td>
+          <td class="si-hide-s si-muted">{% if p.full_text == false %}Opening{% else %}Full text{% endif %}</td>
+        </tr>
+      {%- endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="si-empty" id="si-empty" hidden>No stories match. <button type="button" id="si-reset">Clear filters</button></p>
+</section>
+
 <section class="st-section" aria-labelledby="series-h">
   <h2 class="st-h2" id="series-h">Series</h2>
   <div class="st-series-grid">
@@ -45,3 +100,4 @@ scripts: true
     {% for p in site.posts %}{% include story-card.html post=p %}{% endfor %}
   </div>
 </section>
+<script src="{{ '/assets/story-index.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>

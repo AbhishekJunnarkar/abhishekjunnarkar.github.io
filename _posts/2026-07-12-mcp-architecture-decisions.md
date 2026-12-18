@@ -2,6 +2,7 @@
 title: "MCP Architecture Decisions: One Server or Many?"
 subtitle: "One giant server or several small ones? Why I start modular."
 date: 2026-07-12
+featured: true
 minutes: 1
 series: agentic-systems
 tags: ["MCP", "Architecture"]

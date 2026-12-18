@@ -1,6 +1,7 @@
 ---
 title: "Why Task Decomposition Is The Foundation Of Reliable Agentic Systems"
 date: 2026-09-26
+featured: true
 minutes: 3
 series: agentic-systems
 tags: ["Agentic AI", "Planning", "Reliability"]
