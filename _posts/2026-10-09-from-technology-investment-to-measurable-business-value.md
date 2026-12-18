@@ -58,6 +58,10 @@ The corollary is a cultural commitment that is harder than the analytical one: a
 
 **On people**, measurement becomes dishonest when it becomes a performance instrument. If benefit realisation feeds individual performance assessment, the numbers will be managed — rationally and often unconsciously. Measurement intended to inform decisions must be insulated from measurement used to evaluate people, or it will quietly become the second thing.
 
+## From my own work
+
+The measures from my own work that I trust most are outcome measures, not activity measures: provisioning time cut by 85 per cent after delivery moved to a self-service internal developer platform, and migration efficiency improved by 30 per cent through IOPS benchmarking and workload profiling. Both describe what changed for the people using the platform, not how much work was done.
+
 ## A practical framework: six questions for an investment claim
 
 Agreed and written down before work begins. If a question cannot be answered, that is the finding.

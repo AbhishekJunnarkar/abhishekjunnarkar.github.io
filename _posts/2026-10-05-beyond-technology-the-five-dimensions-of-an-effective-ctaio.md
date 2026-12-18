@@ -76,6 +76,10 @@ The last dimension is the one that most often decides the outcome. Multidiscipli
 
 In the AI context this is acute. You are asking people to change how they work while being honest that you cannot fully specify what their work becomes. That requires a kind of credibility that cannot be delegated to a communications plan.
 
+## From my own work
+
+My own week is a working example of the seams. I spend roughly 60 per cent of my time on architecture and governance and 40 per cent building in Python, from prototype to production, while leading 18 people across several groups. I am also working through these five dimensions formally on the IITM Pravartak Future Chief Technology and AI Officer Programme (2026–27), and much of this piece comes from testing its frameworks against that day job.
+
 ## A practical CTAIO decision framework
 
 Dimensions are a diagnostic, not a decision tool. The version I’d actually use sits in front of a specific commitment. Before sponsoring a major technology initiative, I’d want defensible answers to five questions — and I’d treat a confident answer to four of them as a warning rather than a pass:

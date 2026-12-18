@@ -282,6 +282,8 @@ image: https://cdn-images-1.medium.com/max/1024/0*AGXkBcdtcyqyM_XP
 
 <p>That is the difference between an organisation that merely reacts to change and one that builds the capacity to navigate it.</p>
 
+<h2>From my own work</h2>
+<p>My own career is a small version of this pattern. I started in software engineering at Mastek, Lionbridge and VCSoft, moved into enterprise integration at Oracle, then into enterprise architecture and cloud platforms at Zensar and Cognizant, and into platform engineering and now agentic AI engineering in banking. Each move followed where the value in technology was shifting, and each one asked me to unlearn something that had made me successful in the previous role.</p>
 <h2>Conclusion: Relevance Must Be Renewed</h2>
 
 <p>The Histomap reminds us that the distribution of global power changes over time. The histories of Yahoo, Google, Netflix, and Microsoft offer different illustrations of how changing technology, customer behaviour, and business models can reshape competitive positions.</p>

@@ -1,11 +1,11 @@
 ---
-title: "Innovation Is Not Invention: How Ideas Become Economic Value"
-subtitle: "Why innovation requires more than new technology — and what technology leaders must understand about turning knowledge into lasting competitive advantage."
+title: "Innovation Is Not Invention, and It Is Not a Straight Line"
+subtitle: "Why new technology rarely becomes economic value on its own, and what technology leaders must build so that it does."
 date: 2026-10-13
-minutes: 9
+minutes: 14
 series: strategy-and-economics
 tags: ["Innovation", "Strategy"]
-description: "Why innovation requires more than new technology — and what technology leaders must understand about turning knowledge into lasting competitive advantage."
+description: "Why new technology rarely becomes economic value on its own, and what technology leaders must build so that it does."
 canonical_url: https://medium.com/@realagentic/innovation-is-not-invention-how-ideas-become-economic-value-9ac59e3fdfd7
 medium_url: https://medium.com/@realagentic/innovation-is-not-invention-how-ideas-become-economic-value-9ac59e3fdfd7
 full_text: true
@@ -80,7 +80,7 @@ image: https://cdn-images-1.medium.com/max/1024/0*cpnvqKBDyJV6WtQT
 
 <p>For a CTAIO, the implication is clear: innovation must be managed as an end-to-end system, not as a collection of disconnected technology projects.</p>
 
-<h2>3. Schumpeter’s Insight: Innovation Transforms Markets</h2>
+<h2>3. Schumpeter: Innovation Destroys and Creates at the Same Time</h2>
 
 <p>Economist Joseph Schumpeter offered one of the most influential explanations of innovation in <em>Capitalism, Socialism and Democracy</em> (1942).</p>
 
@@ -100,11 +100,126 @@ image: https://cdn-images-1.medium.com/max/1024/0*cpnvqKBDyJV6WtQT
 
 <p>An organisation that evaluates a new technology only as a replacement for an existing tool may miss the larger opportunity to redesign the business around it.</p>
 
-<h2>4. Why Organisations Invest in Technology but Fail to Innovate</h2>
+<h2>4. Why the Linear Model Falls Short</h2>
+
+<p>Traditional models often describe innovation as a progression from fundamental research to applied research, development, production and marketing.</p>
+
+<p>This model remains useful for planning certain activities. However, it becomes incomplete when treated as a universal explanation of how innovation works.</p>
+
+<p>Research does not always precede every other activity. Sometimes, a market problem drives research. Sometimes, a prototype reveals a new research question. Sometimes, feedback from users forces an organisation to redesign a product.</p>
+
+<p>Innovation frequently involves feedback loops rather than one-way hand-offs.</p>
+
+<p>Consider an enterprise AI assistant.</p>
+
+<p>The initial prototype may perform well, but testing reveals that employees cannot find reliable information through the existing knowledge base. Improving retrieval then exposes inconsistencies in the underlying data. Fixing the data reveals gaps in the operating process. Changes to the process, in turn, create new requirements for the assistant.</p>
+
+<p>The innovation evolves through repeated interaction between technology, data, users and operations.</p>
+
+<p>This is why innovation should not be managed as a relay race in which each department finishes its work and passes responsibility to the next.</p>
+
+<p>It is better understood as a collaborative system in which learning in one area changes decisions elsewhere.</p>
+
+<p>For the CTAIO, the practical implication is to build strong connections between research, engineering, business teams, customers, risk functions and operations.</p>
+
+<p>The quality of these connections can determine whether an idea progresses beyond a prototype.</p>
+
+<p>Technology push and demand pull, the two forces that start most innovations, are covered at national scale in <a href="/stories/how-nations-innovate-the-four-forces-that-shape-economic-growth/">How Nations Innovate</a>. Inside a single organisation, the more useful question is what lets it keep learning.</p>
+<h2>5. Innovation Is Evolutionary: Organisations Must Learn and Adapt</h2>
+
+<p>Evolutionary perspectives treat innovation as a process of variation, selection, learning and adaptation.</p>
+
+<p>Organisations develop different ideas and capabilities. They test them against technical constraints, customer needs, competition and economic realities. Some approaches succeed; others are abandoned or adapted.</p>
+
+<p>The process is rarely perfectly predictable.</p>
+
+<p>This perspective is particularly relevant in fast-changing technology markets, where leaders cannot know in advance which capabilities, products or business models will prove most valuable.</p>
+
+<p>It suggests three important principles.</p>
+
+<p><strong>Experimentation must create learning.</strong></p>
+
+<p>An unsuccessful experiment can still be valuable if it tests a clear assumption and produces evidence that improves the next decision.</p>
+
+<p><strong>Selection must be disciplined.</strong></p>
+
+<p>Not every promising idea deserves further investment. Organisations need explicit criteria for deciding whether to continue, change direction, scale or stop.</p>
+
+<p><strong>Capabilities must evolve.</strong></p>
+
+<p>A solution that works today may become expensive, ineffective or strategically irrelevant as technology, markets and customer expectations change.</p>
+
+<p>This creates a different view of innovation management.</p>
+
+<p>Instead of demanding certainty before every investment, leaders should reduce uncertainty progressively. Early experiments establish feasibility. Subsequent stages test adoption, economics, risk and scalability.</p>
+
+<p>The aim is not to predict the future perfectly. It is to build an organisation that can respond intelligently as the future becomes clearer.</p>
+
+<h2>6. Dynamic Capabilities: Innovation Requires More Than Resources</h2>
+
+<p>David Teece’s work on dynamic capabilities provides a useful lens for understanding how organisations adapt to changing environments.</p>
+
+<p>Dynamic capabilities concern a firm’s ability to integrate, build and reconfigure internal and external competencies as circumstances change.</p>
+
+<p>In practical terms, organisations need to do three things.</p>
+
+<h3>Sense change</h3>
+
+<p>Recognise emerging technologies, shifts in customer expectations, competitive threats and new opportunities.</p>
+
+<p>For a CTAIO, this means looking beyond technology announcements. The important question is whether a development changes customer behaviour, cost structures, industry economics or the organisation’s strategic options.</p>
+
+<h3>Seize opportunities</h3>
+
+<p>Turn a promising opportunity into an investment, product, capability or new business model.</p>
+
+<p>This requires prioritisation, resource allocation, technical execution and a credible business case.</p>
+
+<p>An organisation may recognise the potential of AI but still fail to seize the opportunity if funding, data access, governance or accountability remain fragmented.</p>
+
+<h3>Transform the organisation</h3>
+
+<p>Reconfigure technology, processes, skills and operating models so that the organisation can sustain the new capability.</p>
+
+<p>This is often the most difficult stage. Existing systems, incentives and structures may have been designed for a different environment.</p>
+
+<p>For example, adopting AI in a regulated financial institution may require changes to data access, auditability, human oversight, software engineering practices, risk management and operational support.</p>
+
+<p>The model itself may be only one part of the transformation.</p>
+
+<p>The broader lesson is that competitive advantage does not come only from possessing valuable resources. It also comes from being able to renew and recombine those resources as conditions change.</p>
+
+<h2>7. Open Innovation: The Best Idea May Come From Outside</h2>
+
+<p>For much of industrial history, organisations often treated innovation as an internal activity. Research, development and commercialisation were expected to occur largely within the boundaries of the firm.</p>
+
+<p>Open innovation challenges this assumption.</p>
+
+<p>The concept, associated with Henry Chesbrough’s work, recognises that organisations can create value by combining internal capabilities with ideas, technologies and knowledge from external sources.</p>
+
+<p>Eric von Hippel’s research on lead users offers a complementary insight: some valuable innovations originate with users who experience needs before the wider market does and develop their own solutions.</p>
+
+<p>These ideas have practical implications.</p>
+
+<p>Customers can reveal unmet needs. Startups can provide specialised capabilities. Universities can contribute research. Open-source communities can accelerate development. Suppliers and partners can help solve problems that no single organisation can address efficiently alone.</p>
+
+<p>AI makes these possibilities especially visible.</p>
+
+<p>An enterprise may combine a commercial foundation model, open-source tools, internal data, specialist vendors and proprietary workflows to create a differentiated solution.</p>
+
+<p>The value does not necessarily come from inventing every component. It comes from selecting, integrating and governing the right combination.</p>
+
+<p>But openness is not the same as indiscriminate sharing.</p>
+
+<p>Organisations must consider intellectual property, security, privacy, data rights, vendor dependencies and strategic differentiation. Some capabilities should be developed internally; others can be accessed through partnerships or external ecosystems.</p>
+
+<p>The leadership challenge is to decide where the organisation must own the capability and where it can create more value through collaboration.</p>
+
+<h2>8. Why Organisations Invest in Technology but Fail to Innovate</h2>
 
 <p>Several recurring patterns explain the gap between technological investment and business impact.</p>
 
-<h2>They Optimise the Existing Process Instead of Rethinking It</h2>
+<h3>They Optimise the Existing Process Instead of Rethinking It</h3>
 
 <p>Automation can make an inefficient process faster without addressing why the process exists in its current form.</p>
 
@@ -114,7 +229,7 @@ image: https://cdn-images-1.medium.com/max/1024/0*cpnvqKBDyJV6WtQT
 
 <p>It may be, “If we were designing this process today, what would it look like?”</p>
 
-<h2>They Measure Technical Success Instead of Economic Value</h2>
+<h3>They Measure Technical Success Instead of Economic Value</h3>
 
 <p>A project may meet its delivery deadline, pass technical testing and achieve high model accuracy. Those measures matter, but they do not establish whether the investment has created business value.</p>
 
@@ -124,7 +239,7 @@ image: https://cdn-images-1.medium.com/max/1024/0*cpnvqKBDyJV6WtQT
 
 <p>Without these measures, organisations can confuse delivery activity with meaningful progress.</p>
 
-<h2>They Treat Adoption as Someone Else’s Responsibility</h2>
+<h3>They Treat Adoption as Someone Else’s Responsibility</h3>
 
 <p>A capability creates little value if the intended users cannot or will not use it.</p>
 
@@ -132,7 +247,7 @@ image: https://cdn-images-1.medium.com/max/1024/0*cpnvqKBDyJV6WtQT
 
 <p>Successful innovation therefore requires more than technical implementation. It requires incentives, leadership support, training, feedback and changes to the operating model.</p>
 
-<h2>They Mistake Experimentation for Transformation</h2>
+<h3>They Mistake Experimentation for Transformation</h3>
 
 <p>Pilots are useful because they reduce uncertainty. But a successful pilot does not automatically become a sustainable enterprise capability.</p>
 
@@ -140,7 +255,7 @@ image: https://cdn-images-1.medium.com/max/1024/0*cpnvqKBDyJV6WtQT
 
 <p>The transition from experiment to operational capability is often where the most difficult work begins.</p>
 
-<h2>5. The CTAIO’s Challenge: Connect Invention to Value Creation</h2>
+<h2>9. The CTAIO’s Challenge: Connect Invention to Value Creation</h2>
 
 <p>The CTAIO operates at the intersection of technology, business strategy, economics, risk and organisational change.</p>
 
@@ -148,23 +263,23 @@ image: https://cdn-images-1.medium.com/max/1024/0*cpnvqKBDyJV6WtQT
 
 <p>A practical framework can help.</p>
 
-<h2>Step 1: Start With a Valuable Problem</h2>
+<h3>Step 1: Start With a Valuable Problem</h3>
 
 <p>Identify a customer need, operational constraint or strategic opportunity. Do not begin with a technology looking for a use case.</p>
 
-<h2>Step 2: Test the Underlying Assumptions</h2>
+<h3>Step 2: Test the Underlying Assumptions</h3>
 
 <p>Use experiments to establish technical feasibility, customer relevance, economic viability and acceptable risk.</p>
 
-<h2>Step 3: Engineer the Complete Solution</h2>
+<h3>Step 3: Engineer the Complete Solution</h3>
 
 <p>Integrate data, technology, processes, people, controls and operating responsibilities into a coherent capability.</p>
 
-<h2>Step 4: Measure Realised Value</h2>
+<h3>Step 4: Measure Realised Value</h3>
 
 <p>Compare actual outcomes with the original business case, including implementation, infrastructure, maintenance and adoption costs.</p>
 
-<h2>Step 5: Learn, Adapt and Scale</h2>
+<h3>Step 5: Learn, Adapt and Scale</h3>
 
 <p>Use operational evidence and customer feedback to improve the solution. Scale when the evidence supports it — not simply because the pilot succeeded.</p>
 
@@ -184,7 +299,7 @@ image: https://cdn-images-1.medium.com/max/1024/0*cpnvqKBDyJV6WtQT
 
 <p>These stages can overlap, and not every innovation produces industry-wide transformation. The distinction is useful because it clarifies what success actually means.</p>
 
-<h2>6. The AI Era Makes This Distinction More Important</h2>
+<h2>10. The AI Era Makes This Distinction More Important</h2>
 
 <p>The rapid development of AI is increasing the number of capabilities available to organisations. But access to a capability does not automatically create a durable competitive advantage.</p>
 
@@ -204,22 +319,8 @@ image: https://cdn-images-1.medium.com/max/1024/0*cpnvqKBDyJV6WtQT
 
 <p><strong>In the AI era, access to intelligence may become easier. Turning intelligence into sustained value remains an organisational challenge.</strong></p>
 
-<h2>7. Innovation Is Ultimately a Leadership Discipline</h2>
-
-<p>Innovation is often delegated to research teams, technology departments or specialist labs. Those teams play essential roles, but they cannot independently create enterprise-wide value.</p>
-
-<p>Innovation requires decisions about investment priorities, acceptable risk, resource allocation, incentives, organisational structure and the willingness to abandon established practices.</p>
-
-<p>It also requires leaders to recognise that not every experiment will succeed.</p>
-
-<p>The objective is not to eliminate failure. It is to make experiments informative, limit the cost of learning and allocate resources towards ideas that demonstrate credible potential.</p>
-
-<p>For the CTAIO, this means building an environment in which engineering excellence and business accountability reinforce each other.</p>
-
-<p>The technology strategy should establish what the organisation needs to become capable of doing. The innovation process should test how those capabilities create value. The operating model should ensure that value can be realised, measured and sustained.</p>
-
-<p>Without that connection, an organisation may become technologically sophisticated without becoming more competitive.</p>
-
+<h2>From my own work</h2>
+<p>The clearest example I have of the gap between invention and innovation is the Model Context Protocol server I architected and built for my firm’s infrastructure platform. The invention was the server: 24 read-only tools and 32 prompts for GitHub Copilot, Claude, IntelliJ and VS Code. The innovation was what engineers did with it. They began to self-serve failed-run diagnosis, policy failures, drift and idle cost in seconds, without a platform ticket, and the server handled more than 173 million MCP requests in its first six weeks in production. That value did not come from the code alone. It came from adoption, which is the part most innovation plans leave to someone else. The design is in my field note on <a href="/field-manual/mcp-server-design/">MCP server design</a>.</p>
 <h2>Conclusion: From Knowledge to Economic Value</h2>
 
 <p>Innovation is not a single breakthrough or a new product launched into the market. It is the connected process through which knowledge becomes practical capability, practical capability creates value, and that value can reshape organisations and industries.</p>
@@ -237,7 +338,6 @@ image: https://cdn-images-1.medium.com/max/1024/0*cpnvqKBDyJV6WtQT
 <p><strong>Invention creates possibilities. Innovation turns possibilities into value. Transformation changes what becomes possible next.</strong></p>
 
 <h2>Further Reading</h2>
-
-<ul><li>Joseph A. Schumpeter, <em>Capitalism, Socialism and Democracy</em> (1942) — a foundational work explaining creative destruction.</li><li>Cohen, W. M. and Levinthal, D. A. (1990), “Absorptive Capacity: A New Perspective on Learning and Innovation,” <em>Administrative Science Quarterly</em> — explores how organisations recognise and apply external knowledge.</li></ul>
+<ul><li>Joseph A. Schumpeter, <em>Capitalism, Socialism and Democracy</em> (1942) — a foundational work explaining creative destruction.</li><li>Cohen, W. M. and Levinthal, D. A. (1990), “Absorptive Capacity: A New Perspective on Learning and Innovation,” <em>Administrative Science Quarterly</em> — explores how organisations recognise and apply external knowledge.</li><li>Schumpeter, Joseph A. <em>The Theory of Economic Development</em> (1934 English edition) and <em>Capitalism, Socialism and Democracy</em> (1942).</li><li>Schmookler, Jacob. <em>Invention and Economic Growth</em> (1966) — on the relationship between demand and inventive activity.</li><li>Teece, David J., Pisano, Gary and Shuen, Amy (1997). “Dynamic Capabilities and Strategic Management.” <em>Strategic Management Journal</em>.</li><li>Chesbrough, Henry (2003). <em>Open Innovation: The New Imperative for Creating and Profiting from Technology</em>.</li><li>von Hippel, Eric (1988). <em>The Sources of Innovation</em>.</li><li>Cohen, Wesley M. and Levinthal, Daniel A. (1990). “Absorptive Capacity: A New Perspective on Learning and Innovation.” <em>Administrative Science Quarterly</em>.</li></ul>
 
 <p><em>This article is part of my <a href="/stories/series/strategy-and-economics/">Strategy and Economics</a> series.</em></p>

@@ -203,6 +203,8 @@ full_text: true
 
 <p>They also help leaders identify a common failure: treating a technology decision as if its success were determined entirely by the technology.</p>
 
+<h2>From my own work</h2>
+<p>In my current role I look after a portfolio of 28 AI opportunities across five domains; four are in production. Deciding which of the rest move next is exactly the kind of allocation under uncertainty this article describes, and it helps to ask which of the five schools of thought each argument in the room is quietly relying on.</p>
 <h2>Economic literacy is a technology leadership capability</h2>
 
 <p>Technology changes the options available to an organisation. Economics helps explain how those options interact with scarcity, incentives, markets and human behaviour.</p>

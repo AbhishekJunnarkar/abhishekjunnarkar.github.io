@@ -203,6 +203,8 @@ full_text: true
 
 <p>The goal is not to become a person who can do everything without AI. It is to become a professional who can use AI to do more valuable work — and who understands what must still be done with care.</p>
 
+<h2>From my own work</h2>
+<p>I see this shift in my own role. I still spend about 40 per cent of my time building in Python, and AI now speeds up much of that. It does far less for the other 60 per cent, the architecture and governance decisions that someone has to own. In 2026 I also ran 18 teaching sessions across six forums, with more than 10,300 engineer attendances, on RAG, agent architectures and MCP. Teaching at that scale is a reminder that the scarce skill is no longer knowing the tools. It is judgement: when to trust a model, and who is accountable when it is wrong.</p>
 <h2>The real divide will not be between people who use AI and those who do not</h2>
 
 <p>Over time, basic access to AI tools is likely to become less of a differentiator. Many professionals will have access to similar models and increasingly capable assistants.</p>

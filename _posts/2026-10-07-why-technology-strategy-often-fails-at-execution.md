@@ -60,6 +60,10 @@ Funding persistent teams against outcomes, rather than temporary projects agains
 
 **On people**, there is an under-discussed cost: the credibility debt of repeated strategies. In organisations that have announced several transformations without structural change, people develop a rational and well-founded scepticism. They will wait to see whether this one is different before investing in it. That scepticism is not resistance — it is accurate pattern recognition, and the only way through it is to change something structural early and visibly enough that waiting looks like the worse bet.
 
+## From my own work
+
+Earlier in my career, at Cognizant, I was the architect for a delivery team of about 40 engineers building more than 30 microservices and APIs. Releases moved from quarterly to every two to four weeks. A change in cadence like that is exactly the kind of observable shift the ninety-day question below is looking for: not a new document, but the organisation visibly working differently.
+
 ## A practical framework: the five mechanisms test
 
 Before committing to a technology strategy, I’d work through these. Any question without a concrete answer marks a point where the strategy will stall.
