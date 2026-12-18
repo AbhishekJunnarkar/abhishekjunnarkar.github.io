@@ -3,7 +3,7 @@
 A small Cloudflare Worker that gives the portfolio site two things GitHub Pages can't run on its own:
 
 1. **A public MCP endpoint** (`/mcp`): read-only tools (`search`, `fetch`, `list_writing`, `about_author`) over every published story and Field Manual note, so anyone can connect the site to Claude, ChatGPT, VS Code or Claude Code. Content comes from `/mcp/index.json`, which Jekyll rebuilds on every push, so new writing shows up within five minutes without redeploying the Worker.
-2. **An anonymous page-view counter** (`/hit`, `/stats`): totals per page and per day, stored in Cloudflare D1. No cookies, no IP addresses, no user agents and no visitor ids are stored. Counts persist across redeploys of the site and the Worker; only deleting the D1 database resets them.
+2. **An anonymous page-view counter** (`/hit`, `/stats`, `/stats/series`): totals per page and per day, stored in Cloudflare D1. No cookies, no IP addresses, no user agents and no visitor ids are stored. Counts persist across redeploys of the site and the Worker; only deleting the D1 database resets them.
 
 Everything runs on Cloudflare's free plan (100,000 Worker requests a day, 5 GB of D1 storage).
 
@@ -67,3 +67,15 @@ Serve the built site on port 4000 first (`bundle exec jekyll serve` from the rep
 - Streamable HTTP with JSON responses, no sessions, no authentication.
 - Supports the stateless `2026-07-28` revision (`server/discover`, per-request `_meta`, `MCP-Protocol-Version` checks) and the earlier `initialize` handshake (`2025-03-26`, `2025-06-18`, `2025-11-25`), which most clients still use.
 - Tested with the official MCP TypeScript SDK client and `test/smoke.mjs`.
+
+## Updating the Worker (the /live/ dashboard)
+
+`GET /stats/series?days=30` returns daily site views and MCP tool calls, tool totals and the top five pages for the [/live/](https://abhishekjunnarkar.github.io/live/) dashboard. It needs no database change. After pulling a version that adds it, redeploy from this folder:
+
+```bash
+cd worker
+npx wrangler deploy
+BASE=https://abhishek-mcp.realagentic.workers.dev npm test
+```
+
+Until the Worker is redeployed, /live/ shows the writing panels and says telemetry is offline. The home-page "Live" strip appears once the site passes `live_strip_min_views` in `_config.yml` (500); add `?live=1` to the home page URL to preview it.

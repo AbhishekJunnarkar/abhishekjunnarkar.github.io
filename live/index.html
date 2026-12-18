@@ -1,0 +1,46 @@
+---
+layout: base
+title: Live site telemetry
+description: Live, anonymous numbers for this site. Page views and MCP tool calls from my Cloudflare Worker, and how the writing has grown over time.
+permalink: /live/
+---
+{%- assign field_notes = site.field_manual -%}
+<section class="st-hero">
+  <span class="st-kicker">Live · Telemetry</span>
+  <h1>Site telemetry</h1>
+  <p class="st-lede">The same habit I bring to production platforms, at personal scale: if it runs, it gets a dashboard. Page views and MCP tool calls come from my own <a href="{{ '/mcp/' | relative_url }}">Cloudflare Worker</a> and its D1 database. Writing numbers come from the stories on this site. Counts are anonymous: no cookies, no IP addresses, no visitor ids.</p>
+</section>
+
+<section class="lv" aria-label="Dashboard">
+  <div class="lv-top">
+    <p class="lv-status"><i class="lv-dot"></i><span id="lv-status">Connecting to the Worker…</span></p>
+    <div class="lv-range" role="group" aria-label="Time range">
+      <button type="button" data-days="7">7 days</button><button type="button" data-days="30" aria-pressed="true">30 days</button><button type="button" data-days="90">90 days</button>
+    </div>
+  </div>
+  <div class="lv-grid">
+    <div class="lv-p lv-c3"><h3>Page views</h3><div class="lv-big" id="k-site">–</div><div class="lv-d" id="k-site-d">&nbsp;</div><svg id="sp-site" class="lv-spark" aria-hidden="true"></svg></div>
+    <div class="lv-p lv-c3"><h3>MCP tool calls</h3><div class="lv-big" id="k-mcp">–</div><div class="lv-d" id="k-mcp-d">&nbsp;</div><svg id="sp-mcp" class="lv-spark" aria-hidden="true"></svg></div>
+    <div class="lv-p lv-c3"><h3>Stories published</h3><div class="lv-big" id="k-stories">–</div><div class="lv-d" id="k-stories-d">&nbsp;</div><svg id="sp-stories" class="lv-spark" aria-hidden="true"></svg></div>
+    <div class="lv-p lv-c3"><h3>Words written</h3><div class="lv-big" id="k-words">–</div><div class="lv-d" id="k-words-d">&nbsp;</div><svg id="sp-words" class="lv-spark" aria-hidden="true"></svg></div>
+
+    <div class="lv-p lv-c8"><h3>Traffic · daily</h3><svg id="ch-traffic" class="lv-chart lv-traffic" role="img" aria-label="Daily page views and MCP tool calls"></svg>
+      <div class="lv-leg"><span><i style="background:#4A78B0"></i>Page views</span><span><i style="background:#5fd39b"></i>MCP tool calls</span></div></div>
+    <div class="lv-p lv-c4"><h3>MCP calls by tool</h3><div id="ch-tools" class="lv-bars"></div>
+      <h3 class="lv-sub">Top pages</h3><div id="top-pages" class="lv-rows"></div></div>
+
+    <div class="lv-p lv-c7"><h3>Story growth · cumulative by series</h3><svg id="ch-growth" class="lv-chart lv-tall" role="img" aria-label="Stories published over time, stacked by series"></svg><div class="lv-leg" id="lg-growth"></div></div>
+    <div class="lv-p lv-c5"><h3>Writing streak · publish days</h3><svg id="ch-heat" class="lv-heat" role="img" aria-label="Days on which stories were published"></svg>
+      <div class="lv-rows"><div><span>Busiest month</span><b id="k-busiest">–</b></div><div><span>Field Manual notes</span><b>{{ field_notes | size }} published · {% assign n = 0 %}{% for s in site.data.field_manual %}{% assign n = n | plus: s.topics.size %}{% endfor %}{{ n }} topics mapped</b></div><div><span>Latest story</span><b>{{ site.posts.first.date | date: "%-d %b %Y" }}</b></div></div></div>
+  </div>
+  <p class="lv-note">Page views count each page once per browser tab session. Visitors with Do Not Track or Global Privacy Control are not counted, and known bots are ignored, so these are page views, not unique people. Days follow India time.</p>
+</section>
+
+<script>
+window.LIVE = {
+  api: {{ site.worker_url | jsonify }},
+  series: [{% for s in site.data.series %}{"slug": {{ s.slug | jsonify }}, "name": {{ s.name | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}],
+  stories: [{% for p in site.posts reversed %}[{{ p.date | date: "%Y-%m-%d" | jsonify }}, {{ p.series | jsonify }}, {{ p.content | strip_html | number_of_words }}]{% unless forloop.last %},{% endunless %}{% endfor %}]
+};
+</script>
+<script src="{{ '/assets/live.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>
