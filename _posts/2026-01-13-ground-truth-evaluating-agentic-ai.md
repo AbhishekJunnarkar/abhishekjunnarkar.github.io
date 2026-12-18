@@ -2,6 +2,7 @@
 title: "Ground Truth for Evaluating LLM-Based Agents"
 subtitle: "Ground truth is what makes generative AI work in the enterprise."
 date: 2026-01-13
+featured: true
 minutes: 4
 series: trustworthy-ai
 tags: ["Evaluation", "Agentic AI"]
