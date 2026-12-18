@@ -471,3 +471,23 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #2f5f
 .st-beat-h{font-size:1.3rem;line-height:1.65}
 .st-curious{margin-left:0}
 .st-arc{max-width:760px;padding:0 0}@media(max-width:800px){.st-arc{padding:0 20px}}
+
+/* Trust card on /live/ */
+.tc-pill{display:inline-flex;align-items:center;gap:7px;margin-top:14px;padding:6px 13px;border-radius:999px;background:rgba(24,178,107,.12);border:1px solid rgba(24,178,107,.35);color:#0f7a49;font-size:13px;font-weight:560;text-decoration:none}
+.tc-pill:hover{background:rgba(24,178,107,.2)}
+.tc{max-width:1080px;margin:28px auto 0;padding:26px 28px;border-radius:22px;background:rgba(255,255,255,.66);border:1px solid var(--glass-border);box-shadow:var(--shadow)}
+.tc-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
+.tc-seal{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#0f7a49;color:#fff}
+.tc-head h2{font-size:22px;margin:0 0 4px}
+.tc-head p{margin:0;color:var(--muted);font-size:15px}
+.tc-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tc-list li{position:relative;padding:14px 16px 14px 44px;border-radius:14px;background:rgba(255,255,255,.7);border:1px solid var(--glass-border);font-size:14.5px;line-height:1.55}
+.tc-list li::before{content:"";position:absolute;left:15px;top:16px;width:18px;height:18px;border-radius:50%;background:#18b26b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 12.5 4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.tc-list b{display:block;font-weight:600;margin-bottom:2px}
+.tc-list span{color:var(--muted)}
+.tc-list a{display:inline-block;margin-top:6px;font-size:13.5px;font-weight:560}
+.tc-ci img{display:block}
+.tc-foot{margin:14px 2px 0;font-size:12.5px;color:#7f8eab}
+@media (max-width:760px){.tc{padding:20px 16px}.tc-list{grid-template-columns:1fr}}
+.tc-list li:last-child:nth-child(odd){grid-column:1/-1}
+@media (max-width:760px){.tc-list li:last-child:nth-child(odd){grid-column:auto}}

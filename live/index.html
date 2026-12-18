@@ -9,6 +9,7 @@ permalink: /live/
   <span class="st-kicker">Live · Telemetry</span>
   <h1>Site telemetry</h1>
   <p class="st-lede">The same habit I bring to production platforms, at personal scale: if it runs, it gets a dashboard. Page views and MCP tool calls come from my own <a href="{{ '/mcp/' | relative_url }}">Cloudflare Worker</a> and its D1 database. Writing numbers come from the stories on this site. Counts are anonymous: no cookies, no IP addresses, no visitor ids.</p>
+  <a class="tc-pill" href="#trust"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="m6 12.5 4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>No trackers · Open numbers · Fact-checked</a>
 </section>
 
 <section class="lv" aria-label="Dashboard">
@@ -34,6 +35,23 @@ permalink: /live/
       <div class="lv-rows"><div><span>Busiest month</span><b id="k-busiest">–</b></div><div><span>Field Manual notes</span><b>{{ field_notes | size }} published · {% assign n = 0 %}{% for s in site.data.field_manual %}{% assign n = n | plus: s.topics.size %}{% endfor %}{{ n }} topics mapped</b></div><div><span>Latest story</span><b>{{ site.posts.first.date | date: "%-d %b %Y" }}</b></div></div></div>
   </div>
   <p class="lv-note">Page views count each page once per browser tab session. Visitors with Do Not Track or Global Privacy Control are not counted, and known bots are ignored, so these are page views, not unique people. Days follow India time.</p>
+</section>
+
+<section class="tc" id="trust" aria-labelledby="tc-h">
+  <div class="tc-head">
+    <span class="tc-seal" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <div><h2 id="tc-h">Trust card</h2><p>What this site promises, and how you can check each promise yourself. Nothing here asks you to take my word for it.</p></div>
+  </div>
+  <ol class="tc-list">
+    <li><b>No cookies, ads or tracking scripts.</b> <span>There is no analytics tag, ad network or fingerprinting on any page. The only third-party requests are web fonts and some story images hosted on Medium.</span> <a href="{{ '/stories/design-a-live-page-view-counter/' | relative_url }}">How the counter works</a></li>
+    <li><b>The numbers are open.</b> <span>Every count on this page comes from a public endpoint you can read raw. It holds aggregates only, never anything about a visitor.</span> {% if site.worker_url != "" %}<a href="{{ site.worker_url }}/stats" rel="noopener">Raw counts</a>{% endif %}</li>
+    <li><b>Every change is checked.</b> <span>An automated check runs on every change. It validates the fact list and its evidence links, and blocks any page that mentions an internal reference or a term that must stay private.</span> <a class="tc-ci" href="https://github.com/AbhishekJunnarkar/abhishekjunnarkar.github.io/actions/workflows/guardrails.yml" rel="noopener"><img src="https://github.com/AbhishekJunnarkar/abhishekjunnarkar.github.io/actions/workflows/guardrails.yml/badge.svg?branch=master" alt="Guardrails check status" height="20" loading="lazy"></a></li>
+    <li><b>Facts point to evidence.</b> <span>{{ site.data.profile.facts | size }} public facts and {{ site.data.evidence.evidence | size }} evidence items sit behind the claims on this site, in one machine-readable file.</span> <a href="{{ '/facts.json' | relative_url }}">facts.json</a></li>
+    <li><b>Sources are credited.</b> <span>Statistics link to their original publisher. Stories inspired by a course session credit the session and use only its ideas, never its examples, figures or case studies.</span></li>
+    <li><b>No paid placements.</b> <span>Nothing on this site is sponsored, and no story is written for a vendor. Views are my own, not my employer’s.</span></li>
+    <li><b>Open to AI, with sources.</b> <span>Assistants can read the site through a public, read-only MCP endpoint and llms.txt, so answers about my work can cite the page they came from.</span> <a href="{{ '/mcp/' | relative_url }}">MCP endpoint</a></li>
+  </ol>
+  <p class="tc-foot">Last rebuilt {{ site.time | date: "%-d %B %Y, %H:%M" }} UTC from the <a href="https://github.com/AbhishekJunnarkar/abhishekjunnarkar.github.io" rel="noopener">public source</a>.</p>
 </section>
 
 <script>
