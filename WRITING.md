@@ -163,7 +163,7 @@ Career facts that the site, the chat, the MCP server and the agents may use live
 ## Titles, story arc, sketches and video spaces
 
 - **Title formula:** lead with the keyword a reader would search for, then a curious question. `Keyword: Question that makes them need the answer?` Keep the original Medium title as `medium_title:`; the URL comes from the file name, so changing the title never breaks links.
-- **Story arc (front matter, rendered by the layout):**
+- **Story arc (front matter, rendered by the layout as plain prose; the words Hook, Plot and Climax never appear on the page):**
   - `hook:` make the reader information-hungry. A moment, a surprising number or a tension that raises questions in their mind.
   - `questions:` the questions the hook raises, shown as "Keep reading to find out".
   - `burning:` the single most interesting question from the hook. Do not answer it in the plot; keep raising its stakes.
