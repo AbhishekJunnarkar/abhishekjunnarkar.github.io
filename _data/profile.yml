@@ -1,0 +1,226 @@
+# Public fact layer for this site, the chat, the MCP server and the agents.
+#
+# Every entry here is PUBLIC: this repository is public, so private or
+# uncleared facts never enter it. They stay in the private source-of-truth
+# file. Each fact traces to a section of that file (`sot`) and says why it
+# may be published (`clearance`).
+#
+# clearance values:
+#   on-site       already published on this site before the fact layer existed
+#   cleared-15dec internal metric cleared by the owner on 15 Dec 2026
+#   public-repo   personal project in a public GitHub repository
+#
+# Rules (checked by tools/check_facts.py in CI):
+#   - ids are unique, lower-case slugs
+#   - every fact has text, kind, sot and clearance
+#   - every evidence id named here exists in _data/evidence.yml
+#   - personal projects say so; never describe them as employer work
+#   - wording only from the source of truth; never round up or estimate
+
+meta:
+  owner: Abhishek Junnarkar
+  updated: 2026-12-17
+  disclaimer: Views are my own and do not represent J.P. Morgan.
+
+facts:
+  # --- Roles -------------------------------------------------------------
+  - id: role-jpmc-svp
+    kind: role
+    text: Senior Vice President, Agentic Platform Engineering and Applied AI Engineering, J.P. Morgan Chase & Co. Global AI Ambassador and India AI Lead for Terraform Enterprise.
+    dates: Jan 2026 – present
+    place: Hyderabad (Glasgow until May 2026)
+    sot: "3"
+    clearance: on-site
+  - id: role-jpmc-vp
+    kind: role
+    text: Vice President, Enterprise Platform Engineering (cloud, data and compute migration), J.P. Morgan Chase & Co.
+    dates: Aug 2021 – Dec 2025
+    place: Glasgow
+    sot: "3"
+    clearance: on-site
+  - id: role-cognizant
+    kind: role
+    text: Technology Solutions Architect, cloud and enterprise platforms, Cognizant. Clients included major European banks such as KBC.
+    dates: Feb 2016 – Aug 2021
+    place: Brussels
+    sot: "3, 4"
+    clearance: on-site
+  - id: role-zensar
+    kind: role
+    text: Technical Specialist, enterprise architecture and platform engineering, Zensar Technologies. Technical lead for XL Catlin (reinsurance).
+    dates: Jul 2011 – 2016
+    place: London
+    sot: "3, 4"
+    clearance: on-site
+  - id: role-early-career
+    kind: role
+    text: Oracle (technical consultant, enterprise integration), Mastek, Lionbridge and VCSoft (software engineering).
+    dates: 2006 – 2011
+    place: Pune and Mumbai
+    sot: "3"
+    clearance: on-site
+
+  # --- Leadership --------------------------------------------------------
+  - id: lead-since-2016
+    kind: leadership
+    text: Has led teams since 2016; now leads 18 people, direct and indirect, across several groups.
+    sot: "3b"
+    clearance: on-site
+  - id: lead-vp-team
+    kind: leadership
+    text: Led a team of 12–15 senior engineers in the VP role at J.P. Morgan.
+    sot: "3b"
+    clearance: on-site
+  - id: working-style
+    kind: positioning
+    text: Splits time roughly 60% on architecture and governance and 40% building in Python, from prototype to production.
+    sot: "1"
+    clearance: on-site
+
+  # --- J.P. Morgan SVP work ---------------------------------------------
+  - id: mcp-server-first
+    kind: achievement
+    text: Architected and built the firm's first customer-released Model Context Protocol server, exposing Terraform Enterprise as 24 read-only tools and 32 prompts for GitHub Copilot, Claude, IntelliJ and VS Code.
+    sot: "4"
+    clearance: on-site
+    evidence: [talk-mcp-server-photo, award-certificates-photo, field-note-mcp-server-design]
+  - id: mcp-requests-173m
+    kind: metric
+    text: 173M+ MCP requests in the first six weeks in production (about 4.1M a day), counting capability discovery and tool calls from AI-native clients.
+    note: Always "MCP requests", never "AI tool calls".
+    sot: "4"
+    clearance: cleared-15dec
+  - id: mcp-active-active
+    kind: achievement
+    text: Runs active-active across two AWS regions on ECS Fargate, built as 21 layered Terraform workspaces through a composite CI/CD pipeline, with Splunk, Grafana and Datadog observability.
+    sot: "4"
+    clearance: on-site
+  - id: mcp-guardrails
+    kind: achievement
+    text: Entitlement-scoped sign-in, read-only agent permissions, secret redaction, full audit trail, rate limiting and circuit breakers, protecting a platform that runs 80,000–100,000 Terraform runs a day.
+    sot: "4"
+    clearance: cleared-15dec
+    evidence: [field-note-circuit-breakers]
+  - id: mcp-self-service
+    kind: outcome
+    text: Engineers self-serve failed-run diagnosis, policy failures, drift and idle cost in seconds, without a platform ticket.
+    sot: "4"
+    clearance: on-site
+  - id: ai-portfolio-28
+    kind: metric
+    text: Portfolio of 28 AI opportunities across 5 domains, spanning development, code review, testing and engineering operations; 4 in production.
+    sot: "4"
+    clearance: cleared-15dec
+  - id: cloudproxy-2106
+    kind: achievement
+    text: Migrated Terraform Enterprise outbound traffic to CloudProxy, onboarding 2,106 endpoint URLs.
+    sot: "6"
+    clearance: cleared-15dec
+  - id: ai-forum
+    kind: achievement
+    text: Launched a weekly AI forum inside the firm.
+    sot: "5"
+    clearance: on-site
+
+  # --- J.P. Morgan VP work ----------------------------------------------
+  - id: dms-platform
+    kind: achievement
+    text: Built, optimised and extended an internal AWS DMS platform for heterogeneous database migration, with full-load and CDC patterns automated in Terraform and the end-to-end workflow orchestrated with AWS Step Functions and custom Lambdas.
+    sot: "4, 3c"
+    clearance: on-site
+    evidence: [field-note-cdc-database-migration]
+  - id: dms-50-apps
+    kind: metric
+    text: Supported migration of 50+ applications across 10+ product lines to RDS, Aurora and S3 with zero downtime and full data integrity.
+    sot: "4"
+    clearance: on-site
+  - id: idp-85
+    kind: metric
+    text: Moved delivery to a self-service Internal Developer Platform with Terraform golden paths for 50+ applications, cutting provisioning time by 85%.
+    sot: "4"
+    clearance: on-site
+  - id: iops-30
+    kind: metric
+    text: Improved migration efficiency by 30% through IOPS benchmarking and workload profiling.
+    sot: "4"
+    clearance: on-site
+
+  # --- Cognizant ---------------------------------------------------------
+  - id: cognizant-25m-docs
+    kind: metric
+    text: Architected event-driven processing for 25M+ documents a year for regulatory reporting.
+    sot: "4"
+    clearance: on-site
+  - id: cognizant-microservices
+    kind: metric
+    text: Architecture for a delivery team of about 40 engineers; 30+ microservices and APIs; releases moved from quarterly to every 2–4 weeks.
+    sot: "4"
+    clearance: on-site
+
+  # --- Teaching and speaking ---------------------------------------------
+  - id: teaching-10300
+    kind: metric
+    text: In 2026, 18 sessions across 6 forums, 10,300+ engineer attendances and 94–97% positive feedback, teaching RAG, agent architectures and MCP.
+    sot: "5"
+    clearance: on-site
+    evidence: [speaking-page, talk-live-demo-photo]
+
+  # --- Recognition -------------------------------------------------------
+  - id: awards-2026
+    kind: award
+    text: 2026 Annual Award for Tech Innovation, and J.P. Morgan excellence awards for Tech and AI Innovation, Client Impact and Operational Excellence.
+    sot: "6"
+    clearance: on-site
+    evidence: [award-certificates-photo]
+
+  # --- Credentials and education -----------------------------------------
+  - id: cert-togaf
+    kind: credential
+    text: TOGAF 9 Certified.
+    sot: "6"
+    clearance: on-site
+  - id: cert-aws-sa
+    kind: credential
+    text: AWS Certified Solutions Architect – Associate.
+    sot: "6"
+    clearance: on-site
+  - id: cert-aws-dev
+    kind: credential
+    text: AWS Certified Developer – Associate.
+    sot: "6"
+    clearance: on-site
+  - id: edu-iitm-ctaio
+    kind: education
+    text: IITM Pravartak Future Chief Technology and AI Officer Programme (Sep 2026 – Apr 2027, in progress).
+    sot: "6"
+    clearance: on-site
+  - id: edu-iitm-agentic
+    kind: education
+    text: IIT Madras / IITM Pravartak Certificate Programme in Agentic AI and Applications (Sep 2025 – Aug 2026).
+    sot: "6"
+    clearance: on-site
+  - id: edu-iitd-dsml
+    kind: education
+    text: IIT Delhi Certificate Programme in Data Science and Machine Learning (2025).
+    sot: "6"
+    clearance: on-site
+
+  # --- Personal projects (NOT employer work) -----------------------------
+  - id: project-cfaas
+    kind: personal-project
+    text: "Personal project: CFAAS, a compliance-first, six-layer responsible-AI architecture for agentic and RAG systems (consent gate, layered guardrails, PII redaction with Presidio, tracing with Langfuse, evaluation with TruLens)."
+    sot: "4b"
+    clearance: public-repo
+    evidence: [repo-cfaas]
+  - id: project-auto-s
+    kind: personal-project
+    text: "Personal project, in progress: AUTO-S, an intent-driven engineering platform that turns business intent into Terraform, governance checks and deployments through specialised agents with human approval. Phase 1 covers Terraform generation and RAG retrieval."
+    sot: "4b"
+    clearance: cleared-15dec
+    evidence: [repo-auto-s]
+  - id: project-agent-patterns
+    kind: personal-project
+    text: "Personal projects: an agent pattern library with a planning agent that reflects and retries, a researcher-writer-editor multi-agent pipeline, and an email agent that turns mail into prioritised tasks."
+    sot: "4b"
+    clearance: public-repo
+    evidence: [repo-planning-agent, repo-multi-agent-pipeline]
