@@ -57,6 +57,9 @@
     - name: AI tooling
       note: Picking the right assistant mode
       stories: [claude-chat-code-cowork-projects-skills]
+    - name: Shipping it
+      note: What breaks between working code and live
+      stories: [deploying-an-mcp-server-on-cloudflare-what-broke]
 
 - slug: leadership-and-thinking
   name: Leadership and Thinking
