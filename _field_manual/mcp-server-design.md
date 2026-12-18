@@ -1,7 +1,7 @@
 ---
 title: "An MCP server for an infrastructure-as-code platform"
 subtitle: "A design review of putting Terraform Enterprise in front of AI assistants, safely"
-description: "Requirements, scale, design and bottlenecks of a read-only MCP server that took 173M+ requests in its first six weeks, written up as a design review."
+description: "Requirements, scale, design and bottlenecks of a read-only MCP server that handles 120M+ requests a month, written up as a design review."
 shelf: design-reviews
 mode: practice
 updated: 2026-12-17
@@ -84,7 +84,7 @@ I conceived, designed and personally built this server in my current role at J.P
 
 ### Scale
 
-In its first six weeks in production the server handled **more than 173 million MCP requests, about 4.1 million a day**, from AI-native clients. That count includes capability discovery as well as tool calls.
+In production the server handles **more than 120 million MCP requests a month, about 4.1 million a day**, from AI-native clients. That count includes capability discovery as well as tool calls.
 
 ### Design
 

@@ -72,7 +72,7 @@ In my current role at J.P. Morgan I designed and built an MCP server that puts T
 
 The platform behind it runs **80,000 to 100,000 Terraform runs a day**. That changes the question. The server is a convenience, but the platform is critical, so the first design rule was that the convenience must never become a new way to hurt the critical thing.
 
-AI clients are an unusual kind of caller. They are tireless, they loop, and when something fails they tend to try again. In the first six weeks in production the server handled **more than 173 million MCP requests, about 4.1 million a day**, counting both capability discovery and tool calls. Traffic of that shape, pointed at a busy platform API, is exactly what rate limiting and circuit breakers are for, so both sit between the server and the platform as part of the core controls, next to per-user sign-in, read-only access, secret redaction and a full audit trail.
+AI clients are an unusual kind of caller. They are tireless, they loop, and when something fails they tend to try again. In production the server handles **more than 120 million MCP requests a month, about 4.1 million a day**, counting both capability discovery and tool calls. Traffic of that shape, pointed at a busy platform API, is exactly what rate limiting and circuit breakers are for, so both sit between the server and the platform as part of the core controls, next to per-user sign-in, read-only access, secret redaction and a full audit trail.
 
 The rest of the resilience story supports them: the service runs active-active across two AWS regions, it was stress tested before rollout, and its health is visible on dashboards in Splunk, Grafana and Datadog.
 

@@ -7,6 +7,8 @@
 //   POST /hit     Count one page view for a path on the site. No cookies, no IP
 //                 or user-agent stored. Returns the page and site totals.
 //   GET  /stats   Read the totals for a path without counting.
+//   GET  /stats/series  Daily site views and MCP tool calls for the /live/
+//                 dashboard (?days=1-90, default 30), tool totals, top pages.
 //
 // Content comes from <SITE_URL>/mcp/index.json, which Jekyll rebuilds on every
 // push, so new stories reach the MCP tools without redeploying this Worker.
@@ -92,6 +94,7 @@ export default {
       if (path === "/mcp") return await handleMcp(request, env, ctx);
       if (path === "/hit") return await handleHit(request, env, ctx);
       if (path === "/stats") return await handleStats(request, env);
+      if (path === "/stats/series") return await handleSeries(request, env);
       if (path === "/" && request.method === "GET") {
         return json(
           {
@@ -452,6 +455,55 @@ async function handleStats(request, env) {
   const path = normalisePath(new URL(request.url).searchParams.get("path") || "/");
   if (!path) return json({ error: "Bad path" }, 400, cors);
   return json(await readCounts(env, path), 200, { ...cors, "Cache-Control": "public, max-age=30" });
+}
+
+// Daily history for the /live/ dashboard. Only aggregate counts per day and
+// per public page path leave the database: nothing about any visitor.
+async function handleSeries(request, env) {
+  const cors = corsAny();
+  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
+  if (request.method !== "GET") return json({ error: "Use GET" }, 405, { ...cors, Allow: "GET, OPTIONS" });
+  if (!env.DB) return json({ error: "Counter not configured" }, 503, cors);
+  const days = clampInt(new URL(request.url).searchParams.get("days"), 1, 90, 30);
+  const end = today();
+  const startDate = new Date(end + "T00:00:00Z");
+  startDate.setUTCDate(startDate.getUTCDate() - (days - 1));
+  const start = startDate.toISOString().slice(0, 10);
+
+  const [daily, totals, top] = await env.DB.batch([
+    env.DB.prepare("SELECT path, day, views FROM page_views WHERE day >= ?1 AND path IN ('*', 'mcp:*')").bind(start),
+    env.DB.prepare("SELECT path, views, first_seen FROM page_totals WHERE path = '*' OR path LIKE 'mcp:%'"),
+    env.DB.prepare("SELECT path, SUM(views) AS views FROM page_views WHERE day >= ?1 AND path <> '*' AND path NOT LIKE 'mcp:%' GROUP BY path ORDER BY views DESC LIMIT 5").bind(start),
+  ]);
+
+  const byDay = new Map();
+  for (let d = new Date(startDate); d.toISOString().slice(0, 10) <= end; d.setUTCDate(d.getUTCDate() + 1)) {
+    byDay.set(d.toISOString().slice(0, 10), { day: d.toISOString().slice(0, 10), site: 0, mcp: 0 });
+  }
+  for (const r of daily.results) {
+    const row = byDay.get(r.day);
+    if (row) row[r.path === "*" ? "site" : "mcp"] = r.views;
+  }
+  const tools = {};
+  let site = null, mcpAll = 0;
+  for (const r of totals.results) {
+    if (r.path === "*") site = r;
+    else if (r.path === "mcp:*") mcpAll = r.views;
+    else tools[r.path.slice(4)] = r.views;
+  }
+  return json(
+    {
+      days,
+      series: [...byDay.values()],
+      site_views: site?.views || 0,
+      mcp_tool_calls: mcpAll,
+      mcp_by_tool: tools,
+      top_pages: top.results.map((r) => ({ path: r.path, views: r.views })),
+      counting_since: site?.first_seen ? site.first_seen.slice(0, 10) : null,
+    },
+    200,
+    { ...cors, "Cache-Control": "public, max-age=60" },
+  );
 }
 
 // One row per (path, day) for history, plus running totals for fast reads.

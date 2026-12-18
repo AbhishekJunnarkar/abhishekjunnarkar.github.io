@@ -6,6 +6,8 @@
    or Global Privacy Control are not counted but still see the totals. */
 (function () {
   var API = {{ site.worker_url | jsonify }};
+  var MIN_LIVE = {{ site.live_strip_min_views | default: 500 }};
+  var WRITING = { stories: {{ site.posts | size }}, words: {% assign w = 0 %}{% for p in site.posts %}{% assign n = p.content | strip_html | number_of_words %}{% assign w = w | plus: n %}{% endfor %}{{ w }} };
   if (!API || !window.fetch) return;
   API = API.replace(/\/+$/, '');
   var path = location.pathname, key = 'pv:' + path, seen = false;
@@ -23,6 +25,15 @@
       var k = el.getAttribute('data-count');
       if (k in map) el.textContent = fmt(map[k]);
       if (k === 'since' && d.counting_since) el.textContent = new Date(d.counting_since + 'T00:00:00').toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+    });
+    var short = function (n) { return n >= 1e4 ? (n / 1e3).toFixed(1).replace(/\.0$/, '') + 'K' : fmt(n); };
+    document.querySelectorAll('[data-live]').forEach(function (el) {
+      var k = el.getAttribute('data-live');
+      if (k in WRITING) el.textContent = short(WRITING[k]);
+    });
+    var force = /[?&]live=1\b/.test(location.search);
+    document.querySelectorAll('[data-live-strip]').forEach(function (el) {
+      if (force || Number(d.site_views) >= MIN_LIVE) el.hidden = false;
     });
     document.querySelectorAll('[data-count-wrap]').forEach(function (el) {
       var need = el.getAttribute('data-count-wrap');

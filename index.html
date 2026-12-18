@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261218a">
+<link rel="stylesheet" href="styles.css?v=20261218b">
 <link rel="alternate" type="application/atom+xml" title="Stories by Abhishek Junnarkar" href="/feed.xml">
 <script>
 (function(){var d=document.documentElement;
@@ -78,7 +78,7 @@
 
       <div class="row bottom">
         <div class="stats">
-          <div class="stat"><span class="num">173M+</span><span class="lbl">MCP requests<br>in six weeks</span></div>
+          <div class="stat"><span class="num">120M+</span><span class="lbl">MCP requests<br>a month</span></div>
           <span class="slash" aria-hidden="true"></span>
           <div class="stat"><span class="num">10.3K+</span><span class="lbl">Engineers<br>taught</span></div>
         </div>
@@ -89,13 +89,20 @@
 </section>
 
 <main id="top">
+<div class="live-strip" data-live-strip hidden>
+  <span class="ls-live"><i></i>Live</span>
+  <span><b data-count="site">0</b> page views</span><span class="ls-sep" aria-hidden="true"></span>
+  <span><b data-count="mcp">0</b> MCP tool calls</span><span class="ls-sep" aria-hidden="true"></span>
+  <span><b data-live="stories">0</b> stories · <b data-live="words">0</b> words</span>
+  <a href="live/">Open dashboard <span aria-hidden="true">→</span></a>
+</div>
 <section id="work" class="section">
     <h2>Selected Work</h2>
     <div class="cards">
         <div class="card">
             <div class="card-tag">Agentic AI · MCP</div>
             <h3>Enterprise MCP Server</h3>
-            <p>Architected and built the firm's first customer-released Model Context Protocol server: 24 read-only tools and 32 prompts over Terraform Enterprise for GitHub Copilot, Claude, IntelliJ and VS Code. 173M+ MCP requests in its first six weeks, active-active across two AWS regions.</p>
+            <p>Architected and built the firm's first customer-released Model Context Protocol server: 24 read-only tools and 32 prompts over Terraform Enterprise for GitHub Copilot, Claude, IntelliJ and VS Code. 120M+ MCP requests a month, active-active across two AWS regions.</p>
         </div>
         <div class="card">
             <div class="card-tag">AI Governance</div>
@@ -157,7 +164,7 @@
           <h3>Senior Vice President — Agentic Platform Engineering &amp; Applied AI</h3>
           <span>J.P. Morgan Chase &amp; Co. · Hyderabad (Glasgow until May 2026) · Jan 2026 — Present</span>
         </div>
-        <div class="impact-badges"><span>173M+ MCP requests in 6 weeks</span><span>100k Terraform runs/day protected</span><span>28 AI opportunities · 4 in production</span><span>Leading teams since 2016</span></div>
+        <div class="impact-badges"><span>120M+ MCP requests a month</span><span>100k Terraform runs/day protected</span><span>28 AI opportunities · 4 in production</span><span>Leading teams since 2016</span></div>
         <p class="job-summary">Global AI Ambassador and India AI Lead for Terraform Enterprise. I architect agentic AI platforms on the firm's cloud foundation and build the first production version.</p>
         <button class="toggle-btn">Hide Details</button>
         <div class="collapsible" style="display:block;">
@@ -165,7 +172,7 @@
             <h4>AI application delivery</h4>
             <ul>
               <li>Architected and built, in Python, the firm's first customer-released Model Context Protocol (MCP) server: 24 read-only tools and 32 shared prompts over Terraform Enterprise, used from GitHub Copilot, Claude, IntelliJ and VS Code</li>
-              <li>173M+ MCP requests in the first six weeks (~4.1M a day) as AI-native clients discover tools and call them inside agent workflows; engineers self-serve failed-run diagnosis, policy failures, drift and idle cost in seconds</li>
+              <li>120M+ MCP requests a month (~4.1M a day) as AI-native clients discover tools and call them inside agent workflows; engineers self-serve failed-run diagnosis, policy failures, drift and idle cost in seconds</li>
               <li>Claude Code plugin for AI code review of agentic and MCP projects against a rule catalogue, with LLM evals (16/16 trigger accuracy) and human approval before any fix</li>
               <li>Portfolio of 28 AI opportunities across 5 domains, spanning development, code review, testing and engineering operations: 4 in production</li>
             </ul>
@@ -462,7 +469,7 @@
         I'm an SVP and Enterprise AI Architect at J.P. Morgan, where I lead agentic platform engineering and applied AI engineering. I'm also a Global AI Ambassador and the India AI Lead for Terraform Enterprise. I've led engineering teams since 2016 and today lead people across several groups, and I split my time roughly 60% on architecture and governance and 40% building in Python, from prototype to production.
     </p>
     <p style="margin-top:20px;">
-        My work sits where innovation meets governance: agentic AI and cloud platforms that meet the security and compliance bar of global financial services and still move at the pace the business needs. I architected and built the firm's first customer-released MCP server, which handled 173M+ MCP requests in its first six weeks. In 2026 I taught RAG, agent architectures and MCP across 10,300+ engineer attendances.
+        My work sits where innovation meets governance: agentic AI and cloud platforms that meet the security and compliance bar of global financial services and still move at the pace the business needs. I architected and built the firm's first customer-released MCP server, which handles 120M+ MCP requests a month. In 2026 I taught RAG, agent architectures and MCP across 10,300+ engineer attendances.
     </p>
     <p style="margin-top:20px;">
         I write up what I learn in my <a href="/stories/">Stories</a> and the <a href="/field-manual/">Field Manual</a>. Outside engineering, I run marathons, which is where I learned that long programmes are won on consistency, not sprints.
@@ -492,7 +499,7 @@
 </main>
 
 <footer>
-  <p>© 2026 Abhishek Junnarkar · Enterprise AI Architect · <a href="mcp/">MCP</a><span data-count-wrap hidden> · <span data-count="site">0</span> page views since <span data-count="since">launch</span></span></p>
+  <p>© 2026 Abhishek Junnarkar · Enterprise AI Architect · <a href="mcp/">MCP</a> · <a href="live/">Live</a><span data-count-wrap hidden> · <span data-count="site">0</span> page views since <span data-count="since">launch</span></span></p>
 </footer>
 
 <script src="script.js?v=20261217c"></script>

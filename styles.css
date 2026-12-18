@@ -333,3 +333,16 @@ footer{text-align:center;padding:48px 24px 64px;font-size:13px;color:var(--muted
 .mcp-band-tools span{font-size:13px;color:#9FB3D1}
 footer a{color:var(--accent);text-decoration:none}
 @media (max-width:860px){.mcp-band{grid-template-columns:1fr;padding:30px 24px}.mcp-band h2{font-size:30px}}
+
+/* ═════════════ LIVE STRIP (under the hero; shown by assets/visits.js) ═════════════ */
+.live-strip{max-width:1084px;margin:28px auto -56px;display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px;
+  padding:12px 22px 12px 18px;border-radius:999px;background:var(--glass);border:1px solid var(--glass-border);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(15,27,49,.08);font-size:14px;color:var(--muted)}
+.live-strip[hidden]{display:none}
+.live-strip b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.live-strip a{margin-left:auto;color:var(--accent);font-weight:600;text-decoration:none}
+.live-strip a:hover{text-decoration:underline}
+.ls-live{display:flex;align-items:center;gap:8px;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#0e7a4f}
+.ls-live i{width:8px;height:8px;border-radius:50%;background:#18b26b;box-shadow:0 0 0 4px rgba(24,178,107,.18)}
+.ls-sep{width:1px;height:16px;background:var(--line)}
+@media (max-width:760px){.live-strip{margin:20px 16px -40px;border-radius:18px;font-size:13px}.ls-sep{display:none}.live-strip a{margin-left:0;width:100%}}

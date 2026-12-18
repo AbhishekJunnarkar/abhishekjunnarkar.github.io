@@ -81,5 +81,9 @@ res = await fetch(`${BASE}/stats?path=/stories/`);
 const s = await res.json();
 ok(s.page_views === b.page_views && s.mcp_tool_calls > 0, `stats reads without counting (mcp calls: ${s.mcp_tool_calls})`);
 
+res = await fetch(`${BASE}/stats/series?days=7`);
+const ser = await res.json();
+ok(res.status === 200 && ser.series.length === 7 && ser.series.at(-1).site > 0 && ser.mcp_by_tool.search > 0, `stats/series gives 7 days of history (today: ${ser.series.at(-1).site} views)`);
+
 console.log(failed ? `\n${failed} check(s) failed` : "\nAll checks passed");
 process.exit(failed ? 1 : 0);
