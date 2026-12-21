@@ -7,6 +7,8 @@ A small Cloudflare Worker that gives the portfolio site two things GitHub Pages 
 
 Everything runs on Cloudflare's free plan (100,000 Worker requests a day, 5 GB of D1 storage).
 
+**Code layout.** The engine (MCP server, counter, agents, form helpers) lives in the shared core at [`../core`](../core/README.md), so other sites can reuse it. This folder holds only what is specific to this site: `src/site.config.js` (names, wording, prompts, guardrails), `src/books.js` and `src/startup.js` (this site's own endpoints) and `wrangler.jsonc`. Deploy from this folder as before; Wrangler bundles the core automatically.
+
 ## How the counter works
 
 ```
@@ -82,7 +84,7 @@ Until the Worker is redeployed, /live/ shows the writing panels and says telemet
 
 ## "Ask my work" (free tiers only)
 
-`POST /ask` answers questions about the site with cited sources, through a small pipeline of agents in `src/ask.js`: a rules guardrail, a keyword retriever (stories, Field Manual and `/facts.json`), a writer model, an evidence-checker model on a different model, and a rules critic that drops uncited or unsupported sentences, blocked terms and ticket ids. The `/ask/` page shows each run's trace (agent, provider, model, tokens, time, fallback), and `GET /ask/stats` feeds its telemetry panel. Question and answer text are never stored; D1 keeps per-day counts only. The tables are created automatically, so there is no migration to run.
+`POST /ask` answers questions about the site with cited sources, through a small pipeline of agents in `../core/worker/ask.js` (configured in `src/site.config.js`): a rules guardrail, a keyword retriever (stories, Field Manual and `/facts.json`), a writer model, an evidence-checker model on a different model, and a rules critic that drops uncited or unsupported sentences, blocked terms and ticket ids. The `/ask/` page shows each run's trace (agent, provider, model, tokens, time, fallback), and `GET /ask/stats` feeds its telemetry panel. Question and answer text are never stored; D1 keeps per-day counts only. The tables are created automatically, so there is no migration to run.
 
 Models: OpenRouter `:free` models first (writer and checker each get their own fallback list), then Cloudflare Workers AI's free daily allowance. When both are spent, or `ASK_DAILY_RUNS` model-backed runs have happened today, visitors see that today's free credits have peaked.
 

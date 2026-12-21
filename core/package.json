@@ -1,0 +1,14 @@
+{
+  "name": "site-core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shared Cloudflare Worker engine: MCP server, page-view counter, cited-answer agents and form helpers. Each site adds its own config.",
+  "type": "module",
+  "exports": {
+    ".": "./worker/index.js",
+    "./forms": "./worker/forms.js"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}
