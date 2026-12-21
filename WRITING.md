@@ -172,3 +172,18 @@ Career facts that the site, the chat, the MCP server and the agents may use live
   - The story body is the long plot, so it must not give away the burning answer early.
 - **Pencil sketch:** every story shows `_includes/sketches/<slug>.svg` under the header. Add a sketch for each new story, or set `sketch: false`.
 - **Video space:** `video: soon` shows a 16:9 "Video explanation, coming soon" player. Replace it with the real video when it exists.
+
+## Listen button (read aloud)
+
+Every story and Field Manual note gets a **Listen** player automatically: it is part of `_layouts/story.html` and `_layouts/field-note.html`, so new stories need nothing extra. It uses the browser's own speech engine (Web Speech API), so there are no audio files and nothing is sent anywhere.
+
+For any other long page, add the player and its script:
+
+```liquid
+{% include listen.html id="my-ls" read="#section-to-read" label="Listen to this page" %}
+<script src="{{ '/assets/listen.js' | relative_url }}" defer></script>
+```
+
+- `read` is a CSS selector for what to read (default: the story article). Headings, paragraphs and list items inside it are read; figures, code, tables, forms and anything with class `ls-skip` are skipped.
+- `fresh=true` re-reads the content on each start (for dialogs whose text changes, like the /startup/ plans). `static=true` keeps the player in place instead of docking it at the bottom.
+- `index.html` has no front matter, so its About and CV players are written out as plain HTML. The CV player reads the "Read the CV as text" block: **when the resume PDF changes, update that block too**. That block is checked by `tools/check_facts.py`, so internal names stay out.
