@@ -95,5 +95,16 @@ res = await fetch(`${BASE}/ask/stats`);
 const as = await res.json();
 ok(res.status === 200 && typeof as.daily_cap === "number", `ask/stats answers (enabled: ${as.enabled}, runs today: ${as.today && as.today.runs})`);
 
+// Book pre-orders (no booking is written: these checks only test refusals and the public stats)
+res = await fetch(`${BASE}/books/stats`);
+const bs = await res.json();
+ok(res.status === 200 && typeof bs.bookings === "number" && Array.isArray(bs.list) && bs.list.every((r) => !("email" in r) && !("phone" in r) && !("city" in r)), `books/stats gives progress and a public list only (bookings: ${bs.bookings})`);
+res = await fetch(`${BASE}/books/reserve`, { method: "POST", headers: { "Content-Type": "application/json", Origin: "https://evil.example" }, body: JSON.stringify({}) });
+ok(res.status === 403, "books/reserve refuses other origins");
+res = await fetch(`${BASE}/books/reserve`, { method: "POST", headers: { "Content-Type": "application/json", Origin: ORIGIN }, body: JSON.stringify({ name: "Test", email: "not-an-email", phone: "9876543210", delivery: "campus", items: { rewired: 1 } }) });
+ok(res.status === 400 || res.status === 410, `books/reserve rejects a bad email (${res.status})`);
+res = await fetch(`${BASE}/books/reservations`);
+ok(res.status === 401 || res.status === 404, `books/reservations needs the admin token (${res.status})`);
+
 console.log(failed ? `\n${failed} check(s) failed` : "\nAll checks passed");
 process.exit(failed ? 1 : 0);

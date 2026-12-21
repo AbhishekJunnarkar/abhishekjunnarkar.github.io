@@ -11,12 +11,18 @@
 //                 dashboard (?days=1-90, default 30), tool totals, top pages.
 //   POST /ask     "Ask my work": cited answers from a small agent pipeline on
 //                 free model tiers (see src/ask.js). GET /ask/stats = telemetry.
+//   POST /books/reserve  Cohort book pre-orders, reserve now and pay later
+//                 (see src/books.js). GET /books/stats = public progress only.
+//   POST /startup/interest  Interest and co-build sign-ups for /startup/
+//                 (see src/startup.js). GET /startup/stats = counts only.
 //
 // Content comes from <SITE_URL>/mcp/index.json, which Jekyll rebuilds on every
 // push, so new stories reach the MCP tools without redeploying this Worker.
 // Counts live in Cloudflare D1, so they survive redeploys of the site and Worker.
 
 import { handleAsk, handleAskStats } from "./ask.js";
+import { handleBooks } from "./books.js";
+import { handleStartup } from "./startup.js";
 
 const SERVER_INFO = { name: "abhishek-junnarkar-site", title: "Abhishek Junnarkar: field notes and stories", version: "1.0.0" };
 const MODERN = "2026-07-28";
@@ -101,6 +107,8 @@ export default {
       if (path === "/stats/series") return await handleSeries(request, env);
       if (path === "/ask") return await handleAsk(request, env, ctx, LIB);
       if (path === "/ask/stats") return await handleAskStats(request, env, LIB);
+      if (path.startsWith("/books/")) return await handleBooks(request, env, ctx, LIB, path);
+      if (path.startsWith("/startup/")) return await handleStartup(request, env, ctx, LIB, path);
       if (path === "/" && request.method === "GET") {
         return json(
           {
