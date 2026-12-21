@@ -1,0 +1,103 @@
+---
+layout: base
+title: Arnova Startup Studio
+description: India-first startup ideas from Arnova Innovations LLP. Each one adapts a business pattern already earning money abroad to Indian rails like UPI, ONDC, FASTag and the DPDP Act. Register interest or offer to co-build.
+permalink: /startup/
+sitemap: false
+---
+{% assign su = site.data.startups %}
+<section class="st-hero su-hero">
+  <span class="st-kicker">{{ su.studio }} · Startup studio</span>
+  <h1>Arnova Startup Studio</h1>
+  <p class="st-lede">{{ su.ideas.size }} startup ideas built for India. Each one takes a business pattern that already earns money somewhere in the world and reworks it for Indian customers, prices and rails like UPI, WhatsApp, ONDC and the DPDP Act. I'm the architect who designs the target state and ships the first version, so every idea comes with an MVP plan.</p>
+  <div class="su-meta">
+    <span><b>{{ su.ideas.size }}</b> ideas</span>
+    <span><b>{{ su.clusters.size }}</b> clusters</span>
+    <span>Updated <b>{{ su.updated | date: "%-d %B %Y" }}</b></span>
+  </div>
+</section>
+
+<section class="su-board" aria-labelledby="su-board-h">
+  <h2 class="st-h2" id="su-board-h">Status board</h2>
+  <div class="su-lanes">
+    {% for s in su.statuses %}{% assign lane = su.ideas | where: "status", s.id %}
+    <div class="su-lane su-s-{{ s.id }}">
+      <div class="su-lane-head"><b>{{ s.name }}</b><span>{{ lane.size }}</span></div>
+      <p>{{ s.note }}</p>
+      {% if lane.size > 0 %}<ul>{% for i in lane limit: 4 %}<li><a href="#{{ i.id }}">{{ i.name }}</a></li>{% endfor %}{% if lane.size > 4 %}<li class="su-more">+ {{ lane.size | minus: 4 }} more</li>{% endif %}</ul>{% else %}<ul><li class="su-more">Nothing here yet</li></ul>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="su-ideas" aria-labelledby="su-ideas-h">
+  <h2 class="st-h2" id="su-ideas-h">Ideas</h2>
+  <div class="su-tools">
+    <label class="su-search"><span class="sr">Search ideas</span><input type="search" id="su-q" placeholder="Search: UPI, clinic, WhatsApp, GST…" autocomplete="off"></label>
+    <select id="su-status" aria-label="Filter by status"><option value="">All statuses</option>{% for s in su.statuses %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select>
+  </div>
+  <div class="su-chips" role="group" aria-label="Filter by cluster">
+    <button type="button" data-cl="" aria-pressed="true">All</button>
+    {% for c in su.clusters %}{% assign n = su.ideas | where: "cluster", c.id %}<button type="button" data-cl="{{ c.id }}" aria-pressed="false">{{ c.name }} <span>{{ n.size }}</span></button>{% endfor %}
+  </div>
+  <p class="su-count" id="su-count" aria-live="polite"></p>
+  <div class="su-grid" id="su-grid">
+    {% for i in su.ideas %}{% assign cl = su.clusters | where: "id", i.cluster | first %}{% assign st = su.statuses | where: "id", i.status | first %}
+    <a class="su-card" id="card-{{ i.id }}" href="#{{ i.id }}" data-id="{{ i.id }}" data-cl="{{ i.cluster }}" data-status="{{ i.status }}">
+      <div class="su-card-top"><span class="su-tag">{{ cl.name }}</span><span class="su-st su-s-{{ i.status }}">{{ st.name }}</span></div>
+      <h3>{{ i.name }}</h3>
+      <p class="su-pitch">{{ i.pitch }}</p>
+      <dl>
+        <div><dt>Global pattern</dt><dd>{{ i.pattern }}</dd></div>
+        <div><dt>India twist</dt><dd>{{ i.india_twist }}</dd></div>
+        <div><dt>Price idea</dt><dd>{{ i.price }}</dd></div>
+      </dl>
+      <span class="su-card-foot"><span class="su-int" data-int="{{ i.id }}"></span><span class="su-open">Open plan →</span></span>
+    </a>
+    {% endfor %}
+  </div>
+  <p class="su-none" id="su-none" hidden>No ideas match. Try another word or clear the filters.</p>
+</section>
+
+<dialog class="su-dlg" id="su-dlg" aria-labelledby="su-d-name">
+  <div class="su-dlg-in">
+    <button type="button" class="su-x" id="su-x" aria-label="Close">×</button>
+    <div class="su-card-top"><span class="su-tag" id="su-d-cl"></span><span class="su-st" id="su-d-st"></span></div>
+    <h2 id="su-d-name"></h2>
+    <p class="su-pitch" id="su-d-pitch"></p>
+    <div class="su-d-grid">
+      <section><h3>The problem in India</h3><p id="su-d-problem"></p></section>
+      <section><h3>Who pays</h3><p id="su-d-payers"></p><p class="su-price" id="su-d-price"></p></section>
+      <section><h3>Global proof</h3><p class="su-price" id="su-d-proofcat"></p><p id="su-d-proof"></p></section>
+      <section><h3>India twist</h3><p id="su-d-twist"></p></section>
+      <section class="su-wide"><h3>MVP plan</h3><ol id="su-d-mvp"></ol><p class="su-stack">Pick the stack: <a id="su-d-stack" href="/stack/">open the stack chooser</a></p></section>
+      <section class="su-wide"><h3>Local moat</h3><p id="su-d-moat"></p></section>
+    </div>
+
+    <form class="su-form" id="su-form" novalidate>
+      <h3>Interested? Help build it</h3>
+      <fieldset class="su-roles"><legend class="sr">I am</legend>
+        <label><input type="radio" name="role" value="customer" checked> I'd use or buy this</label>
+        <label><input type="radio" name="role" value="cobuild"> I want to co-build it</label>
+        <label><input type="radio" name="role" value="backer"> I'd back or advise it</label>
+      </fieldset>
+      <div class="su-row">
+        <label>Name<input name="name" autocomplete="name" maxlength="80" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" maxlength="120" required></label>
+      </div>
+      <label>WhatsApp (optional)<input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" placeholder="+91 98xxx xxxxx"></label>
+      <label>What would you bring, or what do you need? (optional)<textarea name="note" maxlength="500" rows="3"></textarea></label>
+      <label class="bk-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <p class="su-fine">Only the number of people interested in each idea is shown publicly. Your details are used to contact you about this idea and nothing else, and are deleted on request.</p>
+      <button type="submit" id="su-go">Register interest</button>
+      <p class="bk-msg" id="su-msg" role="status"></p>
+    </form>
+  </div>
+</dialog>
+
+<section class="su-foot">
+  <p>These ideas are inspired by public market patterns: categories of products that already earn verified revenue online. Every name, pitch and plan here is my own work for the Indian context; no other company's name, description or exact figures are reproduced, and "global proof" shows only a pattern and a broad revenue band. Revenue bands are indicative of top public examples, not forecasts. Ideas are listed for discussion and are not an offer of investment or employment. Views are my own.</p>
+</section>
+
+<script>window.STARTUPS = { api: {{ site.worker_url | jsonify }}, ranges: {{ su.ranges | jsonify }}, clusters: {{ su.clusters | jsonify }}, statuses: {{ su.statuses | jsonify }}, ideas: {{ su.ideas | jsonify }} };</script>
+<script src="{{ '/assets/startup.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>

@@ -1,0 +1,1656 @@
+# Arnova Startup Studio (/startup/). Edit this file to update the page.
+#
+# Every idea is my own India-first adaptation of a business pattern that is
+# already earning money somewhere in the world. Names, pitches and plans are
+# written from scratch: no other company's name, founder, description or exact
+# revenue figure is copied. "proof" shows only a pattern category and a broad
+# monthly revenue band seen among top public examples of that pattern.
+#
+# status: idea | exploring | validating | building | live   (all start as idea)
+# stack:  which /stack/ matrix to start the MVP from (app | frontend | database | model)
+# The interest form posts to the Worker (worker/src/startup.js), which checks
+# idea ids against /startup/ideas.json, so a new idea needs no Worker redeploy.
+updated: 2026-12-21
+studio: Arnova Innovations LLP
+ranges:
+  a: "under $1k a month"
+  b: "$1k to $10k a month"
+  c: "$10k to $50k a month"
+  d: "$50k to $250k a month"
+  e: "$250k+ a month"
+statuses:
+  - { id: idea, name: Idea, note: "Written up, not yet tested with customers" }
+  - { id: exploring, name: Exploring, note: "Talking to people who have the problem" }
+  - { id: validating, name: Validating, note: "Testing willingness to pay with a pilot or pre-orders" }
+  - { id: building, name: Building, note: "First version in progress" }
+  - { id: live, name: Live, note: "Paying customers" }
+clusters:
+  - { id: agents, name: "AI agents and automation" }
+  - { id: creator, name: "Creators and content" }
+  - { id: commerce, name: "Commerce and D2C" }
+  - { id: fintech, name: "Fintech and compliance" }
+  - { id: smb, name: "Local business and SMB" }
+  - { id: health, name: "Health and wellbeing" }
+  - { id: learn, name: "Education and careers" }
+  - { id: dev, name: "Developer and infra" }
+  - { id: growth, name: "Marketing and sales" }
+  - { id: travel, name: "Travel and mobility" }
+  - { id: home, name: "Real estate and home" }
+  - { id: community, name: "Community and entertainment" }
+  - { id: utility, name: "Productivity and utilities" }
+ideas:
+  - id: nova-desk
+    name: NovaDesk
+    cluster: agents
+    status: idea
+    pitch: An AI front desk that answers WhatsApp, calls and Instagram DMs for clinics, coaching centres and salons in 10 Indian languages.
+    pattern: AI receptionists and DM setters that reply to every lead within seconds and book the appointment.
+    india_twist: Customers in India message on WhatsApp first and expect replies in Hindi, Marathi, Telugu or Tamil; Bhashini and Indic speech models make this affordable.
+    price: ₹2,999 a month per location, plus ₹4 per booked appointment
+    problem: Small businesses lose evening and weekend enquiries because nobody answers WhatsApp until the next morning.
+    who_pays: Clinic owners, coaching institutes, salons and gyms in Tier-1 and Tier-2 cities.
+    proof:
+      category: AI receptionist and lead-reply agents
+      range: c
+    mvp:
+    - WhatsApp Business API inbox with an FAQ-trained agent
+    - Calendar booking with UPI token deposit
+    - Hand-off to a human with a one-tap summary
+    stack: model
+    moat: Indic-language voice quality plus pre-built flows for each vertical (clinic, coaching, salon).
+  - id: arnova-agentops
+    name: Arnova AgentOps
+    cluster: agents
+    status: idea
+    pitch: Governance, evaluation and audit trails for AI agents used by Indian banks, NBFCs and insurers.
+    pattern: Compliance automation platforms that turn security frameworks into checklists, evidence and dashboards.
+    india_twist: RBI's guidance on AI and model risk, the DPDP Act and SEBI's AI/ML reporting create a new evidence burden for regulated firms.
+    price: ₹4 to ₹15 lakh a year per business unit
+    problem: Regulated firms want to deploy agents but cannot show auditors what each agent did, with what data, and who approved it.
+    who_pays: Chief risk officers, CIOs and model-risk teams at BFSI firms and GCCs.
+    proof:
+      category: Compliance automation (SOC 2 / ISO style)
+      range: d
+    mvp:
+    - Agent run log with tool calls and data lineage
+    - Policy checks (PII, prompt injection, approval gates)
+    - Audit pack export mapped to RBI and DPDP clauses
+    stack: model
+    moat: Regulatory mapping content and integrations into the bank's existing GRC tools.
+  - id: nova-gateway
+    name: NovaGateway
+    cluster: agents
+    status: idea
+    pitch: One API for many AI models with India data residency, rupee billing and cost caps per team.
+    pattern: Open-source LLM gateways and model routers that sit between apps and many model providers.
+    india_twist: Indian enterprises need GST invoices, rupee billing and in-country logging for DPDP; global gateways bill in dollars only.
+    price: Free open-source core; ₹25,000 a month for hosted teams plus a margin on tokens
+    problem: Teams use five model providers with five bills, no budget control and logs stored abroad.
+    who_pays: Start-ups, SaaS companies and enterprise platform teams in India.
+    proof:
+      category: LLM gateways and multi-model APIs
+      range: e
+    mvp:
+    - OpenAI-compatible proxy with routing and fallbacks
+    - Per-team budgets, rupee billing and GST invoices
+    - Logs kept in an Indian region with redaction
+    stack: model
+    moat: In-country hosting and procurement-friendly billing that global players do not prioritise.
+  - id: arnova-mcp-hub
+    name: Arnova MCP Hub
+    cluster: agents
+    status: idea
+    pitch: Ready-made MCP connectors for Tally, Zoho Books, GST portal exports and Indian bank statements.
+    pattern: API and MCP layers over legacy accounting software so AI assistants can read and write the books.
+    india_twist: Tally and Zoho run most Indian SME accounting, and neither speaks MCP natively.
+    price: ₹1,499 a month per company; ₹15,000 a month for CA firms with many clients
+    problem: Accountants copy numbers between Tally, Excel and chat assistants by hand.
+    who_pays: Chartered accountants, CA firms and finance teams at SMEs.
+    proof:
+      category: Accounting APIs and MCP servers
+      range: d
+    mvp:
+    - Read-only MCP server for Tally ledgers and vouchers
+    - Bank statement parser for top 15 Indian banks
+    - Write-back with maker-checker approval
+    stack: app
+    moat: Deep Tally integration and CA-firm distribution are slow for others to copy.
+  - id: nova-voice
+    name: NovaVoice
+    cluster: agents
+    status: idea
+    pitch: Outbound AI voice agent for loan reminders, policy renewals and appointment confirmations, in regional languages.
+    pattern: AI sales and collections callers that dial, talk and log the outcome.
+    india_twist: Huge volumes of reminder calls in BFSI; TRAI's DLT rules and the DPDP Act need consent-aware dialling.
+    price: ₹3 to ₹6 per connected minute
+    problem: Call centres spend most of their time on routine reminder calls that follow a script.
+    who_pays: NBFCs, insurers, microfinance firms and hospitals.
+    proof:
+      category: AI voice and sales development agents
+      range: c
+    mvp:
+    - Script-driven voice agent in Hindi and English
+    - Consent and DND checks before each call
+    - Outcome tagging pushed to the CRM
+    stack: model
+    moat: Compliance-first dialling and accent-tuned voices for each state.
+  - id: arnova-docs-ai
+    name: Arnova DocBot
+    cluster: agents
+    status: idea
+    pitch: A chatbot trained on a company's own documents, SOPs and policies, deployed inside Microsoft Teams or WhatsApp.
+    pattern: Custom chatbots trained on a business's docs, websites and files.
+    india_twist: Indian SMEs and GCC teams keep SOPs in mixed English and Hindi PDFs and scanned forms.
+    price: ₹4,999 a month up to 2,000 questions
+    problem: New staff ask the same questions and nobody can find the right version of a policy.
+    who_pays: HR and operations heads at SMEs, hospitals and colleges.
+    proof:
+      category: Custom document chatbots
+      range: c
+    mvp:
+    - Upload PDFs and scans with OCR
+    - Cited answers in Teams and WhatsApp
+    - Gap report of questions with no answer
+    stack: model
+    moat: Cited answers plus OCR for Indian scanned documents.
+  - id: nova-studio
+    name: NovaStudio
+    cluster: creator
+    status: idea
+    pitch: Turn one long video into 20 regional-language shorts with dubbing and captions.
+    pattern: AI tools that repurpose long videos into short clips across platforms.
+    india_twist: India's creator economy runs on YouTube Shorts, Instagram Reels and Moj, and audiences want Hindi, Tamil and Telugu versions.
+    price: ₹999 to ₹4,999 a month by minutes processed
+    problem: Creators publish in one language and miss most of the Indian audience.
+    who_pays: YouTubers, coaches, ed-tech teachers and brands.
+    proof:
+      category: Video repurposing and short-form tools
+      range: c
+    mvp:
+    - Auto-clip with hook detection
+    - Dub and caption in 8 Indian languages
+    - One-click post to YouTube and Instagram
+    stack: model
+    moat: Dubbing quality for Indian languages and voice cloning with consent.
+  - id: arnova-link
+    name: Arnova Link
+    cluster: creator
+    status: idea
+    pitch: A creator storefront to sell courses, PDFs, consultations and memberships with UPI checkout.
+    pattern: Link-in-bio storefronts that let creators sell digital products and bookings.
+    india_twist: Indian buyers pay by UPI and expect GST invoices; UPI Autopay enables memberships.
+    price: Free plan; 5% per sale or ₹799 a month for 0% fees
+    problem: Creators stitch together payment links, Google Forms and WhatsApp to sell anything.
+    who_pays: Creators, coaches, astrologers, fitness trainers and teachers.
+    proof:
+      category: Creator storefronts and digital product sales
+      range: e
+    mvp:
+    - Bio page with products and UPI checkout
+    - Automatic GST invoice and WhatsApp delivery
+    - UPI Autopay memberships
+    stack: frontend
+    moat: Payments, invoicing and delivery tuned for Indian rails.
+  - id: nova-post
+    name: NovaPost
+    cluster: creator
+    status: idea
+    pitch: Schedule and publish to Instagram, YouTube, LinkedIn, X and ShareChat from one calendar, with an AI writing agent.
+    pattern: Agentic social media schedulers for creators and agencies.
+    india_twist: Indian agencies handle dozens of local brands and need ShareChat, Moj and WhatsApp Channels alongside global platforms.
+    price: ₹499 a month solo; ₹4,999 a month for agencies
+    problem: Agencies juggle many logins and spreadsheets to keep posting schedules.
+    who_pays: Social media agencies, D2C brands and creators.
+    proof:
+      category: Social media scheduling
+      range: e
+    mvp:
+    - Calendar and multi-platform posting
+    - AI captions in English and Hinglish
+    - Client approval links for agencies
+    stack: app
+    moat: Regional platform support and agency workflows.
+  - id: arnova-thumbs
+    name: Arnova Thumbs
+    cluster: creator
+    status: idea
+    pitch: AI product photos and ad creatives for Indian D2C brands and marketplace sellers.
+    pattern: B2B AI product photography that replaces studio shoots.
+    india_twist: Lakhs of sellers on Amazon.in, Flipkart, Meesho and ONDC need catalogue images to each marketplace's rules.
+    price: ₹1,999 a month for 200 images
+    problem: Small sellers cannot afford studio shoots for every SKU and colour.
+    who_pays: Marketplace sellers, D2C brands and catalogue agencies.
+    proof:
+      category: AI product photography
+      range: c
+    mvp:
+    - Background and model generation from one phone photo
+    - Marketplace-specific size and rule checks
+    - Bulk export to seller panels
+    stack: model
+    moat: Presets for each Indian marketplace's catalogue rules.
+  - id: nova-notes
+    name: NovaNotes
+    cluster: creator
+    status: idea
+    pitch: Meeting and lecture notes from audio in Hinglish and regional languages.
+    pattern: AI note takers that transcribe meetings, lectures and voice files.
+    india_twist: Most Indian meetings mix English with Hindi or a regional language, which global note takers handle poorly.
+    price: ₹299 a month for students; ₹799 for professionals
+    problem: Code-mixed speech produces useless transcripts in most tools.
+    who_pays: Students, consultants, doctors and sales teams.
+    proof:
+      category: AI transcription and note taking
+      range: c
+    mvp:
+    - Hinglish-tuned transcription
+    - Summary, action items and flashcards
+    - Share to WhatsApp or Notion
+    stack: model
+    moat: Code-mixed language accuracy.
+  - id: arnova-slides
+    name: Arnova Slides
+    cluster: creator
+    status: idea
+    pitch: Turn a topic or PDF into a teaching deck in English or a regional language, for teachers and coaching centres.
+    pattern: AI slide generators as add-ons to presentation tools.
+    india_twist: India has millions of teachers making decks for NCERT and state-board syllabi.
+    price: ₹199 a month for teachers; school plans from ₹15,000 a year
+    problem: Teachers spend evenings building slides from textbooks.
+    who_pays: Teachers, coaching centres and schools.
+    proof:
+      category: AI presentation tools
+      range: b
+    mvp:
+    - Syllabus-aware deck generator
+    - Regional language and diagram support
+    - Export to Google Slides and PowerPoint
+    stack: model
+    moat: Syllabus mapping for each board.
+  - id: nova-books
+    name: NovaBooks
+    cluster: creator
+    status: idea
+    pitch: An AI book studio for Indian authors to write, format and publish on Kindle, Pothi and Notion Press.
+    pattern: AI book studios for self-publishing on Amazon KDP.
+    india_twist: Indian self-publishing is growing, in English and Indian languages, with poor tooling for formatting and covers.
+    price: ₹2,499 per book or ₹699 a month
+    problem: First-time authors struggle with formatting, covers and listings.
+    who_pays: First-time authors, coaches and teachers.
+    proof:
+      category: AI publishing tools
+      range: c
+    mvp:
+    - Chapter planner and editor
+    - Cover and interior formatter
+    - Listing copy for Indian platforms
+    stack: model
+    moat: Indian-language typesetting.
+  - id: nova-cart
+    name: NovaCart
+    cluster: commerce
+    status: idea
+    pitch: WhatsApp and SMS cart recovery for Shopify and WooCommerce stores in India, with UPI pay links.
+    pattern: Pay-as-you-go SMS cart recovery for online stores.
+    india_twist: Indian shoppers abandon carts at COD and payment steps; a WhatsApp nudge with a UPI link converts well.
+    price: 'Pay per recovered order: 3% of order value'
+    problem: D2C brands lose most carts at checkout and email is ignored.
+    who_pays: Shopify and WooCommerce D2C brands.
+    proof:
+      category: Cart recovery SaaS
+      range: d
+    mvp:
+    - Shopify app with abandoned-cart webhook
+    - WhatsApp template with UPI pay link
+    - Revenue-recovered dashboard
+    stack: app
+    moat: Pay-for-results pricing and COD-to-prepaid conversion.
+  - id: arnova-ondc
+    name: Arnova ONDC Seller
+    cluster: commerce
+    status: idea
+    pitch: Get a kirana or small brand selling on ONDC in a day, with catalogue, pricing and order sync.
+    pattern: Tools that turn a product idea or photo into a ready-to-sell store.
+    india_twist: ONDC opens buyer apps like Paytm and Magicpin to small sellers, but onboarding is still technical.
+    price: ₹999 a month plus 1% of ONDC orders
+    problem: Small sellers want online orders without marketplace commissions but cannot handle catalogue and API work.
+    who_pays: Kirana stores, local brands and home businesses.
+    proof:
+      category: Store builders and seller tools
+      range: c
+    mvp:
+    - Photo-to-catalogue with AI
+    - ONDC seller-app integration
+    - Order alerts on WhatsApp
+    stack: app
+    moat: Seller onboarding at scale through local partners.
+  - id: nova-resell
+    name: NovaResell
+    cluster: commerce
+    status: idea
+    pitch: Real-time deal alerts and price comps for second-hand phones, sneakers and electronics in India.
+    pattern: Deal-alert tools and sold-price comps for resellers.
+    india_twist: OLX, Cashify and Instagram resale communities lack price transparency.
+    price: ₹299 a month for alerts; ₹999 for pro comps
+    problem: Resellers miss underpriced listings and overpay for stock.
+    who_pays: Phone resellers, sneaker resellers and small shops.
+    proof:
+      category: Reseller deal tools
+      range: c
+    mvp:
+    - Saved searches across listing sites
+    - Fair-price estimate per model
+    - Alert on WhatsApp within minutes
+    stack: app
+    moat: Indian second-hand price history.
+  - id: arnova-catering
+    name: Arnova Catering
+    cluster: commerce
+    status: idea
+    pitch: A B2B marketplace for office meals and event catering from vetted home chefs and local caterers.
+    pattern: B2B catering marketplaces for office and event food.
+    india_twist: Indian offices and GCC campuses order daily team meals and festival events; FSSAI-registered home chefs want B2B orders.
+    price: 12% commission per order
+    problem: Admin teams call caterers one by one and struggle with hygiene checks and GST bills.
+    who_pays: Office admins, GCC facilities teams and event planners.
+    proof:
+      category: Catering marketplaces
+      range: c
+    mvp:
+    - Vetted caterer list with FSSAI checks
+    - Group order with dietary tags
+    - Single GST invoice
+    stack: app
+    moat: Hygiene vetting and corporate billing.
+  - id: nova-flat
+    name: NovaFlat
+    cluster: commerce
+    status: idea
+    pitch: Find flatmates and rooms with zero brokerage, matched on lifestyle, food habits and commute.
+    pattern: Flatmate-matching platforms with no brokerage.
+    india_twist: Young professionals moving to Bengaluru, Pune and Hyderabad face brokerage and mismatched flatmates.
+    price: Free listing; ₹499 for verified profile and priority
+    problem: Brokers charge a month's rent and flatmate matches go wrong on habits.
+    who_pays: Young professionals and students.
+    proof:
+      category: Flatmate and rental marketplaces
+      range: c
+    mvp:
+    - Lifestyle-based matching
+    - DigiLocker-based ID verification
+    - Chat and visit scheduling
+    stack: frontend
+    moat: Trust layer from verified IDs and reviews.
+  - id: arnova-gifts
+    name: Arnova Gifts
+    cluster: commerce
+    status: idea
+    pitch: 'Personalised digital gifts: songs, poems and illustrated stories for Indian festivals and weddings.'
+    pattern: Online shops for personalised digital gifts.
+    india_twist: Diwali, Raksha Bandhan, weddings and anniversaries create year-round gifting peaks.
+    price: ₹299 to ₹1,499 per gift
+    problem: People want a personal gift fast, without shipping.
+    who_pays: Families, couples and corporate HR teams.
+    proof:
+      category: Personalised digital gifts
+      range: b
+    mvp:
+    - Order form with a few personal details
+    - AI draft plus human polish
+    - Delivery on WhatsApp
+    stack: model
+    moat: Festival calendar marketing and Indian-language content.
+  - id: nova-thrift
+    name: NovaThrift
+    cluster: commerce
+    status: idea
+    pitch: 'A curated resale marketplace for premium and ethnic wear: lehengas, sherwanis and designer pieces worn once.'
+    pattern: Curated fashion resale stores selling brands at reduced prices.
+    india_twist: Wedding outfits are worn once; a trusted resale channel unlocks value.
+    price: 20% commission; ₹199 authentication fee
+    problem: Expensive occasion wear sits unused while buyers overpay for one-time use.
+    who_pays: Wedding guests, brides and boutique owners.
+    proof:
+      category: Fashion resale
+      range: b
+    mvp:
+    - Seller listing with photo checks
+    - Authentication and dry-clean partner
+    - Rental option for buyers
+    stack: frontend
+    moat: Authentication and cleaning logistics.
+  - id: nova-ledger
+    name: NovaLedger
+    cluster: fintech
+    status: idea
+    pitch: Invoicing and GST billing for contractors, electricians and small traders, from the phone.
+    pattern: Mobile invoicing apps for tradespeople.
+    india_twist: GST e-invoicing thresholds keep falling and most small traders still bill on paper.
+    price: ₹149 a month; ₹1,499 a year
+    problem: Tradespeople lose money on late payments and GST mistakes.
+    who_pays: Contractors, small traders and service businesses.
+    proof:
+      category: Invoicing for trades
+      range: c
+    mvp:
+    - Quote-to-invoice in 3 taps with GST
+    - UPI collect link and reminders
+    - Monthly GST summary for the CA
+    stack: app
+    moat: Voice entry in local languages and CA sharing.
+  - id: arnova-incorp
+    name: Arnova Incorp
+    cluster: fintech
+    status: idea
+    pitch: Set up an Indian or US company from anywhere, with compliance, bookkeeping and filings in one subscription.
+    pattern: Company formation plus accounting and tax as a subscription.
+    india_twist: Indian founders often need both a Delaware C-corp and an Indian subsidiary; NRIs want Indian entities.
+    price: ₹24,999 setup; ₹4,999 a month for compliance
+    problem: Founders juggle lawyers, CAs and portals for basic compliance.
+    who_pays: Founders, NRIs and freelancers going global.
+    proof:
+      category: Company formation and compliance
+      range: d
+    mvp:
+    - Guided LLP/Pvt Ltd setup
+    - Compliance calendar with reminders
+    - Bookkeeping with partner CAs
+    stack: app
+    moat: Cross-border know-how (India and US).
+  - id: nova-shield
+    name: NovaShield
+    cluster: fintech
+    status: idea
+    pitch: Cyber insurance bundled with basic security monitoring for Indian SMEs.
+    pattern: Cyber insurance combined with security services.
+    india_twist: CERT-In reporting rules and rising UPI and phishing fraud make SMEs need both cover and controls.
+    price: From ₹1,500 a month per company
+    problem: SMEs are hit by phishing and ransomware but have neither cover nor a response plan.
+    who_pays: SMEs, clinics and CA firms.
+    proof:
+      category: Cyber insurance and security
+      range: d
+    mvp:
+    - Security scan and score
+    - Insurer partnership for cover
+    - Incident hotline and CERT-In report template
+    stack: app
+    moat: Underwriting data from the security scans.
+  - id: arnova-legal-notices
+    name: Arnova LegalDesk
+    cluster: fintech
+    status: idea
+    pitch: 'Draft, file and track routine legal paperwork: rental agreements, notices and company filings, at fixed prices.'
+    pattern: Online legal notice and filing services at low fixed prices.
+    india_twist: e-stamping, online rent agreements and MCA filings are digital, but the process is confusing.
+    price: ₹499 to ₹4,999 per document
+    problem: People pay agents too much for simple paperwork and cannot track status.
+    who_pays: Tenants, landlords, start-ups and small firms.
+    proof:
+      category: Online legal services
+      range: c
+    mvp:
+    - Guided forms for top 10 documents
+    - e-stamp and e-sign integration
+    - Status tracking
+    stack: app
+    moat: Lawyer network and state-specific templates.
+  - id: nova-budget
+    name: NovaBudget
+    cluster: fintech
+    status: idea
+    pitch: A budgeting app built on Account Aggregator data that tells you what you can safely spend this week.
+    pattern: Simple budgeting apps that show what you can spend.
+    india_twist: India's Account Aggregator framework allows consent-based bank data sharing without screen scraping.
+    price: ₹99 a month; ₹799 a year
+    problem: Salaried users run out of money before payday and don't see where it went.
+    who_pays: Salaried professionals and young families.
+    proof:
+      category: Personal budgeting
+      range: b
+    mvp:
+    - AA consent flow and categorisation
+    - Weekly safe-to-spend number
+    - EMI and SIP calendar
+    stack: app
+    moat: Accuracy of categorisation for Indian merchants and UPI notes.
+  - id: arnova-trade-journal
+    name: Arnova Journal
+    cluster: fintech
+    status: idea
+    pitch: A trading journal for Indian retail traders that imports broker contract notes and shows what is working.
+    pattern: Trading journals and portfolio analytics.
+    india_twist: SEBI data shows most F&O traders lose money; a journal that shows the truth helps discipline.
+    price: ₹299 a month
+    problem: Traders don't track their real results after charges and taxes.
+    who_pays: Retail equity and F&O traders.
+    proof:
+      category: Trading journals and analytics
+      range: b
+    mvp:
+    - Import contract notes from top brokers
+    - Win rate and charges dashboard
+    - Tax P&L export
+    stack: app
+    moat: Broker import coverage.
+  - id: nova-wedding
+    name: NovaShagun
+    cluster: fintech
+    status: idea
+    pitch: A wedding gift registry with UPI shagun collection and a digital thank-you list.
+    pattern: Wedding gift registry platforms.
+    india_twist: Indian weddings involve cash gifts, many guests and a hard-to-track shagun list.
+    price: ₹1,999 per wedding or 1% of UPI gifts
+    problem: Families lose track of who gave what and guests give duplicate gifts.
+    who_pays: Couples and wedding planners.
+    proof:
+      category: Gift registries
+      range: c
+    mvp:
+    - Registry page with UPI collect
+    - Gift ledger and thank-you messages
+    - Planner dashboard
+    stack: frontend
+    moat: Cultural fit and planner partnerships.
+  - id: arnova-kyc
+    name: Arnova Verify
+    cluster: fintech
+    status: idea
+    pitch: One API for KYC, KYB and fraud checks for Indian fintechs, using DigiLocker, PAN and GST lookups with partner providers.
+    pattern: 'Identity and fraud infrastructure: one API to verify people and businesses.'
+    india_twist: Every lender and fintech needs KYC under RBI rules, and providers are fragmented.
+    price: ₹5 to ₹40 per verification
+    problem: Fintechs integrate several vendors and still miss fraud.
+    who_pays: Fintechs, NBFCs, marketplaces and gig platforms.
+    proof:
+      category: Identity and KYC APIs
+      range: e
+    mvp:
+    - PAN, GST and bank account checks
+    - DigiLocker document fetch with consent
+    - Fraud score across checks
+    stack: app
+    moat: Orchestration across many regulated vendors.
+  - id: nova-book
+    name: NovaBook
+    cluster: smb
+    status: idea
+    pitch: Booking and appointments for salons, clinics and tutors, with UPI deposits and WhatsApp reminders.
+    pattern: Booking apps that power appointments for local services.
+    india_twist: No-shows are common; a small UPI deposit and WhatsApp reminder cut them sharply.
+    price: ₹499 to ₹1,999 a month
+    problem: Local businesses take bookings by phone and lose slots to no-shows.
+    who_pays: Salons, physios, tutors and small clinics.
+    proof:
+      category: Booking and appointment software
+      range: d
+    mvp:
+    - Booking page and calendar
+    - UPI deposit and WhatsApp reminders
+    - Staff schedule
+    stack: app
+    moat: Local payments and messaging.
+  - id: arnova-helpdesk
+    name: Arnova Helpdesk
+    cluster: smb
+    status: idea
+    pitch: An IT help desk for small offices priced by what the customer chooses to pay.
+    pattern: Pay-what-you-want IT help desks.
+    india_twist: Indian SMEs rely on a local IT person with no ticketing or asset list.
+    price: Pay-what-you-want from ₹999 a month
+    problem: Small offices have no record of devices, licences and problems.
+    who_pays: SMEs, CA firms and schools.
+    proof:
+      category: IT help desk SaaS
+      range: c
+    mvp:
+    - Ticketing on WhatsApp
+    - Asset and licence register
+    - Remote fix playbooks
+    stack: app
+    moat: Local partner network of IT technicians.
+  - id: nova-travel-crm
+    name: NovaTravel CRM
+    cluster: smb
+    status: idea
+    pitch: 'A CRM for Indian travel agents: leads, itineraries, quotes and supplier payments.'
+    pattern: CRM solutions for travel agents.
+    india_twist: India has tens of thousands of small travel agencies running on WhatsApp and Excel.
+    price: ₹1,499 a month per agent
+    problem: Agents lose leads and spend hours building quotes.
+    who_pays: Travel agents and tour operators.
+    proof:
+      category: Vertical CRM
+      range: c
+    mvp:
+    - Lead capture from WhatsApp and Instagram
+    - Itinerary and quote builder
+    - Supplier payment tracker
+    stack: app
+    moat: Itinerary templates and supplier data.
+  - id: arnova-leads-trades
+    name: Arnova TradeLeads
+    cluster: smb
+    status: idea
+    pitch: Lead generation for interior designers, modular kitchen makers and solar installers.
+    pattern: Lead generation services for trades and construction.
+    india_twist: Home improvement and rooftop solar (PM Surya Ghar subsidy) are growing fast.
+    price: ₹250 to ₹800 per qualified lead
+    problem: Installers depend on brokers and get poor leads.
+    who_pays: Interior firms, solar installers and contractors.
+    proof:
+      category: Trade lead generation
+      range: c
+    mvp:
+    - Landing pages by city and service
+    - AI lead qualification call
+    - Lead delivery and tracking
+    stack: app
+    moat: Qualification quality and city-level SEO.
+  - id: nova-reviews
+    name: NovaReviews
+    cluster: smb
+    status: idea
+    pitch: AI that replies to Google reviews, Instagram comments and DMs for local businesses, and hides spam.
+    pattern: AI comment and DM moderation for social pages.
+    india_twist: Local businesses rely on Google Maps reviews and Instagram, often in Hinglish.
+    price: ₹999 a month
+    problem: Owners don't have time to reply to reviews and comments.
+    who_pays: Restaurants, salons, clinics and showrooms.
+    proof:
+      category: Social moderation and reply agents
+      range: c
+    mvp:
+    - Connect Google Business and Instagram
+    - Reply drafts in the owner's tone
+    - Spam and abuse filter
+    stack: model
+    moat: Local language tone and review analytics.
+  - id: arnova-loyalty
+    name: Arnova Loyalty
+    cluster: smb
+    status: idea
+    pitch: Phone-number loyalty for kiranas, cafes and salons, with no cards and no app download.
+    pattern: Loyalty programmes built around people, not cards.
+    india_twist: Every Indian customer shares a phone number and pays by UPI; that is the loyalty ID.
+    price: ₹499 a month per outlet
+    problem: Small outlets can't run loyalty without expensive systems.
+    who_pays: Cafes, salons, kiranas and pharmacies.
+    proof:
+      category: Loyalty platforms
+      range: c
+    mvp:
+    - Points on phone number at billing
+    - WhatsApp balance and offers
+    - Win-back campaigns
+    stack: app
+    moat: UPI-linked visit data.
+  - id: nova-reception
+    name: NovaReception
+    cluster: smb
+    status: idea
+    pitch: An AI voice receptionist for service businesses that answers calls, books jobs and sends quotes.
+    pattern: AI voice receptionists for service businesses.
+    india_twist: Plumbers, AC technicians and pest control firms get calls while on the job.
+    price: ₹1,999 a month plus per-minute
+    problem: Missed calls are missed jobs.
+    who_pays: Home service firms and repair shops.
+    proof:
+      category: AI voice receptionist
+      range: c
+    mvp:
+    - Call forwarding to AI agent
+    - Job booking and quote by SMS
+    - Daily call summary
+    stack: model
+    moat: Service-specific scripts and pricing guides.
+  - id: arnova-fire
+    name: Arnova SafeSite
+    cluster: smb
+    status: idea
+    pitch: Fire and building safety compliance tracking for hospitals, schools and factories.
+    pattern: Fire safety compliance platforms.
+    india_twist: Fire NOC renewals and audits are mandatory and often missed until an incident.
+    price: ₹2,999 a month per site
+    problem: Facilities teams track renewals and drills on paper.
+    who_pays: Hospitals, schools, factories and malls.
+    proof:
+      category: Safety compliance software
+      range: b
+    mvp:
+    - Asset register (extinguishers, alarms)
+    - Renewal and drill calendar
+    - Inspection photos and reports
+    stack: app
+    moat: State-specific rules and inspector partners.
+  - id: nova-restaurant
+    name: NovaDine
+    cluster: smb
+    status: idea
+    pitch: Direct ordering, marketing and loyalty for restaurants, to cut aggregator commissions.
+    pattern: Restaurant growth platforms that connect marketing and branded ordering.
+    india_twist: Indian restaurants pay high commissions to food aggregators; ONDC and own channels reduce this.
+    price: ₹1,999 a month
+    problem: Restaurants don't own their customer data.
+    who_pays: Restaurants and cloud kitchens.
+    proof:
+      category: Restaurant growth platforms
+      range: b
+    mvp:
+    - Branded ordering page with UPI
+    - ONDC listing
+    - WhatsApp re-order campaigns
+    stack: app
+    moat: Customer data owned by the restaurant.
+  - id: nova-clinic
+    name: NovaClinic
+    cluster: health
+    status: idea
+    pitch: 'An AI front office for clinics: booking, reminders, follow-ups and ABHA-linked records.'
+    pattern: AI that books patients and grows medical practices.
+    india_twist: Ayushman Bharat Digital Mission (ABDM) is digitising records; most clinics still run on paper.
+    price: ₹2,999 a month per doctor
+    problem: Clinics lose follow-ups and patients wait in queues.
+    who_pays: Clinics, dental practices and diagnostic centres.
+    proof:
+      category: Practice management and AI booking
+      range: d
+    mvp:
+    - Booking with WhatsApp reminders
+    - Digital prescription and ABHA link
+    - Follow-up nudges
+    stack: app
+    moat: ABDM integration and specialty templates.
+  - id: arnova-nutri
+    name: Arnova Nutri
+    cluster: health
+    status: idea
+    pitch: Photo-based calorie and nutrition tracking that understands Indian thalis, rotis and home food.
+    pattern: AI calorie trackers that read meals from a photo.
+    india_twist: Global food databases fail on Indian home food and regional dishes.
+    price: ₹199 a month
+    problem: Calorie apps can't recognise dal, sabzi or dosa portions.
+    who_pays: Fitness-focused young adults and people with diabetes.
+    proof:
+      category: AI nutrition tracking
+      range: c
+    mvp:
+    - Indian dish recognition
+    - Portion estimate from plate size
+    - Diabetes-friendly suggestions
+    stack: model
+    moat: Indian food dataset.
+  - id: nova-mind
+    name: NovaMind
+    cluster: health
+    status: idea
+    pitch: Matches people with licensed therapists in their language, with affordable session packs.
+    pattern: Mental health platforms that match clients with therapists.
+    india_twist: Demand for therapy in Indian languages and Tier-2 cities is high and supply is hard to find.
+    price: ₹800 to ₹2,000 per session; 20% platform fee
+    problem: People can't find a therapist who speaks their language and fits their budget.
+    who_pays: Individuals, colleges and employers.
+    proof:
+      category: Therapy matching
+      range: c
+    mvp:
+    - Matching quiz and verified profiles
+    - Video sessions with UPI packs
+    - Employer and college plans
+    stack: app
+    moat: Therapist supply in regional languages.
+  - id: arnova-fit
+    name: Arnova Fit
+    cluster: health
+    status: idea
+    pitch: An AI fitness coach for home workouts, yoga and strength, with plans for Indian diets and small spaces.
+    pattern: Subscription fitness apps with AI coaching.
+    india_twist: Many Indian users train at home in small spaces and need vegetarian protein plans.
+    price: ₹299 a month
+    problem: Generic fitness apps assume gyms and Western diets.
+    who_pays: Young professionals and women training at home.
+    proof:
+      category: Fitness apps
+      range: d
+    mvp:
+    - Plan generator from goals and space
+    - Form feedback from the camera
+    - Vegetarian meal plans
+    stack: model
+    moat: Content in Indian languages and diets.
+  - id: nova-sleep
+    name: NovaSleep
+    cluster: health
+    status: idea
+    pitch: Sleep and focus soundscapes with Indian classical ragas and guided breathing.
+    pattern: Wellness apps for sleep, focus and relaxation.
+    india_twist: Ragas and pranayama are familiar and trusted for relaxation in India.
+    price: ₹149 a month
+    problem: Shift workers and students struggle with sleep.
+    who_pays: Students, shift workers and IT professionals.
+    proof:
+      category: Sleep and wellness apps
+      range: c
+    mvp:
+    - Raga-based soundscapes
+    - Sleep timer and tracking
+    - Guided breathing
+    stack: app
+    moat: Original music library.
+  - id: arnova-clinician
+    name: Arnova Mentor
+    cluster: health
+    status: idea
+    pitch: Clinical mentorship and case discussions for junior doctors and nurses.
+    pattern: Clinical mentorship memberships for healthcare professionals.
+    india_twist: India trains many doctors and nurses who lack structured mentoring after college.
+    price: ₹999 a month
+    problem: Junior clinicians learn by trial and error in busy hospitals.
+    who_pays: Junior doctors, nurses and NEET-PG aspirants.
+    proof:
+      category: Clinician education
+      range: c
+    mvp:
+    - Weekly case discussions
+    - Specialty mentors
+    - Certificate tracking
+    stack: app
+    moat: Mentor network.
+  - id: nova-care
+    name: NovaCare
+    cluster: health
+    status: idea
+    pitch: Find licensed elder-care and home-nursing providers near you, with reviews and verified staff.
+    pattern: Directories that help families find licensed care providers.
+    india_twist: India's ageing population and adult children living elsewhere drive demand for trusted home care.
+    price: Free for families; ₹2,000 a month listing for providers
+    problem: Families can't tell which care agency is reliable.
+    who_pays: Families of elderly parents, often NRIs.
+    proof:
+      category: Care provider directories
+      range: b
+    mvp:
+    - Verified provider listings
+    - Reviews and visit reports
+    - NRI family dashboard
+    stack: frontend
+    moat: Trust and verification.
+  - id: nova-lingo
+    name: NovaLingo
+    cluster: learn
+    status: idea
+    pitch: Live 1-on-1 spoken English and foreign-language tutoring plus AI practice between sessions.
+    pattern: Online language learning combining live tutors and AI practice.
+    india_twist: Spoken English is a career skill for hundreds of millions; German and Japanese demand is rising for jobs abroad.
+    price: ₹1,499 a month AI-only; ₹4,999 with tutors
+    problem: Learners can't practise speaking enough between classes.
+    who_pays: Students, job seekers and nurses going abroad.
+    proof:
+      category: Language learning platforms
+      range: e
+    mvp:
+    - AI conversation practice
+    - Live tutor booking
+    - Job interview modules
+    stack: model
+    moat: Tutor marketplace plus AI data.
+  - id: arnova-dataexpert
+    name: Arnova Academy
+    cluster: learn
+    status: idea
+    pitch: Hands-on data and AI engineering bootcamps for Indian GCC engineers, taught by practising architects.
+    pattern: Data engineering education companies.
+    india_twist: India's GCCs need AI and platform engineers faster than colleges supply them.
+    price: ₹30,000 to ₹80,000 per cohort
+    problem: Engineers learn theory but lack production patterns.
+    who_pays: Engineers at GCCs and IT services firms.
+    proof:
+      category: Technical education
+      range: d
+    mvp:
+    - Cohort course with real projects
+    - Capstone reviewed by architects
+    - Hiring partner network
+    stack: app
+    moat: Practitioner faculty and GCC hiring links.
+  - id: nova-interview
+    name: NovaInterview
+    cluster: learn
+    status: idea
+    pitch: Mock technical and system-design interviews with AI and human reviewers.
+    pattern: Platforms that help people prepare for technical interviews.
+    india_twist: Large Indian candidate pools compete for product and GCC roles.
+    price: ₹999 a month; ₹2,500 per human mock
+    problem: Candidates practise alone and don't know their gaps.
+    who_pays: Software engineers and new graduates.
+    proof:
+      category: Interview preparation
+      range: c
+    mvp:
+    - AI mock interviews with scoring
+    - Human mock marketplace
+    - Company-specific tracks
+    stack: model
+    moat: Question bank and reviewer network.
+  - id: arnova-jobs
+    name: Arnova Jobs
+    cluster: learn
+    status: idea
+    pitch: A job search engine for roles posted on company career pages in India, not on job boards.
+    pattern: Job boards that find jobs on company websites.
+    india_twist: Many GCC and start-up roles appear on career pages before job portals.
+    price: ₹199 a month for alerts
+    problem: Job seekers miss roles that never hit the big job boards.
+    who_pays: Job seekers in tech and finance.
+    proof:
+      category: Job discovery
+      range: c
+    mvp:
+    - Career page crawler
+    - Daily alerts by role and city
+    - Application tracker
+    stack: app
+    moat: Coverage of Indian company career pages.
+  - id: nova-exam
+    name: NovaExam
+    cluster: learn
+    status: idea
+    pitch: Adaptive practice for professional exams like CA, CS, CFA and certifications.
+    pattern: Online platforms for certification exam prep.
+    india_twist: Many professional exams in India have high failure rates and limited adaptive practice.
+    price: ₹2,999 per exam cycle
+    problem: Students practise without knowing which topics to fix.
+    who_pays: CA, CS, CMA and certification candidates.
+    proof:
+      category: Exam preparation
+      range: c
+    mvp:
+    - Adaptive question bank
+    - Projected score
+    - Weak-topic plan
+    stack: model
+    moat: Question bank quality.
+  - id: arnova-study
+    name: Arnova Study
+    cluster: learn
+    status: idea
+    pitch: Turn class notes and textbooks into quizzes, flashcards and audio summaries in English or Hindi.
+    pattern: AI study tools that convert course material into quizzes and summaries.
+    india_twist: Board and entrance exam students have dense material and many languages.
+    price: ₹149 a month
+    problem: Students re-read notes instead of testing themselves.
+    who_pays: School and college students.
+    proof:
+      category: AI study tools
+      range: c
+    mvp:
+    - Upload notes or photos
+    - Quiz and flashcard generator
+    - Audio summaries
+    stack: model
+    moat: Board-specific content.
+  - id: nova-hire
+    name: NovaHire
+    cluster: learn
+    status: idea
+    pitch: Async video screening for high-volume hiring in BPO, retail and logistics.
+    pattern: Async video interviews that replace first-round phone screens.
+    india_twist: Indian high-volume hiring screens thousands of candidates for frontline roles.
+    price: ₹99 per candidate screened
+    problem: Recruiters spend days on phone screens.
+    who_pays: BPOs, retailers and logistics firms.
+    proof:
+      category: Async screening
+      range: c
+    mvp:
+    - Video questions on WhatsApp
+    - AI scoring and shortlist
+    - Language and voice checks
+    stack: app
+    moat: Frontline hiring data.
+  - id: arnova-skills
+    name: Arnova Skills
+    cluster: learn
+    status: idea
+    pitch: Certified short courses for food safety, warehouse and healthcare support roles.
+    pattern: Online vocational training for regulated jobs.
+    india_twist: Skill India and NCVET frameworks reward certified training.
+    price: ₹999 to ₹4,999 per course
+    problem: Workers need certificates for better jobs but courses are hard to access.
+    who_pays: Frontline workers and employers.
+    proof:
+      category: Vocational training
+      range: c
+    mvp:
+    - Mobile-first video courses
+    - Assessments
+    - Certificates with partners
+    stack: app
+    moat: Certification partnerships.
+  - id: nova-comply
+    name: NovaComply
+    cluster: dev
+    status: idea
+    pitch: Get compliant with ISO 27001, SOC 2 and the DPDP Act faster, with automated evidence.
+    pattern: Compliance automation for security frameworks.
+    india_twist: Indian SaaS firms selling abroad need SOC 2 and ISO, and the DPDP Act adds local duties.
+    price: ₹3 to ₹10 lakh a year
+    problem: Start-ups lose deals waiting for compliance certifications.
+    who_pays: Indian SaaS companies and IT service firms.
+    proof:
+      category: Compliance automation
+      range: e
+    mvp:
+    - Cloud and HR integrations
+    - Control and evidence tracking
+    - Auditor partner network
+    stack: app
+    moat: DPDP mapping and local auditors.
+  - id: arnova-pentest
+    name: Arnova Red
+    cluster: dev
+    status: idea
+    pitch: 'Automated penetration testing for AI apps and agents: prompt injection, data leakage and tool abuse.'
+    pattern: Automated black-box pen testing for AI companies.
+    india_twist: Indian enterprises and GCCs are shipping AI apps without AI-specific security testing.
+    price: ₹1.5 lakh per assessment
+    problem: Security teams don't know how to test LLM apps.
+    who_pays: Security teams at banks, SaaS firms and GCCs.
+    proof:
+      category: AI security testing
+      range: d
+    mvp:
+    - Attack library for LLM apps
+    - Scheduled scans
+    - Report mapped to OWASP LLM risks
+    stack: app
+    moat: Attack corpus and findings data.
+  - id: nova-proxy
+    name: NovaEdge
+    cluster: dev
+    status: idea
+    pitch: Indian residential and mobile proxy and data collection infrastructure for price and ad monitoring.
+    pattern: Proxy infrastructure for data collection.
+    india_twist: Price comparison, ad verification and research need Indian IPs and pin-code level views.
+    price: ₹1,200 per GB
+    problem: Global proxies have weak Indian coverage.
+    who_pays: Price intelligence and ad-tech firms.
+    proof:
+      category: Proxy and data infrastructure
+      range: e
+    mvp:
+    - Indian city-level pool
+    - Usage dashboard
+    - Ethical sourcing policy
+    stack: app
+    moat: Network coverage and compliance.
+  - id: arnova-sitebuilder
+    name: Arnova Sites
+    cluster: dev
+    status: idea
+    pitch: Describe your business in one sentence and get a website, WhatsApp button and Google listing.
+    pattern: AI website builders for small businesses.
+    india_twist: Millions of Indian MSMEs have no website.
+    price: ₹299 a month including domain
+    problem: Small businesses think websites are expensive and hard.
+    who_pays: MSMEs and freelancers.
+    proof:
+      category: AI website builders
+      range: c
+    mvp:
+    - One-sentence site generator
+    - WhatsApp and UPI widgets
+    - Google Business setup
+    stack: frontend
+    moat: Distribution via MSME networks.
+  - id: nova-tally-api
+    name: NovaBooks API
+    cluster: dev
+    status: idea
+    pitch: A clean REST and MCP API for Tally so SaaS apps can sync invoices and ledgers.
+    pattern: APIs for legacy desktop accounting software.
+    india_twist: Tally has very wide SME reach in India but a hard integration story.
+    price: ₹10,000 a month per SaaS integrator
+    problem: Every Indian SaaS company builds its own fragile Tally connector.
+    who_pays: SaaS companies, banks and lending platforms.
+    proof:
+      category: Accounting APIs
+      range: d
+    mvp:
+    - Desktop agent plus cloud API
+    - Webhooks for vouchers
+    - MCP server
+    stack: app
+    moat: Install base of connectors.
+  - id: arnova-mobile-ship
+    name: Arnova Ship
+    cluster: dev
+    status: idea
+    pitch: Over-the-air updates and app store automation for mobile teams.
+    pattern: Tools to ship mobile app fixes without app store waits.
+    india_twist: Indian app teams ship often and test on many low-end Android devices.
+    price: ₹5,000 a month
+    problem: Small fixes wait days for store review.
+    who_pays: Mobile teams at start-ups.
+    proof:
+      category: Mobile release tooling
+      range: c
+    mvp:
+    - OTA update service
+    - Device test matrix
+    - Release notes
+    stack: app
+    moat: Low-end Android testing.
+  - id: nova-forms
+    name: NovaForms
+    cluster: dev
+    status: idea
+    pitch: A form builder with UPI payments, WhatsApp notifications and Indian language support.
+    pattern: No-code form builders.
+    india_twist: Events, schools and NGOs collect fees and data with forms.
+    price: Free; ₹499 a month pro
+    problem: Google Forms can't take UPI payments.
+    who_pays: Schools, NGOs and event organisers.
+    proof:
+      category: Form builders
+      range: b
+    mvp:
+    - Form builder
+    - UPI checkout
+    - WhatsApp alerts
+    stack: frontend
+    moat: Payments plus forms in one.
+  - id: arnova-aeo
+    name: Arnova Answers
+    cluster: growth
+    status: idea
+    pitch: Get your brand recommended by ChatGPT, Gemini and Google AI Overviews, with monitoring.
+    pattern: AI search optimisation (AEO / GEO) agencies and tools.
+    india_twist: Indian brands are starting to lose search traffic to AI answers.
+    price: ₹30,000 a month
+    problem: Brands don't know whether AI assistants recommend them.
+    who_pays: D2C brands, SaaS firms and hospitals.
+    proof:
+      category: AI search optimisation
+      range: d
+    mvp:
+    - Prompt monitoring by category
+    - Content and citation fixes
+    - Monthly visibility report
+    stack: model
+    moat: Indian prompt dataset.
+  - id: nova-creators
+    name: NovaCreators
+    cluster: growth
+    status: idea
+    pitch: A micro-influencer marketplace that pays creators in product and UPI for authentic reviews.
+    pattern: Micro-creator marketing platforms for e-commerce brands.
+    india_twist: India has huge numbers of nano and micro creators in regional languages.
+    price: ₹15,000 a month plus per-creator fee
+    problem: Brands can't manage hundreds of small creators.
+    who_pays: D2C brands and marketplace sellers.
+    proof:
+      category: Influencer marketplaces
+      range: e
+    mvp:
+    - Creator discovery by language and city
+    - Campaign briefs and tracking
+    - ASCI disclosure checks
+    stack: app
+    moat: Creator network.
+  - id: arnova-local-seo
+    name: Arnova LocalSEO
+    cluster: growth
+    status: idea
+    pitch: 'Rank higher on Google Maps: listing, reviews, posts and photos on autopilot.'
+    pattern: Local SEO software.
+    india_twist: Local search drives walk-ins for Indian clinics, restaurants and shops.
+    price: ₹999 a month
+    problem: Local businesses have incomplete listings.
+    who_pays: Local businesses and agencies.
+    proof:
+      category: Local SEO
+      range: c
+    mvp:
+    - Listing audit
+    - Post and photo scheduler
+    - Review requests on WhatsApp
+    stack: app
+    moat: Agency channel.
+  - id: nova-linkedin
+    name: NovaReach
+    cluster: growth
+    status: idea
+    pitch: LinkedIn content and outreach assistant for Indian founders and B2B teams, with safe limits.
+    pattern: LinkedIn publishing and outreach tools.
+    india_twist: LinkedIn is the main B2B channel for Indian IT services and SaaS.
+    price: ₹1,999 a month
+    problem: Founders post rarely and reach out without a system.
+    who_pays: Founders, consultants and sales teams.
+    proof:
+      category: LinkedIn growth tools
+      range: d
+    mvp:
+    - Post drafts in your voice
+    - Engagement and CRM sync
+    - Safe outreach limits
+    stack: model
+    moat: Voice modelling.
+  - id: arnova-sdr
+    name: Arnova SDR
+    cluster: growth
+    status: idea
+    pitch: An AI sales development agent that finds buying signals and books meetings for Indian IT services firms.
+    pattern: AI SDR platforms for B2B teams.
+    india_twist: Indian IT services and SaaS sell globally and rely on outbound.
+    price: ₹50,000 a month
+    problem: Outbound teams are costly and inconsistent.
+    who_pays: IT services firms and SaaS companies.
+    proof:
+      category: AI sales development
+      range: e
+    mvp:
+    - Signal detection
+    - Personalised sequences
+    - Meeting booking
+    stack: model
+    moat: Signal data.
+  - id: nova-dialer
+    name: NovaDialer
+    cluster: growth
+    status: idea
+    pitch: A parallel dialer for inside sales teams that respects DND and TRAI rules.
+    pattern: Parallel dialers for outbound sales teams.
+    india_twist: Edtech, insurance and real estate run large inside sales teams in India.
+    price: ₹1,500 a month per rep
+    problem: Reps waste time on unanswered calls.
+    who_pays: Inside sales teams.
+    proof:
+      category: Sales dialers
+      range: c
+    mvp:
+    - Parallel dialling
+    - DND scrub
+    - CRM logging
+    stack: app
+    moat: Telecom compliance.
+  - id: arnova-sheets
+    name: Arnova Sync
+    cluster: growth
+    status: idea
+    pitch: 'Live CRM and accounting data in Google Sheets: Zoho, Freshworks, LeadSquared and Tally.'
+    pattern: Live data connectors into spreadsheets.
+    india_twist: Indian SMEs run reporting in Sheets and use Indian SaaS CRMs.
+    price: ₹1,999 a month
+    problem: Teams export CSVs every week.
+    who_pays: Operations and finance teams.
+    proof:
+      category: Spreadsheet connectors
+      range: c
+    mvp:
+    - Connectors for Indian SaaS
+    - Scheduled refresh
+    - Templates
+    stack: app
+    moat: Indian SaaS connectors.
+  - id: nova-fastag
+    name: NovaToll
+    cluster: travel
+    status: idea
+    pitch: Trip toll and fuel planner with FASTag balance alerts and expense reports for fleets.
+    pattern: Toll payment and route planning apps.
+    india_twist: FASTag is mandatory on national highways; fleets need trip cost control.
+    price: ₹99 a month per vehicle
+    problem: Fleet owners can't predict trip costs or track toll leakage.
+    who_pays: Fleet owners, cab operators and road-trippers.
+    proof:
+      category: Toll and route apps
+      range: c
+    mvp:
+    - Route cost estimate
+    - FASTag balance alerts
+    - Monthly expense report
+    stack: app
+    moat: Fleet integrations.
+  - id: arnova-esim
+    name: Arnova eSIM
+    cluster: travel
+    status: idea
+    pitch: Travel eSIMs for Indians going abroad, with rupee pricing and UPI checkout.
+    pattern: Travel eSIM platforms.
+    india_twist: Indian outbound travel is growing and roaming packs are expensive.
+    price: From ₹399 per plan
+    problem: Travellers pay for costly roaming or hunt for SIMs at airports.
+    who_pays: Indian outbound travellers and students.
+    proof:
+      category: Travel eSIM
+      range: b
+    mvp:
+    - Plan store
+    - UPI checkout
+    - Instant QR
+    stack: app
+    moat: Pricing and support.
+  - id: nova-miles
+    name: NovaMiles
+    cluster: travel
+    status: idea
+    pitch: Find award seats for Indian credit card points and airline miles.
+    pattern: Award ticket search services.
+    india_twist: Indian premium credit card users hold many points but don't use them well.
+    price: ₹499 a month
+    problem: Points expire or are redeemed poorly.
+    who_pays: Frequent flyers and premium card holders.
+    proof:
+      category: Award travel search
+      range: c
+    mvp:
+    - Award search
+    - Card point transfer guide
+    - Alerts
+    stack: app
+    moat: Transfer partner data.
+  - id: arnova-trip
+    name: Arnova Trips
+    cluster: travel
+    status: idea
+    pitch: 'AI trip planner for Indian families: trains, temples, hill stations and budgets.'
+    pattern: Travel planning apps.
+    india_twist: Indian families plan around train availability, festivals and pilgrimages.
+    price: ₹149 per plan
+    problem: Planning trips takes hours across many sites.
+    who_pays: Families and pilgrims.
+    proof:
+      category: Travel planners
+      range: b
+    mvp:
+    - Itinerary generator
+    - Train and stay links
+    - Budget sheet
+    stack: model
+    moat: Indian travel content.
+  - id: nova-ride
+    name: NovaRide
+    cluster: travel
+    status: idea
+    pitch: Premium, safe rides for women and seniors in one city, with verified drivers.
+    pattern: Premium local transportation services.
+    india_twist: Safety is a top concern for women and seniors.
+    price: Premium fares plus subscription
+    problem: Riders don't trust random drivers.
+    who_pays: Women, seniors and corporates.
+    proof:
+      category: Premium ride services
+      range: c
+    mvp:
+    - One-city pilot
+    - Verified drivers
+    - Live share
+    stack: app
+    moat: Safety brand.
+  - id: arnova-ev
+    name: Arnova EV
+    cluster: travel
+    status: idea
+    pitch: Dashboard and charging planner for Indian EV owners.
+    pattern: Dashboard apps for EV drivers.
+    india_twist: EV adoption is rising in India with fragmented charging networks.
+    price: ₹149 a month
+    problem: EV owners worry about range and charging.
+    who_pays: EV owners and fleets.
+    proof:
+      category: EV companion apps
+      range: c
+    mvp:
+    - Range planner
+    - Charger finder
+    - Cost tracker
+    stack: app
+    moat: Charging network data.
+  - id: nova-stage
+    name: NovaStage
+    cluster: home
+    status: idea
+    pitch: Virtual staging and listing photos for property brokers and builders.
+    pattern: Virtual staging and marketing toolkits for agents.
+    india_twist: Indian listings often show empty or poorly lit flats.
+    price: ₹99 per image
+    problem: Listings with poor photos get fewer enquiries.
+    who_pays: Brokers, builders and owners.
+    proof:
+      category: Virtual staging
+      range: b
+    mvp:
+    - Upload photo
+    - AI furnished room
+    - Listing-ready export
+    stack: model
+    moat: Indian interior styles.
+  - id: arnova-rera
+    name: Arnova Estate
+    cluster: home
+    status: idea
+    pitch: Property search with RERA checks, builder history and AI value estimates.
+    pattern: Property search with deal analysis and AI valuation.
+    india_twist: RERA data is public but hard to use; buyers fear stalled projects.
+    price: Free search; ₹999 per detailed report
+    problem: Buyers can't easily check builder track records.
+    who_pays: Home buyers and investors.
+    proof:
+      category: Property analytics
+      range: b
+    mvp:
+    - RERA data import
+    - Builder history
+    - Value estimate
+    stack: app
+    moat: Structured RERA dataset.
+  - id: nova-rent
+    name: NovaRent
+    cluster: home
+    status: idea
+    pitch: 'Guest operations for homestays and villas: check-in, reviews and cleaning schedules.'
+    pattern: Automated guest operations for vacation rentals.
+    india_twist: Homestays are growing in Goa, Himachal and Kerala.
+    price: ₹999 a month per property
+    problem: Hosts manage guests by phone.
+    who_pays: Homestay and villa hosts.
+    proof:
+      category: Short-term rental tools
+      range: b
+    mvp:
+    - Guest messaging
+    - Cleaning schedule
+    - Review requests
+    stack: app
+    moat: Local host community.
+  - id: arnova-pg
+    name: Arnova PG
+    cluster: home
+    status: idea
+    pitch: 'Management software for PGs and hostels: rent, rooms and complaints.'
+    pattern: Long-term rental platforms.
+    india_twist: Lakhs of PGs serve students and young workers.
+    price: ₹999 a month
+    problem: PG owners track rent and complaints on paper.
+    who_pays: PG owners and hostel operators.
+    proof:
+      category: Rental management
+      range: c
+    mvp:
+    - Room and bed tracking
+    - UPI rent collection
+    - Complaint log
+    stack: app
+    moat: PG-specific workflows.
+  - id: nova-tickets
+    name: NovaTickets
+    cluster: community
+    status: idea
+    pitch: Ticketing and landing pages for local clubs, comedy nights and college fests.
+    pattern: Ticketing platforms for local events.
+    india_twist: Indian live events are booming in Tier-2 cities, with high fees on big platforms.
+    price: 3% per ticket
+    problem: Small organisers pay high fees and lack customer data.
+    who_pays: Event organisers, clubs and colleges.
+    proof:
+      category: Event ticketing
+      range: e
+    mvp:
+    - Event page
+    - UPI tickets
+    - Check-in app
+    stack: app
+    moat: Organiser network.
+  - id: arnova-astro
+    name: Arnova Jyotish
+    cluster: community
+    status: idea
+    pitch: Personalised astrology and panchang app in Indian languages.
+    pattern: AI fortune-telling and astrology apps.
+    india_twist: Astrology is mainstream in India.
+    price: ₹199 a month
+    problem: Users want personal guidance in their language.
+    who_pays: Astrology users.
+    proof:
+      category: Astrology apps
+      range: d
+    mvp:
+    - Kundli
+    - Daily panchang
+    - Consultation booking
+    stack: model
+    moat: Content in Indian languages.
+  - id: nova-community
+    name: NovaCircle
+    cluster: community
+    status: idea
+    pitch: Branded community apps for coaches and creators, with courses and UPI memberships.
+    pattern: Platforms for custom community apps.
+    india_twist: Indian creators run communities on WhatsApp and Telegram.
+    price: ₹2,999 a month
+    problem: Communities lose content in chat apps.
+    who_pays: Coaches and creators.
+    proof:
+      category: Community platforms
+      range: c
+    mvp:
+    - Community feed
+    - Courses
+    - UPI memberships
+    stack: app
+    moat: Creator tools.
+  - id: arnova-music
+    name: Arnova Music
+    cluster: community
+    status: idea
+    pitch: 'AI music generation for Indian styles: Bollywood, folk and devotional.'
+    pattern: AI music generation for regional markets.
+    india_twist: Indian creators need royalty-free music in local styles.
+    price: ₹499 a month
+    problem: Creators get copyright strikes.
+    who_pays: Creators and small brands.
+    proof:
+      category: AI music
+      range: c
+    mvp:
+    - Style library
+    - Licence certificate
+    - Export
+    stack: model
+    moat: Indian music data.
+  - id: nova-fund
+    name: NovaFund
+    cluster: community
+    status: idea
+    pitch: A fundraising hub for NGOs and causes with UPI and tax receipts.
+    pattern: Fundraising platforms.
+    india_twist: Indian NGOs need donations with 80G receipts.
+    price: 3% per donation
+    problem: NGOs struggle with receipts and reporting.
+    who_pays: NGOs and campaigns.
+    proof:
+      category: Fundraising
+      range: c
+    mvp:
+    - Campaign page
+    - UPI and 80G receipts
+    - Donor reports
+    stack: frontend
+    moat: Trust and compliance.
+  - id: arnova-chess
+    name: Arnova Games
+    cluster: community
+    status: idea
+    pitch: Free online chess and carrom with local tournaments and coaching.
+    pattern: Free online game platforms.
+    india_twist: Chess is booming in India.
+    price: Free; ₹199 a month premium
+    problem: Players want local tournaments.
+    who_pays: Students and families.
+    proof:
+      category: Online games
+      range: c
+    mvp:
+    - Online play
+    - Tournaments
+    - Coaching
+    stack: frontend
+    moat: Community.
+  - id: nova-freelance
+    name: NovaSolo
+    cluster: utility
+    status: idea
+    pitch: 'One app and one AI that run a freelancer''s business: proposals, invoices, GST and taxes.'
+    pattern: All-in-one freelancer business apps.
+    india_twist: India has millions of freelancers working for overseas clients.
+    price: ₹499 a month
+    problem: Freelancers juggle many tools for billing and taxes.
+    who_pays: Freelancers and consultants.
+    proof:
+      category: Freelancer business tools
+      range: c
+    mvp:
+    - Proposals
+    - Invoices with GST and LUT
+    - Tax estimate
+    stack: model
+    moat: Indian tax workflows.
+  - id: arnova-passport
+    name: Arnova Photo
+    cluster: utility
+    status: idea
+    pitch: Compliant passport and visa photos from a phone, for Indian and foreign visa rules.
+    pattern: Government photo services.
+    india_twist: Passport Seva and visa portals reject non-compliant photos.
+    price: ₹149 per set
+    problem: People get photos rejected.
+    who_pays: Travellers and students.
+    proof:
+      category: Photo services
+      range: b
+    mvp:
+    - Photo capture
+    - Rule check
+    - Print-ready file
+    stack: app
+    moat: Rule library.
+  - id: nova-chatrecap
+    name: NovaRecap
+    cluster: utility
+    status: idea
+    pitch: Turn a WhatsApp group chat export into a dated, searchable summary with voice notes transcribed.
+    pattern: Tools that turn chat exports into readable records.
+    india_twist: WhatsApp is the work tool in India.
+    price: ₹99 per export
+    problem: Important decisions are buried in chats.
+    who_pays: Professionals, societies and families.
+    proof:
+      category: Chat summaries
+      range: b
+    mvp:
+    - Export upload
+    - Transcription
+    - Summary
+    stack: model
+    moat: Hinglish transcription.
