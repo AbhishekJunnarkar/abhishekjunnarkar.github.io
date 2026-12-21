@@ -1,0 +1,94 @@
+---
+layout: base
+title: Cohort book pre-order
+description: Reserve copies of the three digital transformation books recommended for the IIT Madras ECTAIO Batch 2 cohort. Reserve now, pay by UPI once the bulk rate is confirmed.
+permalink: /books/
+sitemap: false
+---
+{% assign bk = site.data.books %}
+<section class="st-hero bk-hero">
+  <span class="st-kicker">{{ bk.cohort }} · Group order</span>
+  <h1>Cohort book pre-order</h1>
+  <p class="st-lede">Recommended by {{ bk.recommended_by }}. Reserve your copies now and pay later: once {{ bk.target_bookings }} of us have booked, I place one bulk order at the group rate.</p>
+  <div class="bk-meta">
+    <span>Orders close <b>{% if bk.closes_on %}{{ bk.closes_on | date: "%-d %B %Y" }}{% else %}TBC{% endif %}</b></span>
+    <span>Nothing to pay today</span>
+  </div>
+  <div class="bk-progress" aria-live="polite">
+    <div class="bk-bar" role="progressbar" aria-label="Bookings towards the bulk order" aria-valuemin="0" aria-valuemax="{{ bk.target_bookings }}" aria-valuenow="0"><i id="bk-fill"></i></div>
+    <p><b id="bk-count">–</b> of {{ bk.target_bookings }} bookings <span id="bk-copies"></span></p>
+  </div>
+</section>
+
+<section class="bk-section" aria-labelledby="bk-books-h">
+  <h2 class="st-h2" id="bk-books-h">Choose your books</h2>
+  <div class="bk-grid">
+    {% for b in bk.books %}
+    <article class="bk-card" data-id="{{ b.id }}" data-mrp="{{ b.mrp }}" data-bulk="{{ b.bulk_price }}">
+      <div class="bk-cover" style="--c:{{ b.cover }}" aria-hidden="true"><b>{{ b.title }}</b><span>{{ b.authors }}</span></div>
+      <div class="bk-body">
+        <h3>{{ b.title }}</h3>
+        <p class="bk-sub">{{ b.subtitle }}</p>
+        <p class="bk-by">{{ b.authors }} · {{ b.year }}</p>
+        <dl class="bk-price">
+          <div><dt>MRP</dt><dd>{% if b.mrp %}<s>{{ bk.currency }}{{ b.mrp }}</s>{% else %}{{ bk.currency }} TBC{% endif %}</dd></div>
+          <div><dt>Group price</dt><dd><b>{% if b.bulk_price %}{{ bk.currency }}{{ b.bulk_price }}{% else %}{{ bk.currency }} TBC{% endif %}</b></dd></div>
+        </dl>
+        <div class="bk-qty" role="group" aria-label="Copies of {{ b.title }}">
+          <button type="button" data-step="-1" aria-label="One fewer">−</button>
+          <output data-qty="{{ b.id }}">0</output>
+          <button type="button" data-step="1" aria-label="One more">+</button>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+
+  <div class="bk-bundle">
+    <div>
+      <b>All three books</b>
+      <span id="bk-bundle-price">Bundle total and saving shown once the group rate is confirmed.</span>
+    </div>
+    <button type="button" id="bk-add-all">Add all three</button>
+  </div>
+</section>
+
+<section class="bk-section bk-split" aria-labelledby="bk-form-h">
+  <form class="bk-form" id="bk-form" novalidate>
+    <h2 class="st-h2" id="bk-form-h">Reserve now, pay later</h2>
+    <p class="bk-summary" id="bk-summary" aria-live="polite">No books added yet.</p>
+    <label>Name<input name="name" autocomplete="name" maxlength="80" required></label>
+    <label>Email<input name="email" type="email" autocomplete="email" maxlength="120" required></label>
+    <label>WhatsApp number<input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" placeholder="+91 98xxx xxxxx" required></label>
+    <fieldset>
+      <legend>Delivery</legend>
+      <label class="bk-radio"><input type="radio" name="delivery" value="campus" checked> Collect at {{ bk.pickup }}</label>
+      <label class="bk-radio"><input type="radio" name="delivery" value="ship"> Ship to my city</label>
+      <label class="bk-city" hidden>City<input name="city" autocomplete="address-level2" maxlength="60"></label>
+    </fieldset>
+    <label class="bk-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <p class="bk-note">Payment is by UPI once the rate is confirmed. Your details are used only to arrange this order and are deleted after the books are handed over.</p>
+    <button type="submit" id="bk-go">Reserve my copies</button>
+    <p class="bk-msg" id="bk-msg" role="status"></p>
+  </form>
+
+  <aside class="bk-how" aria-labelledby="bk-how-h">
+    <h2 class="st-h2" id="bk-how-h">How it works</h2>
+    <ol>
+      <li><b>Reserve</b><span>Pick your books and leave your details. Nothing is charged.</span></li>
+      <li><b>Bulk order at {{ bk.target_bookings }}</b><span>Once {{ bk.target_bookings }} bookings are in, I place one order with the publisher at the group rate.</span></li>
+      <li><b>UPI link</b><span>You get the confirmed price and a UPI link on WhatsApp.</span></li>
+      <li><b>Collect</b><span>Pick up your copies at {{ bk.pickup }}, or get them by courier.</span></li>
+    </ol>
+  </aside>
+</section>
+
+<section class="bk-section" aria-labelledby="bk-faq-h">
+  <h2 class="st-h2" id="bk-faq-h">Questions</h2>
+  <div class="bk-faq">
+    {% for f in bk.faq %}<details><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>{% endfor %}
+  </div>
+</section>
+
+<script>window.BOOKS = { api: {{ site.worker_url | jsonify }}, target: {{ bk.target_bookings }}, currency: {{ bk.currency | jsonify }}, closesOn: {{ bk.closes_on | jsonify }} };</script>
+<script src="{{ '/assets/books.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>

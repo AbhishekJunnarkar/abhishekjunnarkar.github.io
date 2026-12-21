@@ -95,3 +95,33 @@ To switch it on:
 5. Open the site's `/ask/` page and ask something.
 
 Without the key it still works on Workers AI alone. Without either, `/ask` answers 503 and the page says the assistant isn't switched on yet.
+
+## Cohort book pre-orders (/books/)
+
+`POST /books/reserve` saves a reservation from the [/books/](https://abhishekjunnarkar.github.io/books/) page (site origin only, rate-limited, with a honeypot field). `GET /books/stats` returns public progress only: the number of bookings and copies per title. Code: `src/books.js`. Page content, prices and the FAQ: `_data/books.yml`.
+
+Unlike the counter, this stores personal details (name, email, WhatsApp number, delivery choice and city) because they are needed to deliver the books. One row per email: booking again with the same email updates it. The table `book_reservations` is created automatically, so there is no migration to run, only a redeploy:
+
+```bash
+cd worker
+npx wrangler deploy
+```
+
+To download the list as CSV when placing the bulk order, set an admin token once (pick a long random string; it never goes in a file or a chat):
+
+```bash
+npx wrangler secret put BOOKS_ADMIN_TOKEN
+curl -H "Authorization: Bearer <your token>" https://abhishek-mcp.realagentic.workers.dev/books/reservations -o reservations.csv
+```
+
+Or read it straight from D1:
+
+```bash
+npx wrangler d1 execute site-stats --remote --command "SELECT ref, name, email, phone, delivery, city, items, copies FROM book_reservations ORDER BY created"
+```
+
+Optional: set `BOOKS_CLOSES_ON` (YYYY-MM-DD, India time) under `vars` in `wrangler.jsonc` to stop new bookings after that date. When the books are handed over, delete the campaign's rows:
+
+```bash
+npx wrangler d1 execute site-stats --remote --command "DELETE FROM book_reservations WHERE campaign = 'iitm-ectaio-b2'"
+```
