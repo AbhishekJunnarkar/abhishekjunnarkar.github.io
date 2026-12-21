@@ -1,8 +1,9 @@
 // Cohort book pre-orders for the /books/ page: reserve now, pay later.
 //
 //   POST /books/reserve       Save or update one reservation (site origin only).
-//   GET  /books/stats         Public progress only: number of bookings and copies
-//                             per title. No names, emails or phone numbers.
+//   GET  /books/stats         Public progress: number of bookings, copies per title
+//                             and a list of first name + last initial with books.
+//                             Never emails, phone numbers or cities.
 //   GET  /books/reservations  The full list as CSV for placing the bulk order.
 //                             Needs "Authorization: Bearer <BOOKS_ADMIN_TOKEN>"
 //                             (set with: npx wrangler secret put BOOKS_ADMIN_TOKEN).
@@ -131,14 +132,35 @@ function validate(b, lib) {
   return { name, email, phone: digits, delivery, city, items, copies };
 }
 
+// Public progress. The list shows first name + last initial and the books only:
+// never email, phone, city or delivery choice.
 async function progress(env) {
-  const { results } = await env.DB.prepare("SELECT items FROM book_reservations WHERE campaign = ?1 AND status != 'cancelled'").bind(CAMPAIGN).all();
+  const { results } = await env.DB.prepare(
+    "SELECT name, items FROM book_reservations WHERE campaign = ?1 AND status != 'cancelled' ORDER BY created",
+  )
+    .bind(CAMPAIGN)
+    .all();
   const copies = Object.fromEntries(BOOK_IDS.map((id) => [id, 0]));
+  const list = [];
   for (const r of results) {
     const items = safeParse(r.items);
-    for (const id of BOOK_IDS) copies[id] += Number(items[id]) || 0;
+    const picked = {};
+    for (const id of BOOK_IDS) {
+      const n = Number(items[id]) || 0;
+      copies[id] += n;
+      if (n) picked[id] = n;
+    }
+    list.push({ name: publicName(r.name), items: picked });
   }
-  return { bookings: results.length, copies, total_copies: Object.values(copies).reduce((a, b) => a + b, 0) };
+  return { bookings: results.length, copies, total_copies: Object.values(copies).reduce((a, b) => a + b, 0), list };
+}
+
+function publicName(full) {
+  const parts = String(full || "").trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return "Someone";
+  const first = parts[0].slice(0, 24);
+  const last = parts.length > 1 ? " " + parts[parts.length - 1].charAt(0).toUpperCase() + "." : "";
+  return first + last;
 }
 
 function closed(env) {

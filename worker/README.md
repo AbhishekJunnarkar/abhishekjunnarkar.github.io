@@ -98,7 +98,7 @@ Without the key it still works on Workers AI alone. Without either, `/ask` answe
 
 ## Cohort book pre-orders (/books/)
 
-`POST /books/reserve` saves a reservation from the [/books/](https://abhishekjunnarkar.github.io/books/) page (site origin only, rate-limited, with a honeypot field). `GET /books/stats` returns public progress only: the number of bookings and copies per title. Code: `src/books.js`. Page content, prices and the FAQ: `_data/books.yml`.
+`POST /books/reserve` saves a reservation from the [/books/](https://abhishekjunnarkar.github.io/books/) page (site origin only, rate-limited, with a honeypot field). `GET /books/stats` returns public progress: the number of bookings, copies per title, and a list of who has booked shown as first name and last initial with their books (never email, phone or city). Code: `src/books.js`. Page content, prices and the FAQ: `_data/books.yml`.
 
 Unlike the counter, this stores personal details (name, email, WhatsApp number, delivery choice and city) because they are needed to deliver the books. One row per email: booking again with the same email updates it. The table `book_reservations` is created automatically, so there is no migration to run, only a redeploy:
 

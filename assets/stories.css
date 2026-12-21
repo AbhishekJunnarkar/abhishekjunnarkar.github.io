@@ -665,3 +665,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #2f5f
 @media (max-width:900px){.bk-grid{grid-template-columns:1fr 1fr}.bk-split{grid-template-columns:1fr}}
 @media (max-width:600px){.bk-grid{grid-template-columns:1fr}.bk-cover{aspect-ratio:5/2}.bk-bundle{flex-direction:column;align-items:flex-start}.bk-form,.bk-how{padding:18px}}
 @media (prefers-reduced-motion:reduce){.bk-bar i{transition:none}}
+.bk-list{margin-top:8px;padding-top:18px;border-top:1px solid var(--line)}
+.bk-list h3{font-size:15px;font-weight:600;margin-bottom:10px}
+.bk-list h3 span{color:var(--muted);font-weight:400}
+.bk-list ol{list-style:none;display:flex;flex-direction:column;gap:8px;max-height:360px;overflow-y:auto}
+.bk-list li{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:14px;padding:8px 12px;border-radius:10px;background:var(--frame)}
+.bk-list li b{font-weight:600;min-width:90px}
+.bk-list li span{color:var(--muted2)}
+.bk-list .bk-empty{color:var(--muted);background:none;padding:0}
