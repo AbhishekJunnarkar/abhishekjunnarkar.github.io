@@ -125,3 +125,23 @@ Optional: set `BOOKS_CLOSES_ON` (YYYY-MM-DD, India time) under `vars` in `wrangl
 ```bash
 npx wrangler d1 execute site-stats --remote --command "DELETE FROM book_reservations WHERE campaign = 'iitm-ectaio-b2'"
 ```
+
+## Startup studio sign-ups (/startup/)
+
+`POST /startup/interest` saves an "interested / co-build / back or advise" sign-up for one idea on the [/startup/](https://abhishekjunnarkar.github.io/startup/) page (site origin only, rate-limited, honeypot field). `GET /startup/stats` returns only the number of people per idea and per role. Code: `src/startup.js`. Ideas live in `_data/startups.yml`; the Worker checks idea ids against `/startup/ideas.json` on the site, so new ideas need no redeploy.
+
+It stores name, email, optional WhatsApp number and an optional note, one row per email per idea. The table `startup_interest` is created automatically, so only a redeploy is needed:
+
+```bash
+cd worker
+npx wrangler deploy
+```
+
+To download sign-ups as CSV, set a token once and fetch:
+
+```bash
+npx wrangler secret put STARTUP_ADMIN_TOKEN
+curl -H "Authorization: Bearer <your token>" https://abhishek-mcp.realagentic.workers.dev/startup/leads -o startup-interest.csv
+```
+
+Or read from D1: `npx wrangler d1 execute site-stats --remote --command "SELECT * FROM startup_interest ORDER BY idea, created"`. Delete one person on request: `... --command "DELETE FROM startup_interest WHERE email = '<email>'"`.
