@@ -2,14 +2,18 @@
   "Listen" player: reads the page aloud with the browser's own speech engine
   (Web Speech API). Hidden until assets/listen.js finds speech support. Nothing
   is sent anywhere; voice and speed choices stay in this browser only.
+  Optional: id (unique per page), read (selector to read instead of the
+  story article), fresh (re-read on each start), static (don't dock),
+  label (region name). Needs assets/listen.css and assets/listen.js.
 {%- endcomment -%}
-<div class="ls" id="ls" role="region" aria-label="Listen to this page" hidden>
+{%- assign lsid = include.id | default: 'ls' -%}
+<div class="ls{% if include.static %} ls-static{% endif %}" id="{{ lsid }}" role="region" aria-label="{{ include.label | default: 'Listen to this page' }}"{% if include.read %} data-read="{{ include.read }}"{% endif %}{% if include.fresh %} data-fresh{% endif %} hidden>
   <button type="button" class="ls-play" aria-pressed="false"><svg class="ls-i-play" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg><svg class="ls-i-pause" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 4h4v16H7zM13 4h4v16h-4z" fill="currentColor"/></svg><span class="ls-label">Listen</span></button>
   <button type="button" class="ls-stop" aria-label="Stop and go back to the start" hidden><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5" fill="currentColor"/></svg></button>
   <div class="ls-bar" role="slider" tabindex="0" aria-label="Position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><u></u></div>
   <span class="ls-time" aria-live="off"></span>
-  <label class="ls-sr" for="ls-rate">Speed</label>
-  <select id="ls-rate" class="ls-rate"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select>
-  <label class="ls-sr" for="ls-voice">Voice</label>
-  <select id="ls-voice" class="ls-voice"></select>
+  <label class="ls-sr" for="{{ lsid }}-rate">Speed</label>
+  <select id="{{ lsid }}-rate" class="ls-rate"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select>
+  <label class="ls-sr" for="{{ lsid }}-voice">Voice</label>
+  <select id="{{ lsid }}-voice" class="ls-voice"></select>
 </div>

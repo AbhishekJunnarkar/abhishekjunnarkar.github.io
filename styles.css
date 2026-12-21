@@ -350,3 +350,16 @@ footer a{color:var(--accent);text-decoration:none}
 @supports (height:100dvh){.live-strip:not([hidden]) + .hero{height:calc(100dvh - 38px)}}
 @media (max-width:760px){.live-strip{gap:12px;font-size:12px;padding:0 12px}.ls-wide{display:none}}
 @media (max-width:400px){.live-strip a span{display:none}}
+
+/* CV as text (home #cv): readable and listenable version of the PDF */
+.cv-text{margin-top:18px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.6)}
+.cv-text>summary{cursor:pointer;padding:14px 18px;font-weight:600;color:var(--ink)}
+.cv-text-in{padding:4px 22px 22px;font-size:15px;line-height:1.6;color:var(--ink)}
+.cv-text-in h3{font-size:17px;margin:22px 0 8px}
+.cv-text-in h4{font-size:15.5px;margin:18px 0 4px}
+.cv-text-in h5{font-size:14px;margin:12px 0 4px;color:var(--muted2)}
+.cv-text-in p,.cv-text-in ul{margin:0 0 10px}
+.cv-text-in ul{padding-left:20px}
+.cv-text-in li{margin:4px 0}
+.cv-text-in blockquote{margin:10px 0;padding-left:14px;border-left:3px solid var(--accent);color:var(--muted2)}
+.cv-text-in .cv-head{font-weight:600}

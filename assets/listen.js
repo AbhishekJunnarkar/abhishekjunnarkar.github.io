@@ -4,11 +4,18 @@
    - Highlights the paragraph being read and scrolls it into view if needed.
    - Pause is implemented as cancel + resume-from-paragraph, which works on
      every browser (native pause is unreliable on Android and some voices).
-   - Hidden when speech synthesis or English voices are unavailable. */
+   - Hidden when speech synthesis or English voices are unavailable.
+   - Several players can share a page (e.g. About and CV on the home page).
+     data-read="<selector>" reads that element instead of the story article;
+     data-fresh re-reads the content on every start (for dialogs whose text
+     changes); class ls-static keeps the player in place instead of docking.
+     Starting one player stops the others. */
 (function () {
-  var box = document.getElementById('ls');
   var synth = window.speechSynthesis;
-  if (!box || !synth || typeof window.SpeechSynthesisUtterance !== 'function') return;
+  if (!synth || typeof window.SpeechSynthesisUtterance !== 'function') return;
+  [].forEach.call(document.querySelectorAll('.ls'), init);
+
+function init(box) {
 
   var play = box.querySelector('.ls-play'), stop = box.querySelector('.ls-stop'), label = box.querySelector('.ls-label');
   var bar = box.querySelector('.ls-bar'), fill = bar.querySelector('u'), time = box.querySelector('.ls-time');
@@ -17,16 +24,19 @@
   var store = { get: function (k) { try { return localStorage.getItem('listen.' + k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem('listen.' + k, v); } catch (e) {} } };
 
   // ── Collect what to read ──
-  var SKIP = 'figure, pre, code, table, svg, nav, .sk-fig, .vs, .ls, .st-tags, .st-meta, .fm-toc, .fm-crumbs, .sd-toc, script, style, [aria-hidden="true"]';
+  var SKIP = 'form, .about-links, .cv-meta, .ls-skip, figure, pre, code, table, svg, nav, .sk-fig, .vs, .ls, .st-tags, .st-meta, .fm-toc, .fm-crumbs, .sd-toc, script, style, [aria-hidden="true"]';
   function visible(el) { return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length); }
+  var custom = box.getAttribute('data-read');
   function collect() {
-    var art = document.querySelector('.st-article'); if (!art) return [];
-    var parts = art.querySelectorAll('.st-head h1, .st-head .st-sub, .st-arc .st-beat, .st-curious li, .st-prose p, .st-prose h2, .st-prose h3, .st-prose h4, .st-prose li, .st-prose summary, .st-prose blockquote, .st-climax h2, .st-climax p');
+    var art = document.querySelector(custom || '.st-article'); if (!art) return [];
+    var parts = custom
+      ? art.querySelectorAll('h2, h3, h4, h5, p, li, summary, dt, dd, blockquote')
+      : art.querySelectorAll('.st-head h1, .st-head .st-sub, .st-arc .st-beat, .st-curious li, .st-prose p, .st-prose h2, .st-prose h3, .st-prose h4, .st-prose li, .st-prose summary, .st-prose blockquote, .st-climax h2, .st-climax p');
     var out = [];
     [].forEach.call(parts, function (el) {
       if (el.closest(SKIP) || !visible(el)) return;
       for (var i = 0; i < out.length; i++) if (out[i].el.contains(el)) return; // already read via an ancestor
-      var text = (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim();
+      var text = (el.textContent || '').replace(/\s+/g, ' ').trim();
       if (text.length < 2) return;
       if (/^H[1-4]$/.test(el.tagName) || el.tagName === 'SUMMARY') text = text.replace(/[.:;]?$/, '.');
       out.push({ el: el, text: text });
@@ -35,11 +45,12 @@
   }
   function sentences(text) {
     var bits = text.match(/[^.!?…]+(?:[.!?…]+["'”’)]*|$)/g) || [text], out = [], cur = '';
+    // Keep the original spacing so abbreviations like "J.P." stay intact.
     bits.forEach(function (b) {
-      b = b.trim(); if (!b) return;
-      if ((cur + ' ' + b).length > 220 && cur) { out.push(cur); cur = b; } else cur = cur ? cur + ' ' + b : b;
+      if (!b.trim()) return;
+      if ((cur + b).length > 220 && cur.trim()) { out.push(cur.trim()); cur = b; } else cur += b;
     });
-    if (cur) out.push(cur);
+    if (cur.trim()) out.push(cur.trim());
     // Split any single run-on sentence at commas so no utterance is very long.
     return out.reduce(function (acc, s) {
       if (s.length <= 260) { acc.push(s); return acc; }
@@ -105,7 +116,7 @@
   }
   function setUi() {
     box.classList.toggle('is-on', state !== 'idle');
-    document.body.classList.toggle('ls-playing', state !== 'idle');
+    if (!box.classList.contains('ls-static')) document.body.classList.toggle('ls-playing', state !== 'idle');
     box.classList.toggle('is-playing', state === 'playing');
     play.setAttribute('aria-pressed', state === 'playing' ? 'true' : 'false');
     label.textContent = state === 'playing' ? 'Pause' : state === 'paused' ? 'Resume' : 'Listen';
@@ -125,8 +136,10 @@
     synth.speak(u);
   }
   function start() {
-    if (!paras.length) prepare();
+    if (custom) [].forEach.call(document.querySelectorAll(custom + ', ' + custom + ' details'), function (d) { if (d.tagName === 'DETAILS' && d.hasAttribute('data-ls-open')) d.open = true; });
+    if (!paras.length || (box.hasAttribute('data-fresh') && state === 'idle')) prepare();
     if (!paras.length) return;
+    document.dispatchEvent(new CustomEvent('ls:start', { detail: box }));
     gen++; synth.cancel(); state = 'playing'; setUi();
     clearInterval(keepAlive);
     var v = voice();
@@ -160,7 +173,11 @@
     for (var i = 0; i < paras.length; i++) if (paras[i].el.contains(e.target)) { pi = i; ci = 0; if (state === 'playing') start(); else { highlight(paras[i].el); progress(); } return; }
   });
   window.addEventListener('pagehide', function () { synth.cancel(); });
-  document.addEventListener('visibilitychange', function () { /* keep reading in the background; nothing to do */ });
+  // Only one player speaks at a time.
+  document.addEventListener('ls:start', function (e) { if (e.detail !== box && state !== 'idle') { gen++; state = 'idle'; clearInterval(keepAlive); highlight(null); pi = 0; ci = 0; setUi(); progress(); } });
+  // A player inside a dialog stops when the dialog closes.
+  var dlg = box.closest('dialog'); if (dlg) dlg.addEventListener('close', function () { if (state !== 'idle') finish(); });
 
   prepare(); progress(); setUi();
+}
 })();

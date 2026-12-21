@@ -65,6 +65,7 @@ sitemap: false
     <div class="su-card-top"><span class="su-tag" id="su-d-cl"></span><span class="su-st" id="su-d-st"></span></div>
     <h2 id="su-d-name"></h2>
     <p class="su-pitch" id="su-d-pitch"></p>
+    {% include listen.html id="su-ls" read="#su-dlg .su-dlg-in" fresh=true static=true label="Listen to this plan" %}
     <div class="su-d-grid">
       <section><h3>The problem in India</h3><p id="su-d-problem"></p></section>
       <section><h3>Who pays</h3><p id="su-d-payers"></p><p class="su-price" id="su-d-price"></p></section>
@@ -101,3 +102,4 @@ sitemap: false
 
 <script>window.STARTUPS = { api: {{ site.worker_url | jsonify }}, ranges: {{ su.ranges | jsonify }}, clusters: {{ su.clusters | jsonify }}, statuses: {{ su.statuses | jsonify }}, ideas: {{ su.ideas | jsonify }} };</script>
 <script src="{{ '/assets/startup.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>
+<script src="{{ '/assets/listen.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>
