@@ -95,3 +95,20 @@ To switch it on:
 5. Open the site's `/ask/` page and ask something.
 
 Without the key it still works on Workers AI alone. Without either, `/ask` answers 503 and the page says the assistant isn't switched on yet.
+
+## Registry listings and discovery
+
+- **Official MCP Registry**: `server.json` at the repo root is the entry,
+  named `io.github.AbhishekJunnarkar/field-notes`. The workflow
+  `.github/workflows/publish-mcp-registry.yml` publishes it with GitHub OIDC
+  (no token needed) whenever `server.json` changes on master, or by hand from
+  the Actions tab. Bump `version` in `server.json` before each re-publish; the
+  registry rejects a version it already has. Check the listing at
+  `https://registry.modelcontextprotocol.io/v0/servers?search=AbhishekJunnarkar`.
+- **Server Card** (SEP-2127): served by the site at `/mcp/server-card.json`
+  and by this Worker at `GET /mcp/server-card`. `/.well-known/ai-catalog.json`
+  on the site points to it. Keep name, version and description in step with
+  `server.json`.
+- **Directories**: Smithery (paste the `/mcp` URL at smithery.ai/new), PulseMCP
+  and Glama (both pick up the official registry), mcp.so (one-line PR to
+  chatmcp/mcpso).

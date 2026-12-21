@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.AbhishekJunnarkar/field-notes",
+  "title": "Abhishek Junnarkar: field notes and stories",
+  "description": "Search and read Abhishek Junnarkar's stories and architecture notes on agentic AI, MCP and RAG.",
+  "version": "1.0.0",
+  "websiteUrl": "https://abhishekjunnarkar.github.io/mcp/",
+  "repository": {
+    "url": "https://github.com/AbhishekJunnarkar/abhishekjunnarkar.github.io",
+    "source": "github",
+    "subfolder": "worker"
+  },
+  "icons": [
+    {
+      "src": "https://abhishekjunnarkar.github.io/images/profile.png",
+      "mimeType": "image/png",
+      "sizes": ["271x271"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://abhishek-mcp.realagentic.workers.dev/mcp"
+    }
+  ]
+}

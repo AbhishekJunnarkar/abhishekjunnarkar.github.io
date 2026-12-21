@@ -21,6 +21,8 @@ This site has a portfolio page and a stories section. Each story page is plain H
 ## MCP server
 {% if site.worker_url != "" %}
 This site has a public, read-only MCP server at {{ site.worker_url }}/mcp (Streamable HTTP, no authentication). Tools: `search` (ranked search over stories and Field Manual notes), `fetch` (full text of one piece by id or URL), `list_writing` (filter by type, series or tag) and `about_author`. A machine-readable index of all content is at {{ site.url }}/mcp/index.json.
+
+Discovery: the server is listed in the official MCP Registry as `io.github.AbhishekJunnarkar/field-notes`. Its MCP Server Card is at {{ site.url }}/mcp/server-card.json and the site's AI Catalog is at {{ site.url }}/.well-known/ai-catalog.json.
 {% else %}
 A machine-readable index of all content is at {{ site.url }}/mcp/index.json.
 {% endif %}
