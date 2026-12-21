@@ -21,6 +21,9 @@
     - name: Coordination and learning
       note: Many agents, and agents that improve
       stories: [multi-agent-content-workflow-crewai, learning-and-adaptation-in-ai-agents]
+    - name: Advisory skills
+      note: Agents that recommend, and show their reasons
+      stories: [blockchain-or-database-ai-architect-agent]
 
 - slug: trustworthy-ai
   name: AI Governance and Trust

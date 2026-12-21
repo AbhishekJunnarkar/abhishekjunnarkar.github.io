@@ -1,0 +1,6 @@
+---
+layout: null
+permalink: /startup/ideas.json
+sitemap: false
+---
+{"updated": {{ site.data.startups.updated | jsonify }}, "ids": {{ site.data.startups.ideas | map: "id" | jsonify }}}

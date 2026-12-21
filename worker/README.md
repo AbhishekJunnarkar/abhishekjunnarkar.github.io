@@ -96,6 +96,56 @@ To switch it on:
 
 Without the key it still works on Workers AI alone. Without either, `/ask` answers 503 and the page says the assistant isn't switched on yet.
 
+## Cohort book pre-orders (/books/)
+
+`POST /books/reserve` saves a reservation from the [/books/](https://abhishekjunnarkar.github.io/books/) page (site origin only, rate-limited, with a honeypot field). `GET /books/stats` returns public progress: the number of bookings, copies per title, and a list of who has booked shown as first name and last initial with their books (never email, phone or city). Code: `src/books.js`. Page content, prices and the FAQ: `_data/books.yml`.
+
+Unlike the counter, this stores personal details (name, email, WhatsApp number, delivery choice and city) because they are needed to deliver the books. One row per email: booking again with the same email updates it. The table `book_reservations` is created automatically, so there is no migration to run, only a redeploy:
+
+```bash
+cd worker
+npx wrangler deploy
+```
+
+To download the list as CSV when placing the bulk order, set an admin token once (pick a long random string; it never goes in a file or a chat):
+
+```bash
+npx wrangler secret put BOOKS_ADMIN_TOKEN
+curl -H "Authorization: Bearer <your token>" https://abhishek-mcp.realagentic.workers.dev/books/reservations -o reservations.csv
+```
+
+Or read it straight from D1:
+
+```bash
+npx wrangler d1 execute site-stats --remote --command "SELECT ref, name, email, phone, delivery, city, items, copies FROM book_reservations ORDER BY created"
+```
+
+Optional: set `BOOKS_CLOSES_ON` (YYYY-MM-DD, India time) under `vars` in `wrangler.jsonc` to stop new bookings after that date. When the books are handed over, delete the campaign's rows:
+
+```bash
+npx wrangler d1 execute site-stats --remote --command "DELETE FROM book_reservations WHERE campaign = 'iitm-ectaio-b2'"
+```
+
+## Startup studio sign-ups (/startup/)
+
+`POST /startup/interest` saves an "interested / co-build / back or advise" sign-up for one idea on the [/startup/](https://abhishekjunnarkar.github.io/startup/) page (site origin only, rate-limited, honeypot field). `GET /startup/stats` returns only the number of people per idea and per role. Code: `src/startup.js`. Ideas live in `_data/startups.yml`; the Worker checks idea ids against `/startup/ideas.json` on the site, so new ideas need no redeploy.
+
+It stores name, email, optional WhatsApp number and an optional note, one row per email per idea. The table `startup_interest` is created automatically, so only a redeploy is needed:
+
+```bash
+cd worker
+npx wrangler deploy
+```
+
+To download sign-ups as CSV, set a token once and fetch:
+
+```bash
+npx wrangler secret put STARTUP_ADMIN_TOKEN
+curl -H "Authorization: Bearer <your token>" https://abhishek-mcp.realagentic.workers.dev/startup/leads -o startup-interest.csv
+```
+
+Or read from D1: `npx wrangler d1 execute site-stats --remote --command "SELECT * FROM startup_interest ORDER BY idea, created"`. Delete one person on request: `... --command "DELETE FROM startup_interest WHERE email = '<email>'"`.
+
 ## Registry listings and discovery
 
 - **Official MCP Registry**: `server.json` at the repo root is the entry,
@@ -109,6 +159,7 @@ Without the key it still works on Workers AI alone. Without either, `/ask` answe
   and by this Worker at `GET /mcp/server-card`. `/.well-known/ai-catalog.json`
   on the site points to it. Keep name, version and description in step with
   `server.json`.
-- **Directories**: Smithery (paste the `/mcp` URL at smithery.ai/new), PulseMCP
-  and Glama (both pick up the official registry), mcp.so (one-line PR to
-  chatmcp/mcpso).
+- **Directories** (as of Dec 2026): PulseMCP imports from the official
+  registry (its own submissions are paused). Glama needs a free account, then
+  "Add Server" with the `/mcp` URL. Smithery no longer takes submissions, and
+  mcp.so listing is paid.

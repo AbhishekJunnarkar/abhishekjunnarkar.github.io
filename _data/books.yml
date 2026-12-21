@@ -1,0 +1,46 @@
+# Cohort book pre-order (/books/). Edit this file to update the page.
+# mrp = approximate market price (Amazon.in, checked 21 Dec 2026), shown as
+# "Market price (approx.)". bulk_price stays null until the group discount is
+# agreed; the page then shows the group price and the saving by itself.
+# The campaign id and book ids must match CAMPAIGN and BOOK_IDS in worker/src/books.js.
+campaign: iitm-ectaio-b2
+cohort: IIT Madras ECTAIO, Batch 2
+recommended_by: Prof Sathya
+closes_on: null          # e.g. 2027-01-10 (India time). Also set BOOKS_CLOSES_ON on the Worker.
+target_bookings: 25
+pickup: the next campus session
+currency: "₹"
+books:
+  - id: playbook
+    title: The Digital Transformation Playbook
+    subtitle: Rethink Your Business for the Digital Age
+    authors: David L. Rogers
+    year: 2016
+    mrp: 2450
+    bulk_price: null
+    cover: "#1F3A5F"
+  - id: roadmap
+    title: The Digital Transformation Roadmap
+    subtitle: Rebuild Your Organization for Continuous Change
+    authors: David L. Rogers
+    year: 2023
+    mrp: 2087
+    bulk_price: null
+    cover: "#7A2E3A"
+  - id: rewired
+    title: Rewired
+    subtitle: The McKinsey Guide to Outcompeting in the Age of Digital and AI
+    authors: Eric Lamarre, Kate Smaje, Rodney Zemmel
+    year: 2023
+    mrp: 3762
+    bulk_price: null
+    cover: "#2E5E4E"
+faq:
+  - q: Can I get a refund?
+    a: Nothing is charged when you reserve. You pay by UPI only after the bulk rate is confirmed, and you can cancel free of charge until the bulk order is placed. Once the order is placed, the copies are bought for you, so a refund depends on the publisher's return terms. [TBC]
+  - q: How does delivery work?
+    a: Most people collect their copies at the next campus session. If you can't make it, choose "ship to my city" and the courier charge is added to your UPI payment once it is known. [TBC]
+  - q: Will I get a GST invoice?
+    a: "[TBC: confirm whether the publisher or distributor issues a GST invoice per buyer or one invoice for the bulk order.]"
+  - q: Who do I contact with questions?
+    a: Message me on the cohort WhatsApp group, or reply to the confirmation message you get after reserving.
