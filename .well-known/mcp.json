@@ -1,0 +1,18 @@
+---
+permalink: /.well-known/mcp.json
+layout: null
+---
+{%- comment -%}
+Plain pointer for crawlers that look for /.well-known/mcp*. There is no settled
+standard for this path; the AI Catalog next to it is the official discovery
+document (SEP-2127).
+{%- endcomment -%}
+{
+  "mcp_endpoint": "{{ site.worker_url }}/mcp",
+  "transport": "streamable-http",
+  "auth": "none",
+  "server_card": "{{ site.url }}/mcp/server-card.json",
+  "ai_catalog": "{{ site.url }}/.well-known/ai-catalog.json",
+  "registry_name": "io.github.AbhishekJunnarkar/field-notes",
+  "docs": "{{ site.url }}/mcp/"
+}

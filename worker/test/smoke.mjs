@@ -26,6 +26,9 @@ let res = await fetch(`${BASE}/mcp`, { method: "POST", headers: { "Content-Type"
 ok(res.status === 202, "notification returns 202");
 res = await fetch(`${BASE}/mcp`);
 ok(res.status === 405, "GET /mcp returns 405");
+res = await fetch(`${BASE}/mcp/server-card`, { headers: { Accept: "application/mcp-server-card+json" } });
+const card = res.ok ? await res.json() : {};
+ok(res.status === 200 && card.remotes?.[0]?.url === `${BASE}/mcp`, "GET /mcp/server-card returns the Server Card");
 
 // Stateless 2026-07-28 clients
 r = await rpc("server/discover", { _meta: modernMeta }, { version: "2026-07-28" });

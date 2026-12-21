@@ -56,7 +56,12 @@ defaults:
       layout: field-note
       scripts: false
 
+# Jekyll skips dot-folders unless listed here; .well-known holds the AI Catalog.
+include:
+  - .well-known
+
 exclude:
+  - server.json
   - README.md
   - WRITING.md
   - tools/

@@ -1,0 +1,33 @@
+---
+permalink: /mcp/server-card.json
+layout: null
+---
+{%- comment -%}
+MCP Server Card (SEP-2127) for the site's public MCP server. The AI Catalog at
+/.well-known/ai-catalog.json points here. Keep name, version and description in
+step with server.json (the official MCP Registry entry) and SERVER_INFO in
+worker/src/index.js.
+{%- endcomment -%}
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "io.github.AbhishekJunnarkar/field-notes",
+  "title": "Abhishek Junnarkar: field notes and stories",
+  "description": "Search and read Abhishek Junnarkar's stories and architecture notes on agentic AI, MCP and RAG.",
+  "version": "1.0.0",
+  "websiteUrl": "{{ site.url }}/mcp/",
+  "repository": {
+    "url": "https://github.com/AbhishekJunnarkar/abhishekjunnarkar.github.io",
+    "source": "github",
+    "subfolder": "worker"
+  },
+  "icons": [
+    { "src": "{{ site.url }}/images/profile.png", "mimeType": "image/png", "sizes": ["271x271"] }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "{{ site.worker_url }}/mcp",
+      "supportedProtocolVersions": ["2026-07-28", "2025-11-25", "2025-06-18", "2025-03-26"]
+    }
+  ]
+}

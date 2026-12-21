@@ -4,6 +4,7 @@
 //   POST /mcp     Model Context Protocol over Streamable HTTP (JSON responses).
 //                 Works with stateless 2026-07-28 clients and with older clients
 //                 that use the initialize handshake (2025-03-26 to 2025-11-25).
+//   GET  /mcp/server-card  MCP Server Card (SEP-2127) for registries and clients.
 //   POST /hit     Count one page view for a path on the site. No cookies, no IP
 //                 or user-agent stored. Returns the page and site totals.
 //   GET  /stats   Read the totals for a path without counting.
@@ -102,6 +103,7 @@ export default {
     const path = url.pathname.replace(/\/+$/, "") || "/";
     try {
       if (path === "/mcp") return await handleMcp(request, env, ctx);
+      if (path === "/mcp/server-card") return serverCard(request, env);
       if (path === "/hit") return await handleHit(request, env, ctx);
       if (path === "/stats") return await handleStats(request, env);
       if (path === "/stats/series") return await handleSeries(request, env);
@@ -130,6 +132,32 @@ export default {
     }
   },
 };
+
+// MCP Server Card (SEP-2127) at the reserved <streamable-http-url>/server-card
+// location. Mirrors mcp/server-card.json on the site and server.json (the
+// official MCP Registry entry); keep the three in step.
+function serverCard(request, env) {
+  const cors = corsAny();
+  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
+  if (request.method !== "GET") return json({ error: "Use GET" }, 405, { ...cors, Allow: "GET, OPTIONS" });
+  const origin = new URL(request.url).origin;
+  const site = siteUrl(env);
+  const card = {
+    $schema: "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+    name: "io.github.AbhishekJunnarkar/field-notes",
+    title: SERVER_INFO.title,
+    description: "Search and read Abhishek Junnarkar's stories and architecture notes on agentic AI, MCP and RAG.",
+    version: SERVER_INFO.version,
+    websiteUrl: `${site}/mcp/`,
+    repository: { url: "https://github.com/AbhishekJunnarkar/abhishekjunnarkar.github.io", source: "github", subfolder: "worker" },
+    icons: [{ src: `${site}/images/profile.png`, mimeType: "image/png", sizes: ["271x271"] }],
+    remotes: [{ type: "streamable-http", url: `${origin}/mcp`, supportedProtocolVersions: SUPPORTED }],
+  };
+  return new Response(JSON.stringify(card, null, 2), {
+    status: 200,
+    headers: { "Content-Type": "application/mcp-server-card+json", "Cache-Control": "public, max-age=3600", ...cors },
+  });
+}
 
 // ───────────────────────────── MCP ─────────────────────────────
 

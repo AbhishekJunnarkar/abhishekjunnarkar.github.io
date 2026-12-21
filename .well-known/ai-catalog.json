@@ -1,0 +1,18 @@
+---
+permalink: /.well-known/ai-catalog.json
+layout: null
+---
+{%- comment -%}
+AI Catalog for domain-level MCP discovery (MCP Server Cards extension,
+SEP-2127). Clients fetch this well-known URL, then the Server Card it points to.
+{%- endcomment -%}
+{
+  "specVersion": "1.0",
+  "entries": [
+    {
+      "identifier": "urn:air:abhishekjunnarkar.github.io:mcp:field-notes",
+      "type": "application/mcp-server-card+json",
+      "url": "{{ site.url }}/mcp/server-card.json"
+    }
+  ]
+}

@@ -145,3 +145,21 @@ curl -H "Authorization: Bearer <your token>" https://abhishek-mcp.realagentic.wo
 ```
 
 Or read from D1: `npx wrangler d1 execute site-stats --remote --command "SELECT * FROM startup_interest ORDER BY idea, created"`. Delete one person on request: `... --command "DELETE FROM startup_interest WHERE email = '<email>'"`.
+
+## Registry listings and discovery
+
+- **Official MCP Registry**: `server.json` at the repo root is the entry,
+  named `io.github.AbhishekJunnarkar/field-notes`. The workflow
+  `.github/workflows/publish-mcp-registry.yml` publishes it with GitHub OIDC
+  (no token needed) whenever `server.json` changes on master, or by hand from
+  the Actions tab. Bump `version` in `server.json` before each re-publish; the
+  registry rejects a version it already has. Check the listing at
+  `https://registry.modelcontextprotocol.io/v0/servers?search=AbhishekJunnarkar`.
+- **Server Card** (SEP-2127): served by the site at `/mcp/server-card.json`
+  and by this Worker at `GET /mcp/server-card`. `/.well-known/ai-catalog.json`
+  on the site points to it. Keep name, version and description in step with
+  `server.json`.
+- **Directories** (as of Dec 2026): PulseMCP imports from the official
+  registry (its own submissions are paused). Glama needs a free account, then
+  "Add Server" with the `/mcp` URL. Smithery no longer takes submissions, and
+  mcp.so listing is paid.
