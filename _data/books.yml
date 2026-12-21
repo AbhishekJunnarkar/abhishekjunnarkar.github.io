@@ -1,6 +1,7 @@
 # Cohort book pre-order (/books/). Edit this file to update the page.
-# Prices: leave as null until the publisher confirms the bulk rate; the page
-# shows "TBC" and the bundle maths switches on by itself once both are set.
+# mrp = approximate market price (Amazon.in, checked 21 Dec 2026), shown as
+# "Market price (approx.)". bulk_price stays null until the group discount is
+# agreed; the page then shows the group price and the saving by itself.
 # The campaign id and book ids must match CAMPAIGN and BOOK_IDS in worker/src/books.js.
 campaign: iitm-ectaio-b2
 cohort: IIT Madras ECTAIO, Batch 2
@@ -15,7 +16,7 @@ books:
     subtitle: Rethink Your Business for the Digital Age
     authors: David L. Rogers
     year: 2016
-    mrp: null
+    mrp: 2450
     bulk_price: null
     cover: "#1F3A5F"
   - id: roadmap
@@ -23,7 +24,7 @@ books:
     subtitle: Rebuild Your Organization for Continuous Change
     authors: David L. Rogers
     year: 2023
-    mrp: null
+    mrp: 2087
     bulk_price: null
     cover: "#7A2E3A"
   - id: rewired
@@ -31,7 +32,7 @@ books:
     subtitle: The McKinsey Guide to Outcompeting in the Age of Digital and AI
     authors: Eric Lamarre, Kate Smaje, Rodney Zemmel
     year: 2023
-    mrp: null
+    mrp: 3762
     bulk_price: null
     cover: "#2E5E4E"
 faq:

@@ -31,6 +31,12 @@
     $('#bk-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
+  $$('[data-money]').forEach(function (el) { el.textContent = money(el.dataset.money); });
+  var marketTotal = cards.every(function (c) { return c.mrp; }) ? cards.reduce(function (a, c) { return a + c.mrp; }, 0) : null;
+  if (marketTotal && !priced) {
+    $('#bk-bundle-price').textContent = 'Market price for all three is about ' + money(marketTotal) + '. The group discount is being negotiated and the final price is shared once all orders are in.';
+  }
+
   if (priced) {
     var mrp = cards.reduce(function (a, c) { return a + c.mrp; }, 0);
     var bulk = cards.reduce(function (a, c) { return a + c.bulk; }, 0);
@@ -44,7 +50,7 @@
     if (!copies) { el.textContent = 'No books added yet.'; return; }
     var text = picked.map(function (c) { return c.qty + ' × ' + c.title; }).join(', ');
     if (priced) text += ' · ' + money(picked.reduce(function (a, c) { return a + c.qty * c.bulk; }, 0)) + ' at the group rate';
-    else text += ' · price TBC';
+    else text += ' · group price shared once all orders are in';
     el.textContent = text;
   }
 
@@ -61,6 +67,29 @@
     $('#bk-fill').style.width = Math.min(100, (n / target) * 100) + '%';
     $('.bk-bar').setAttribute('aria-valuenow', n);
     $('#bk-copies').textContent = p.total_copies ? '· ' + p.total_copies + ' copies reserved' : '';
+    showList(p.list);
+  }
+
+  // Who has booked: first name + last initial and books only (from the Worker).
+  function showList(list) {
+    if (!Array.isArray(list)) return;
+    var ol = $('#bk-list');
+    $('#bk-list-n').textContent = list.length ? '(' + list.length + ')' : '';
+    if (!list.length) return;
+    var titles = cfg.titles || {};
+    ol.textContent = '';
+    list.forEach(function (r) {
+      var li = document.createElement('li');
+      var b = document.createElement('b');
+      b.textContent = r.name;
+      var span = document.createElement('span');
+      span.textContent = Object.keys(r.items || {}).map(function (id) {
+        var n = r.items[id];
+        return (n > 1 ? n + ' × ' : '') + (titles[id] || id);
+      }).join(', ');
+      li.appendChild(b); li.appendChild(span);
+      ol.appendChild(li);
+    });
   }
 
   var closed = cfg.closesOn && new Date(Date.now() + 5.5 * 3600000).toISOString().slice(0, 10) > cfg.closesOn;
