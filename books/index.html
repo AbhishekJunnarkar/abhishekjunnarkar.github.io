@@ -14,6 +14,7 @@ sitemap: false
     <span>Orders close <b>{% if bk.closes_on %}{{ bk.closes_on | date: "%-d %B %Y" }}{% else %}TBC{% endif %}</b></span>
     <span>Nothing to pay today</span>
   </div>
+  <p class="bk-deal"><b>Group discount in progress.</b> I'm negotiating a bulk discount with the publisher. The more of us who book, the better the rate, and the final discounted price is shared once all orders are in.</p>
   <div class="bk-progress" aria-live="polite">
     <div class="bk-bar" role="progressbar" aria-label="Bookings towards the bulk order" aria-valuemin="0" aria-valuemax="{{ bk.target_bookings }}" aria-valuenow="0"><i id="bk-fill"></i></div>
     <p><b id="bk-count">–</b> of {{ bk.target_bookings }} bookings <span id="bk-copies"></span></p>
@@ -31,8 +32,8 @@ sitemap: false
         <p class="bk-sub">{{ b.subtitle }}</p>
         <p class="bk-by">{{ b.authors }} · {{ b.year }}</p>
         <dl class="bk-price">
-          <div><dt>MRP</dt><dd>{% if b.mrp %}<s>{{ bk.currency }}{{ b.mrp }}</s>{% else %}{{ bk.currency }} TBC{% endif %}</dd></div>
-          <div><dt>Group price</dt><dd><b>{% if b.bulk_price %}{{ bk.currency }}{{ b.bulk_price }}{% else %}{{ bk.currency }} TBC{% endif %}</b></dd></div>
+          <div><dt>Market price (approx.)</dt><dd>{% if b.mrp %}{% if b.bulk_price %}<s>{% endif %}<span data-money="{{ b.mrp }}">{{ bk.currency }}{{ b.mrp }}</span>{% if b.bulk_price %}</s>{% endif %}{% else %}{{ bk.currency }} TBC{% endif %}</dd></div>
+          <div><dt>Group price</dt><dd><b>{% if b.bulk_price %}{{ bk.currency }}{{ b.bulk_price }}{% else %}Discount TBC{% endif %}</b></dd></div>
         </dl>
         <div class="bk-qty" role="group" aria-label="Copies of {{ b.title }}">
           <button type="button" data-step="-1" aria-label="One fewer">−</button>
@@ -47,7 +48,7 @@ sitemap: false
   <div class="bk-bundle">
     <div>
       <b>All three books</b>
-      <span id="bk-bundle-price">Bundle total and saving shown once the group rate is confirmed.</span>
+      <span id="bk-bundle-price">The bundle total and your saving appear here once the group discount is agreed.</span>
     </div>
     <button type="button" id="bk-add-all">Add all three</button>
   </div>
@@ -67,7 +68,7 @@ sitemap: false
       <label class="bk-city" hidden>City<input name="city" autocomplete="address-level2" maxlength="60"></label>
     </fieldset>
     <label class="bk-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-    <p class="bk-note">Payment is by UPI once the rate is confirmed. Your first name, last initial and the books you pick appear in the list below. Everything else is used only to arrange this order and is deleted after the books are handed over.</p>
+    <p class="bk-note">Prices shown are approximate market prices. I'm negotiating a group discount, and you pay the final discounted price by UPI once all orders are in. Your first name, last initial and the books you pick appear in the list below. Everything else is used only to arrange this order and is deleted after the books are handed over.</p>
     <button type="submit" id="bk-go">Reserve my copies</button>
     <p class="bk-msg" id="bk-msg" role="status"></p>
 

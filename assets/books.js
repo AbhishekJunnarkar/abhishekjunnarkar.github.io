@@ -31,6 +31,12 @@
     $('#bk-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
+  $$('[data-money]').forEach(function (el) { el.textContent = money(el.dataset.money); });
+  var marketTotal = cards.every(function (c) { return c.mrp; }) ? cards.reduce(function (a, c) { return a + c.mrp; }, 0) : null;
+  if (marketTotal && !priced) {
+    $('#bk-bundle-price').textContent = 'Market price for all three is about ' + money(marketTotal) + '. The group discount is being negotiated and the final price is shared once all orders are in.';
+  }
+
   if (priced) {
     var mrp = cards.reduce(function (a, c) { return a + c.mrp; }, 0);
     var bulk = cards.reduce(function (a, c) { return a + c.bulk; }, 0);
@@ -44,7 +50,7 @@
     if (!copies) { el.textContent = 'No books added yet.'; return; }
     var text = picked.map(function (c) { return c.qty + ' × ' + c.title; }).join(', ');
     if (priced) text += ' · ' + money(picked.reduce(function (a, c) { return a + c.qty * c.bulk; }, 0)) + ' at the group rate';
-    else text += ' · price TBC';
+    else text += ' · group price shared once all orders are in';
     el.textContent = text;
   }
 
