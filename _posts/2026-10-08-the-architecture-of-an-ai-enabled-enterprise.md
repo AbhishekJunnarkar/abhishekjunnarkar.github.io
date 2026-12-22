@@ -71,7 +71,7 @@ Once you have drawn that line, the architecture follows with unusual clarity. Ju
 
 ## From my own work
 
-When I designed my firm’s first customer-released Model Context Protocol server, the boundary was enforced by architecture, not policy: 24 read-only tools, entitlement-scoped sign-in, secret redaction, a full audit trail, rate limiting and circuit breakers. Agents could read the platform; they could not change it. The design decisions are in my field note on [MCP server design](/field-manual/mcp-server-design/).
+When my team and I designed our division’s first customer-released Model Context Protocol server, the boundary was enforced by architecture, not policy: 24 read-only tools, entitlement-scoped sign-in, secret redaction, a full audit trail, rate limiting and circuit breakers. Agents could read the platform; they could not change it. The design decisions are in my field note on [MCP server design](/field-manual/mcp-server-design/).
 
 ## A practical framework: six boundary questions
 

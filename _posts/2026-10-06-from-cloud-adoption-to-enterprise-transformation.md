@@ -71,7 +71,7 @@ The capability was never the constraint. The constraint was always the operating
 
 ## From my own work
 
-I spent my previous role leading enterprise platform engineering for cloud, data and compute migration. The result I’d point to from that period is not a migration. It is moving delivery to a self-service internal developer platform, with Terraform golden paths for 50+ applications, which cut provisioning time by 85 per cent. That changed who could do what without asking, which is the operating-model change this article is about. The data side of that work is in my field note on [CDC-based database migration](/field-manual/cdc-database-migration/).
+I spent my previous role leading enterprise platform engineering for cloud, data and compute migration. The result I’d point to from that period is not a migration. It is moving delivery to a self-service internal developer platform, with Terraform golden paths, which cut provisioning time by 85 per cent. That changed who could do what without asking, which is the operating-model change this article is about. The data side of that work is in my field note on [CDC-based database migration](/field-manual/cdc-database-migration/).
 
 ## A practical framework: five tests of whether you transformed or just migrated
 

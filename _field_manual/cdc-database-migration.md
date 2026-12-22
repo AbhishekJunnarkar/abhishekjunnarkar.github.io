@@ -78,7 +78,7 @@ A migration then follows a fixed sequence: assess the source, convert the schema
 
 From 2021 to 2025 at J.P. Morgan, my team built, optimised and extended an internal migration platform on **AWS Database Migration Service** for heterogeneous, cross-engine migration. My role was building and owning the platform; application teams across the firm used it to run their own migrations.
 
-Through it, **more than 50 applications across more than 10 product lines** moved from on-premises and mixed database estates to AWS (RDS, Aurora and S3) **with zero downtime and full data integrity**.
+Through it, applications moved from on-premises and mixed database estates to AWS (RDS, Aurora and S3) **with zero downtime and full data integrity**.
 
 The parts I designed or led:
 
@@ -87,7 +87,7 @@ The parts I designed or led:
 - **An orchestrated workflow** in AWS Step Functions with custom Lambda functions, covering the steps people tend to skip under pressure: pre-migration analysis, verification of the source and target databases, and provisioning of privileged access before a migration starts.
 - **IOPS benchmarking and workload profiling**, which **improved migration efficiency by 30%**. Sizing from measurement, not from guesswork, was the single most useful habit.
 
-Around it, the operating model changed too: from programme-led delivery to a self-service internal developer platform, with reusable Terraform golden paths for 50+ applications that **cut provisioning time by 85%**.
+Around it, the operating model changed too: from programme-led delivery to a self-service internal developer platform, with reusable Terraform golden paths that **cut provisioning time by 85%**.
 
 ## Trade-offs I'd defend {#tradeoffs}
 
