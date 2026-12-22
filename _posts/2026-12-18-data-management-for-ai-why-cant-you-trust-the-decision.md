@@ -9,7 +9,7 @@ description: "Why AI decisions fail long before the model does: data definitions
 full_text: true
 video: soon
 hook: >-
-  An engineer’s Terraform run fails at the end of a long day. Instead of raising a ticket, they ask their AI assistant why. Within seconds it reads the run, the policy check and the drift report, and explains the fix. On the platform I built, assistants make more than 120 million requests like that a month. People assume the hard part was the AI. It wasn’t. So what was?
+  An engineer’s Terraform run fails at the end of a long day. Instead of raising a ticket, they ask their AI assistant why. Within seconds it reads the run, the policy check and the drift report, and explains the fix. I built the server that makes this possible. People assume the hard part was the AI. It wasn’t. So what was?
 questions:
   - "Why can two teams report different numbers for the same thing, and both be right?"
   - "Why should data quality be fixed where data is born, not where it’s used?"

@@ -84,12 +84,12 @@ facts:
     sot: "4"
     clearance: on-site
     evidence: [talk-mcp-server-photo, award-certificates-photo, field-note-mcp-server-design]
-  - id: mcp-requests-173m
+  - id: mcp-pilot-adoption
     kind: metric
-    text: 120M+ MCP requests a month in production (about 4.1M a day), counting capability discovery and tool calls from AI-native clients.
-    note: Always "MCP requests", never "AI tool calls".
+    text: MCP server piloted with about 50 engineers across 5 teams, who diagnose failed runs in seconds without a platform ticket.
+    note: Pilot size at award time. Do not quote raw MCP request volume as adoption, because AI clients re-read the tool list repeatedly.
     sot: "4"
-    clearance: cleared-15dec
+    clearance: on-site
   - id: mcp-active-active
     kind: achievement
     text: Runs active-active across two AWS regions on ECS Fargate, built as 21 layered Terraform workspaces through a composite CI/CD pipeline, with Splunk, Grafana and Datadog observability.
