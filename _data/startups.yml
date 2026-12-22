@@ -31,6 +31,7 @@ clusters:
   - { id: fintech, name: "Fintech and compliance" }
   - { id: smb, name: "Local business and SMB" }
   - { id: health, name: "Health and wellbeing" }
+  - { id: chronic, name: "Chronic care and clinic networks" }
   - { id: learn, name: "Education and careers" }
   - { id: dev, name: "Developer and infra" }
   - { id: growth, name: "Marketing and sales" }
@@ -875,6 +876,139 @@ ideas:
     - NRI family dashboard
     stack: frontend
     moat: Trust and verification.
+  - id: nova-heart
+    name: NovaHeart
+    cluster: chronic
+    status: idea
+    pitch: A WhatsApp care companion in Marathi, Hindi and English that coaches diet, sends reminders and logs vitals between clinic visits for heart and diabetes patients.
+    pattern: Digital chronic-care coaching apps that keep patients on a doctor-led programme between appointments.
+    india_twist: Lifestyle-led heart and diabetes programmes in India run on weekly clinic visits, and patients already live on WhatsApp in their own language.
+    price: ₹50,000 setup per clinic network, plus ₹149 per active patient a month
+    problem: Patients drop out of long reversal programmes between visits, and dropout is the biggest threat to their outcomes.
+    who_pays: Chronic-disease and cardiac-reversal clinic networks, cardiology practices and diabetes centres.
+    proof:
+      category: Digital chronic-care coaching
+      range: d
+    mvp:
+    - WhatsApp agent for meal photos, reminders and BP, sugar and weight logs
+    - Dropout-risk flag sent to the patient's counsellor
+    - Weekly progress summary for the treating doctor
+    stack: model
+    moat: Protocol-aware coaching in Indian languages, plus adherence data no generic app has.
+  - id: arnova-evidence
+    name: Arnova Evidence
+    cluster: chronic
+    status: idea
+    pitch: Turns years of before-and-after patient records into publishable real-world evidence for non-surgical heart and diabetes programmes.
+    pattern: Real-world evidence platforms that turn routine clinical data into studies, dashboards and payer dossiers.
+    india_twist: Non-surgical and integrative care models in India need published outcomes to win cardiologists, insurers and regulators, but their data sits in clinic files and spreadsheets.
+    price: ₹8 to ₹25 lakh per evidence programme, plus an annual dashboard licence
+    problem: Clinic networks have large outcome datasets (ejection fraction, HbA1c, weight, medicines reduced) but cannot turn them into credible, peer-review-ready evidence.
+    who_pays: Clinic-network leadership, medical affairs teams and research partners.
+    proof:
+      category: Real-world evidence analytics
+      range: c
+    mvp:
+    - De-identified outcomes warehouse with consent tracking
+    - Cohort and before-and-after analysis templates
+    - Draft study tables for a clinician and statistician to review
+    stack: database
+    moat: Clean longitudinal outcome data and a repeatable path from records to publication.
+  - id: arnova-clinicos
+    name: Arnova ClinicOS
+    cluster: chronic
+    status: idea
+    pitch: Agents that run appointments, therapy-room scheduling, lab report reading and doctor summaries across a network of hundreds of clinics.
+    pattern: Practice-operations platforms and AI agents that automate the clinic back office.
+    india_twist: Fast-growing clinic chains in Tier-2 and Tier-3 cities run on phone calls, paper lab reports and local spreadsheets.
+    price: ₹4,999 a month per clinic
+    problem: Each clinic loses hours a day to scheduling, chasing reports and preparing case notes, and head office cannot see what is happening.
+    who_pays: Operations heads of multi-city clinic chains and diagnostic networks.
+    proof:
+      category: Practice management and clinic automation
+      range: d
+    mvp:
+    - Booking and therapy-room scheduler with WhatsApp confirmations
+    - Lab report reader that extracts values into the patient record
+    - One-page pre-visit summary for the doctor
+    stack: app
+    moat: Network-wide workflows and audit trails built for multi-clinic chains, not single doctors.
+  - id: nova-triage
+    name: NovaTriage
+    cluster: chronic
+    status: idea
+    pitch: Scores inbound enquiries and health-camp screenings for cardiac and diabetes risk, so counsellors call the people who need help first.
+    pattern: Lead-scoring and AI intake tools that rank enquiries by fit and urgency.
+    india_twist: Clinic networks in India get thousands of leads from health camps, ads and referrals, and counsellors call them in arrival order.
+    price: ₹15,000 a month per region, plus ₹10 per scored lead
+    problem: High-risk people wait in the same queue as casual enquiries, and counsellor time is spent on the wrong calls.
+    who_pays: Growth and patient-acquisition teams at clinic networks and diagnostic chains.
+    proof:
+      category: AI intake and lead scoring
+      range: c
+    mvp:
+    - Short risk questionnaire on WhatsApp and camp tablets
+    - Explainable risk score with clinical red-flag rules
+    - Prioritised call list for counsellors
+    stack: model
+    moat: Risk models tuned on Indian screening data, with clinician-approved red-flag rules.
+  - id: arnova-caregraph
+    name: Arnova CareGraph
+    cluster: chronic
+    status: idea
+    pitch: A doctor copilot that answers from a clinic network's own protocols and research, with citations and a human sign-off on every suggestion.
+    pattern: Clinical knowledge assistants that use retrieval over guidelines to answer clinician questions.
+    india_twist: Integrative clinics combine modern diagnostics with diet and Ayurveda-based therapy, so generic global copilots do not know their protocols.
+    price: ₹1,999 a month per doctor, with network plans
+    problem: Doctors across many clinics apply protocols unevenly and cannot quickly find the right internal guideline or study.
+    who_pays: Medical directors and clinical quality teams at clinic networks.
+    proof:
+      category: Clinical knowledge assistants
+      range: c
+    mvp:
+    - Knowledge graph of protocols, guidelines and internal studies
+    - Cited answers through RAG, exposed to tools over MCP
+    - Doctor sign-off and feedback log for every answer
+    stack: model
+    moat: Curated protocol graph and a clinical review trail that builds trust with doctors.
+  - id: nova-consent
+    name: NovaConsent
+    cluster: chronic
+    status: idea
+    pitch: Connects clinic networks to ABDM so patient history flows in with consent through ABHA IDs, with DPDP Act compliance built in.
+    pattern: Health-record interoperability and consent-management platforms.
+    india_twist: The Ayushman Bharat Digital Mission and the DPDP Act make consented record sharing possible and mandatory to get right, but most clinic chains lack the engineering to integrate.
+    price: ₹2 to ₹6 lakh integration, plus ₹1,500 a month per clinic
+    problem: New patients arrive without their history, and clinics are unsure how to collect and store health data lawfully.
+    who_pays: CIOs and compliance heads at clinic networks, diagnostic chains and hospitals.
+    proof:
+      category: Health-record interoperability
+      range: c
+    mvp:
+    - ABHA ID creation and linking at registration
+    - Consent requests and record pull through ABDM gateways
+    - Consent ledger and data-retention controls for DPDP audits
+    stack: app
+    moat: Certified ABDM integration plus governance patterns borrowed from regulated financial services.
+  - id: arnova-heartwell
+    name: Arnova HeartWell
+    cluster: chronic
+    status: idea
+    pitch: A heart-risk programme for employers and health insurers, with AI monitoring and a clinic network's reversal programme as the treatment path.
+    pattern: Corporate wellness and insurer-funded chronic-disease programmes.
+    india_twist: Indian employers and insurers face rising cardiac and diabetes claims among working-age staff, and want prevention they can measure.
+    price: ₹1,200 to ₹3,000 per employee a year, with outcome-linked bonuses
+    problem: Wellness programmes stop at screening camps and never move high-risk people into treatment that works.
+    who_pays: HR and benefits heads at large employers, and health insurers.
+    proof:
+      category: Corporate wellness and chronic-care programmes
+      range: d
+    mvp:
+    - Workplace screening with risk scoring
+    - AI monitoring and coaching for high-risk employees
+    - Referral into the clinic programme with anonymised outcome reports
+    stack: app
+    moat: A proven treatment path behind the screening, which most wellness vendors lack.
   - id: nova-lingo
     name: NovaLingo
     cluster: learn
