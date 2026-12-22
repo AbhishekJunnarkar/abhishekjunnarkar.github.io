@@ -8,7 +8,7 @@
 # clearance values:
 #   on-site       already published on this site before the fact layer existed
 #   cleared-15dec internal metric cleared by the owner on 15 Dec 2026
-#   cleared-22dec provided or confirmed by the owner on 22 Dec 2026
+#   cleared-22dec provided, confirmed or approved for publishing by the owner on 22 Dec 2026
 #   public-repo   personal project in a public GitHub repository
 #
 # Rules (checked by tools/check_facts.py in CI):
@@ -102,6 +102,21 @@ facts:
     text: Engineers self-serve failed-run diagnosis, policy failures, drift and idle cost in seconds, without a platform ticket.
     sot: "4"
     clearance: on-site
+  - id: binary-remediation-skill
+    kind: achievement
+    text: Built an agentic binary remediation skill that scans a repository, or a group of repositories, for vulnerabilities and raises a fix as a pull request automatically.
+    sot: "4"
+    clearance: cleared-22dec
+  - id: terraform-growth-forecasting
+    kind: achievement
+    text: Built an agentic system that forecasts Terraform platform growth and monitors its stability, security and scalability through automated metrics and checks.
+    sot: "4"
+    clearance: cleared-22dec
+  - id: ai-governance-approvals
+    kind: achievement
+    text: Took the MCP server, remediation skills and agentic systems through the firm's AI governance, safety and security reviews, putting guardrails and controls in place to get them approved for production.
+    sot: "4"
+    clearance: cleared-22dec
   - id: ai-portfolio-28
     kind: metric
     text: Portfolio of 28 AI opportunities across 5 domains, spanning development, code review, testing and engineering operations; 4 in production.

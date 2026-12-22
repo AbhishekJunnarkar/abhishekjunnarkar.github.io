@@ -14,6 +14,8 @@
 // row per email per idea. Delete someone on request with:
 //   npx wrangler d1 execute site-stats --remote --command "DELETE FROM startup_interest WHERE email = '<email>'"
 
+import { readForm, guardStats, checkAdmin, csvFile } from "../../core/worker/index.js";
+
 const ROLES = ["customer", "cobuild", "backer"];
 const IDS_TTL_MS = 10 * 60 * 1000;
 
@@ -28,26 +30,9 @@ export async function handleStartup(request, env, ctx, lib, path) {
 }
 
 async function interest(request, env, lib) {
-  const cors = lib.corsSite(request, env);
-  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
-  if (request.method !== "POST") return lib.json({ error: "Use POST" }, 405, { ...cors, Allow: "POST, OPTIONS" });
-  if (!lib.originAllowed(request, env)) return lib.json({ error: "Origin not allowed" }, 403, cors);
-  if (!env.DB) return lib.json({ error: "Sign-ups aren't switched on yet." }, 503, cors);
-
-  const limiter = env.HIT_LIMITER || env.MCP_LIMITER;
-  if (limiter) {
-    const { success } = await limiter.limit({ key: "startup:" + lib.clientKey(request) });
-    if (!success) return lib.json({ error: "Too many attempts. Please wait a minute and try again." }, 429, cors);
-  }
-
-  let body;
-  try {
-    const raw = await request.text();
-    if (raw.length > 4096) throw new Error();
-    body = JSON.parse(raw);
-  } catch {
-    return lib.json({ error: "Send JSON." }, 400, cors);
-  }
+  const form = await readForm(request, env, lib, { key: "startup", offMessage: "Sign-ups aren't switched on yet." });
+  if (form.response) return form.response;
+  const { body, cors } = form;
   if (lib.str(body.website, 200)) return lib.json({ ok: true, updated: false }, 200, cors); // honeypot
 
   const v = await validate(body, env, lib);
@@ -67,10 +52,9 @@ async function interest(request, env, lib) {
 }
 
 async function stats(request, env, lib) {
+  const stop = guardStats(request, env);
+  if (stop) return stop;
   const cors = lib.corsAny();
-  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
-  if (request.method !== "GET") return lib.json({ error: "Use GET" }, 405, { ...cors, Allow: "GET, OPTIONS" });
-  if (!env.DB) return lib.json({ error: "Not configured" }, 503, cors);
   await ensureTables(env);
   const { results } = await env.DB.prepare("SELECT idea, role, COUNT(*) AS n FROM startup_interest GROUP BY idea, role").all();
   const counts = {}, roles = {};
@@ -82,19 +66,13 @@ async function stats(request, env, lib) {
 }
 
 async function exportCsv(request, env, lib) {
-  const token = env.STARTUP_ADMIN_TOKEN;
-  if (!token) return lib.json({ error: "Export is switched off." }, 404);
-  const given = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
-  if (!(await sameSecret(given, token))) return lib.json({ error: "Unauthorised" }, 401, { "WWW-Authenticate": "Bearer" });
-  if (!env.DB) return lib.json({ error: "Not configured" }, 503);
+  const stop = await checkAdmin(request, env, env.STARTUP_ADMIN_TOKEN);
+  if (stop) return stop;
   await ensureTables(env);
   const { results } = await env.DB.prepare("SELECT idea, role, created, updated, name, email, phone, note FROM startup_interest ORDER BY idea, created").all();
   const head = ["idea", "role", "created", "updated", "name", "email", "whatsapp", "note"];
-  const lines = [head.join(",")];
-  for (const r of results) lines.push(head.map((k) => csvCell(k === "whatsapp" ? r.phone : r[k])).join(","));
-  return new Response(lines.join("\r\n") + "\r\n", {
-    headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": 'attachment; filename="startup-interest.csv"', "Cache-Control": "no-store" },
-  });
+  const rows = [head, ...results.map((r) => head.map((k) => (k === "whatsapp" ? r.phone : r[k])))];
+  return csvFile(rows, "startup-interest.csv");
 }
 
 // ───────────────────────── helpers ─────────────────────────
@@ -128,21 +106,6 @@ async function knownIds(env, lib) {
     }
   } catch {}
   return idCache.ids;
-}
-
-async function sameSecret(a, b) {
-  const enc = new TextEncoder();
-  const [ha, hb] = await Promise.all([crypto.subtle.digest("SHA-256", enc.encode(a)), crypto.subtle.digest("SHA-256", enc.encode(b))]);
-  const x = new Uint8Array(ha), y = new Uint8Array(hb);
-  let diff = 0;
-  for (let i = 0; i < x.length; i++) diff |= x[i] ^ y[i];
-  return diff === 0;
-}
-
-function csvCell(v) {
-  let s = String(v ?? "");
-  if (/^[=+\-@]/.test(s)) s = "'" + s;
-  return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
 async function ensureTables(env) {

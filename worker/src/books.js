@@ -15,6 +15,8 @@
 // Delete a finished campaign with:
 //   npx wrangler d1 execute site-stats --remote --command "DELETE FROM book_reservations WHERE campaign = '<id>'"
 
+import { readForm, guardStats, checkAdmin, csvFile, publicName } from "../../core/worker/index.js";
+
 // Keep in step with _data/books.yml (campaign id and book ids).
 const CAMPAIGN = "iitm-ectaio-b2";
 const BOOK_IDS = ["playbook", "roadmap", "rewired"];
@@ -30,27 +32,13 @@ export async function handleBooks(request, env, ctx, lib, path) {
 }
 
 async function reserve(request, env, lib) {
-  const cors = lib.corsSite(request, env);
-  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
-  if (request.method !== "POST") return lib.json({ error: "Use POST" }, 405, { ...cors, Allow: "POST, OPTIONS" });
-  if (!lib.originAllowed(request, env)) return lib.json({ error: "Origin not allowed" }, 403, cors);
-  if (!env.DB) return lib.json({ error: "Bookings aren't switched on yet." }, 503, cors);
-  if (closed(env)) return lib.json({ error: "Bookings for this order have closed." }, 410, cors);
-
-  const limiter = env.HIT_LIMITER || env.MCP_LIMITER;
-  if (limiter) {
-    const { success } = await limiter.limit({ key: "books:" + lib.clientKey(request) });
-    if (!success) return lib.json({ error: "Too many attempts. Please wait a minute and try again." }, 429, cors);
-  }
-
-  let body;
-  try {
-    const raw = await request.text();
-    if (raw.length > 4096) throw new Error();
-    body = JSON.parse(raw);
-  } catch {
-    return lib.json({ error: "Send JSON." }, 400, cors);
-  }
+  const form = await readForm(request, env, lib, {
+    key: "books",
+    offMessage: "Bookings aren't switched on yet.",
+    closed: () => (closed(env) ? { message: "Bookings for this order have closed." } : null),
+  });
+  if (form.response) return form.response;
+  const { body, cors } = form;
   // Honeypot: people never see this field, simple bots fill it in.
   if (lib.str(body.website, 200)) return lib.json({ ok: true, ref: "BK-00000", updated: false }, 200, cors);
 
@@ -73,20 +61,16 @@ async function reserve(request, env, lib) {
 }
 
 async function stats(request, env, lib) {
+  const stop = guardStats(request, env);
+  if (stop) return stop;
   const cors = lib.corsAny();
-  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
-  if (request.method !== "GET") return lib.json({ error: "Use GET" }, 405, { ...cors, Allow: "GET, OPTIONS" });
-  if (!env.DB) return lib.json({ error: "Not configured" }, 503, cors);
   await ensureTables(env);
   return lib.json({ campaign: CAMPAIGN, closed: closed(env), ...(await progress(env)) }, 200, { ...cors, "Cache-Control": "no-store" });
 }
 
 async function exportCsv(request, env, lib) {
-  const token = env.BOOKS_ADMIN_TOKEN;
-  if (!token) return lib.json({ error: "Export is switched off." }, 404);
-  const given = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
-  if (!(await sameSecret(given, token))) return lib.json({ error: "Unauthorised" }, 401, { "WWW-Authenticate": "Bearer" });
-  if (!env.DB) return lib.json({ error: "Not configured" }, 503);
+  const stop = await checkAdmin(request, env, env.BOOKS_ADMIN_TOKEN);
+  if (stop) return stop;
   await ensureTables(env);
   const { results } = await env.DB.prepare(
     "SELECT ref, created, updated, name, email, phone, delivery, city, items, copies, status FROM book_reservations WHERE campaign = ?1 ORDER BY created",
@@ -94,15 +78,12 @@ async function exportCsv(request, env, lib) {
     .bind(CAMPAIGN)
     .all();
   const head = ["ref", "created", "updated", "name", "email", "whatsapp", "delivery", "city", ...BOOK_IDS, "copies", "status"];
-  const lines = [head.join(",")];
+  const rows = [head];
   for (const r of results) {
     const items = safeParse(r.items);
-    const row = [r.ref, r.created, r.updated, r.name, r.email, r.phone, r.delivery, r.city, ...BOOK_IDS.map((id) => items[id] || 0), r.copies, r.status];
-    lines.push(row.map(csvCell).join(","));
+    rows.push([r.ref, r.created, r.updated, r.name, r.email, r.phone, r.delivery, r.city, ...BOOK_IDS.map((id) => items[id] || 0), r.copies, r.status]);
   }
-  return new Response(lines.join("\r\n") + "\r\n", {
-    headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="${CAMPAIGN}-reservations.csv"`, "Cache-Control": "no-store" },
-  });
+  return csvFile(rows, `${CAMPAIGN}-reservations.csv`);
 }
 
 // ───────────────────────── helpers ─────────────────────────
@@ -155,14 +136,6 @@ async function progress(env) {
   return { bookings: results.length, copies, total_copies: Object.values(copies).reduce((a, b) => a + b, 0), list };
 }
 
-function publicName(full) {
-  const parts = String(full || "").trim().split(/\s+/).filter(Boolean);
-  if (!parts.length) return "Someone";
-  const first = parts[0].slice(0, 24);
-  const last = parts.length > 1 ? " " + parts[parts.length - 1].charAt(0).toUpperCase() + "." : "";
-  return first + last;
-}
-
 function closed(env) {
   const d = (env.BOOKS_CLOSES_ON || "").trim(); // YYYY-MM-DD, India time, inclusive
   if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return false;
@@ -176,27 +149,12 @@ function newRef() {
   return "BK-" + Array.from(bytes, (x) => abc[x % abc.length]).join("");
 }
 
-async function sameSecret(a, b) {
-  const enc = new TextEncoder();
-  const [ha, hb] = await Promise.all([crypto.subtle.digest("SHA-256", enc.encode(a)), crypto.subtle.digest("SHA-256", enc.encode(b))]);
-  const x = new Uint8Array(ha), y = new Uint8Array(hb);
-  let diff = 0;
-  for (let i = 0; i < x.length; i++) diff |= x[i] ^ y[i];
-  return diff === 0;
-}
-
 function safeParse(s) {
   try {
     return JSON.parse(s) || {};
   } catch {
     return {};
   }
-}
-
-function csvCell(v) {
-  let s = String(v ?? "");
-  if (/^[=+\-@]/.test(s)) s = "'" + s; // stop spreadsheet formula injection
-  return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
 async function ensureTables(env) {
