@@ -193,7 +193,7 @@ facts:
   # --- Teaching and speaking ---------------------------------------------
   - id: teaching-10300
     kind: metric
-    text: In 2026, 18 sessions across 6 forums, 10,300+ engineer attendances and 94–97% positive feedback, teaching RAG, agent architectures and MCP.
+    text: In 2026, 18 sessions across 6 forums, 10,300+ engineer attendances and 94–97% positive feedback, speaking on RAG, agent architectures and MCP.
     sot: "5"
     clearance: on-site
     evidence: [speaking-page, talk-live-demo-photo]

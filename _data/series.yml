@@ -36,6 +36,9 @@
     - name: Contracts
       note: Stable inputs and outputs
       stories: [prompt-formatting-response-parsing]
+    - name: Controls
+      note: What an agent may do, and who decides
+      stories: [ai-agent-guardrails-what-stops-an-agent]
     - name: Explainability
       note: Why did it decide that?
       stories: [explainable-ai]
