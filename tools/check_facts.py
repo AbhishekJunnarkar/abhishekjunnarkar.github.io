@@ -35,7 +35,7 @@ PROFILE = ROOT / "_data" / "profile.yml"
 EVIDENCE = ROOT / "_data" / "evidence.yml"
 BLOCKLIST = ROOT / "tools" / "blocked_terms.sha256"
 
-CLEARANCES = {"on-site", "cleared-15dec", "public-repo"}
+CLEARANCES = {"on-site", "cleared-15dec", "cleared-22dec", "public-repo"}
 LEVELS = {"verified-external", "public-artefact", "self-reported"}
 FACT_FIELDS = ("id", "kind", "text", "sot", "clearance")
 EVIDENCE_FIELDS = ("id", "level", "type", "title", "url")
