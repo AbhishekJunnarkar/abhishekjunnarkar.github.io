@@ -36,7 +36,7 @@ climax: >-
 <p><strong>What models are based on the Transformer architecture?</strong></p>
 <p><strong>When was the Transformer introduced and what were its results?</strong></p>
 <p><strong>Who authored “Attention Is All You Need”?</strong></p>
-<blockquote><em>Ashish Vaswani was a research scientist in the </em><strong><em>Google Brain</em></strong><em> team. He is best known for co-authoring the paper “</em><strong><em>Attention Is All You Need</em></strong><em>,” which introduced the Transformer model, an architecture that has revolutionized natural language processing (NLP).</em></blockquote>
+<blockquote><em>Ashish Vaswani was a research scientist in the </em><strong><em>Google Brain</em></strong><em> team. He is best known for co-authoring the paper “</em><strong><em>Attention Is All You Need</em></strong><em>,” which introduced the Transformer model, an architecture that has revolutionised natural language processing (NLP).</em></blockquote>
 <blockquote>Before we explore the ripple effects of Vaswani’s work, let’s ground ourselves in the questions that define the Transformer itself.</blockquote>
 <h2><strong>The Transformer Model</strong></h2>
 <p>The Transformer model was introduced in 2017, and it represented a significant departure from previous NLP architectures, which relied on recurrent neural networks (RNNs).</p>

@@ -34,7 +34,7 @@ climax: >-
 <h2>Chunking in Agentic AI Systems</h2>
 <p>Agentic AI systems — autonomous agents that can plan, reason, and execute tasks — rely heavily on chunking for several purposes:</p>
 <p><strong>Task Decomposition</strong>: Complex tasks are chunked into smaller, manageable sub-tasks. For example, if an agent needs to “analyse quarterly financial performance,” it might chunk this into: retrieve financial data, calculate key metrics, compare to previous quarters, identify trends, and generate insights.</p>
-<p><strong>Memory Management</strong>: AI agents use chunking to organise their memory systems. Short-term working memory holds current task chunks, while long-term memory stores summarized chunks of past interactions and learned knowledge.</p>
+<p><strong>Memory Management</strong>: AI agents use chunking to organise their memory systems. Short-term working memory holds current task chunks, while long-term memory stores summarised chunks of past interactions and learned knowledge.</p>
 <p><strong>Reasoning and Planning</strong>: Agents break down reasoning processes into chunks — hypothesis generation, evidence gathering, evaluation, and conclusion — making complex decision-making more tractable.</p>
 <h2>Chunking in Machine Learning Training</h2>
 <p>In the ML training pipeline, chunking appears in several forms:</p>

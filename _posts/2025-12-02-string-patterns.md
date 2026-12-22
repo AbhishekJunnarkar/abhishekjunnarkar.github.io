@@ -154,7 +154,7 @@ climax: >-
 <pre>def longest_palindrome(s):<br>    if not s:  # Pattern 6: Empty check<br>        return ""<br>    <br>    def expand_around_center(left, right):  # Pattern 1: Two pointers<br>        while left &gt;= 0 and right &lt; len(s) and s[left] == s[right]:<br>            left -= 1<br>            right += 1<br>        return s[left + 1:right]<br>    <br>    longest = ""<br>    <br>    for i in range(len(s)):<br>        # Pattern 1: Two pointers (odd-length palindromes)<br>        palindrome1 = expand_around_center(i, i)<br>        # Pattern 1: Two pointers (even-length palindromes)<br>        palindrome2 = expand_around_center(i, i + 1)<br>        <br>        # Pattern 6: Common operations<br>        longest = max([longest, palindrome1, palindrome2], key=len)<br>    <br>    return longest</pre>
 <p>This solution demonstrates:</p>
 <ul><li>Two pointers (expanding from centre)</li><li>Edge case handling (empty string)</li><li>Time complexity awareness (O(n²) — optimal for this problem)</li><li>Clean, readable code</li></ul>
-<p>Through my IIT programs and years of engineering leadership, I’ve learned that mastering these eight patterns isn’t about memorization — it’s about recognition. When you see a problem, you should instinctively know:</p>
+<p>Through my IIT programs and years of engineering leadership, I’ve learned that mastering these eight patterns isn’t about memorisation — it’s about recognition. When you see a problem, you should instinctively know:</p>
 <ul><li>“This needs two pointers”</li><li>“This is a sliding window problem”</li><li>“I should use frequency counting here”</li></ul>
 <p>That recognition comes from practice.</p>
 <blockquote>Solve problems. See patterns. Recognise them again.</blockquote>
