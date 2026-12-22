@@ -76,7 +76,7 @@ A migration then follows a fixed sequence: assess the source, convert the schema
 
 ## Where I used it {#practice}
 
-From 2021 to 2025 at J.P. Morgan, my team built, optimised and extended an internal migration platform on **AWS Database Migration Service** for heterogeneous, cross-engine migration. My role was building and owning the platform; application teams across the firm used it to run their own migrations.
+In 2024 and 2025 at J.P. Morgan, my team built, optimised and extended an internal migration platform on **AWS Database Migration Service** for heterogeneous, cross-engine migration. My role was building and owning the platform; application teams across the firm used it to run their own migrations.
 
 Through it, applications moved from on-premises and mixed database estates to AWS (RDS, Aurora and S3) **with zero downtime and full data integrity**.
 

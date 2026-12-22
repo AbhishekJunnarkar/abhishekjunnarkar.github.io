@@ -120,13 +120,23 @@ facts:
   # --- J.P. Morgan VP work ----------------------------------------------
   - id: dms-platform
     kind: achievement
-    text: Built, optimised and extended an internal AWS DMS platform for heterogeneous database migration, with full-load and CDC patterns automated in Terraform and the end-to-end workflow orchestrated with AWS Step Functions and custom Lambdas.
+    text: From 2024, built, optimised and extended an internal AWS DMS platform for heterogeneous database migration, with full-load and CDC patterns automated in Terraform and the end-to-end workflow orchestrated with AWS Step Functions and custom Lambdas.
     sot: "4, 3c"
     clearance: on-site
     evidence: [field-note-cdc-database-migration]
   - id: dms-zero-downtime
     kind: outcome
     text: Supported application migrations to RDS, Aurora and S3 with zero downtime and full data integrity.
+    sot: "4"
+    clearance: on-site
+  - id: aws-modernisation-2023
+    kind: achievement
+    text: "Modernised a content management product for asset and wealth management on AWS in 2023: production on EKS, a move to ECS, then a serverless design based on the Well-Architected Framework."
+    sot: "4"
+    clearance: on-site
+  - id: aws-cost-graviton
+    kind: outcome
+    text: "Cut wasted AWS spend with scheduled shutdown, clean-up and Graviton; four teams moved their databases to Graviton after my session."
     sot: "4"
     clearance: on-site
   - id: idp-85
