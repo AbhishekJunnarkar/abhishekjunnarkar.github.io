@@ -128,7 +128,7 @@ description: Use when someone proposes a blockchain, distributed ledger or
 | Case | Gate path | Verdict | Fundable? |
 |---|---|---|---|
 | The page-view counter on this site | G1 no: one writer, me | Database | Yes. It is one: a SQL table on Cloudflare D1, described in [my design breakdown](/stories/design-a-live-page-view-counter/) |
-| A migration platform that moved more than 50 applications, across more than 10 product lines, inside one bank | G1 no: many teams, one organisation | Database | Yes. The hard part was one agreed definition of “done”, not who held the pen |
+| A migration platform used by many application teams inside one bank | G1 no: many teams, one organisation | Database | Yes. The hard part was one agreed definition of “done”, not who held the pen |
 | TradeLens: shipping lines, ports and customs sharing shipment events | G1 yes, G2 no, G3 yes | Shared ledger | No. Industry-wide participation never came, and it was closed in 2023 |
 | Bitcoin: value transfer between strangers | G1 yes, G2 no, G3 no | Blockchain | Outside an enterprise funding decision |
 

@@ -83,7 +83,7 @@ climax: >-
 <h2>3. Credit Scoring</h2>
 <p>Ensures the model isn’t biased.<br>Lets teams verify whether the right financial signals were used.</p>
 <h2>4. Risk Models</h2>
-<p>Traders and analysts need to know why something is labeled “high risk.”<br>Explainability prevents catastrophic misjudgments.</p>
+<p>Traders and analysts need to know why something is labelled “high risk.”<br>Explainability prevents catastrophic misjudgments.</p>
 <h2>5. Regulatory Compliance</h2>
 <p>Governments require explanations for automated decisions.<br>If a model can’t explain itself, banks legally can’t use it.</p>
 <p><strong>Explainability isn’t a bonus feature — it’s a safety requirement.</strong></p>

@@ -8,7 +8,7 @@
 # clearance values:
 #   on-site       already published on this site before the fact layer existed
 #   cleared-15dec internal metric cleared by the owner on 15 Dec 2026
-#   cleared-22dec work the owner asked to publish on 22 Dec 2026
+#   cleared-22dec provided, confirmed or approved for publishing by the owner on 22 Dec 2026
 #   public-repo   personal project in a public GitHub repository
 #
 # Rules (checked by tools/check_facts.py in CI):
@@ -48,9 +48,9 @@ facts:
     clearance: on-site
   - id: role-zensar
     kind: role
-    text: Technical Specialist, enterprise architecture and platform engineering, Zensar Technologies. Technical lead for XL Catlin (reinsurance).
+    text: Technical Specialist, enterprise architecture and platform engineering, Zensar Technologies. Clients included XL Catlin (now AXA XL, reinsurance), as technical lead, and Sanlam (insurance).
     dates: Jul 2011 – 2016
-    place: London
+    place: London, Cape Town, Johannesburg and Pune
     sot: "3, 4"
     clearance: on-site
   - id: role-early-career
@@ -64,12 +64,7 @@ facts:
   # --- Leadership --------------------------------------------------------
   - id: lead-since-2016
     kind: leadership
-    text: Has led engineering teams since 2016; now leads people across several groups.
-    sot: "3b"
-    clearance: on-site
-  - id: lead-vp-team
-    kind: leadership
-    text: Led a team of 12–15 senior engineers in the VP role at J.P. Morgan.
+    text: Has led engineering teams since 2016; now leads a team of 12–15 engineers and people across several groups at J.P. Morgan.
     sot: "3b"
     clearance: on-site
   - id: working-style
@@ -81,7 +76,7 @@ facts:
   # --- J.P. Morgan SVP work ---------------------------------------------
   - id: mcp-server-first
     kind: achievement
-    text: Architected and built the firm's first customer-released Model Context Protocol server, exposing Terraform Enterprise as 24 read-only tools and 32 prompts for GitHub Copilot, Claude, IntelliJ and VS Code.
+    text: Led the design and build, hands-on, of the division's first customer-released Model Context Protocol server, exposing Terraform Enterprise as 24 read-only tools and 32 prompts for GitHub Copilot, Claude, IntelliJ and VS Code.
     sot: "4"
     clearance: on-site
     evidence: [talk-mcp-server-photo, award-certificates-photo, field-note-mcp-server-design]
@@ -129,7 +124,7 @@ facts:
     clearance: cleared-15dec
   - id: cloudproxy-2106
     kind: achievement
-    text: Migrated Terraform Enterprise outbound traffic to CloudProxy, onboarding 2,106 endpoint URLs.
+    text: Migrated Terraform Enterprise outbound traffic to a new cloud proxy, onboarding 2,106 endpoint URLs.
     sot: "6"
     clearance: cleared-15dec
   - id: ai-forum
@@ -141,18 +136,28 @@ facts:
   # --- J.P. Morgan VP work ----------------------------------------------
   - id: dms-platform
     kind: achievement
-    text: Built, optimised and extended an internal AWS DMS platform for heterogeneous database migration, with full-load and CDC patterns automated in Terraform and the end-to-end workflow orchestrated with AWS Step Functions and custom Lambdas.
+    text: From 2024, built, optimised and extended an internal AWS DMS platform for heterogeneous database migration, with full-load and CDC patterns automated in Terraform and the end-to-end workflow orchestrated with AWS Step Functions and custom Lambdas.
     sot: "4, 3c"
     clearance: on-site
     evidence: [field-note-cdc-database-migration]
-  - id: dms-50-apps
-    kind: metric
-    text: Supported migration of 50+ applications across 10+ product lines to RDS, Aurora and S3 with zero downtime and full data integrity.
+  - id: dms-zero-downtime
+    kind: outcome
+    text: Supported application migrations to RDS, Aurora and S3 with zero downtime and full data integrity.
     sot: "4"
     clearance: on-site
+  - id: aws-modernisation-2023
+    kind: achievement
+    text: "Modernised a content management product for asset and wealth management on AWS in 2023: production on EKS, a move to ECS, then a serverless design based on the Well-Architected Framework."
+    sot: "4"
+    clearance: cleared-22dec
+  - id: aws-cost-graviton
+    kind: outcome
+    text: "Cut wasted AWS spend with scheduled shutdown, clean-up and Graviton; four teams moved their databases to Graviton after my session."
+    sot: "4"
+    clearance: cleared-22dec
   - id: idp-85
     kind: metric
-    text: Moved delivery to a self-service Internal Developer Platform with Terraform golden paths for 50+ applications, cutting provisioning time by 85%.
+    text: Moved delivery to a self-service Internal Developer Platform with Terraform golden paths, cutting provisioning time by 85%.
     sot: "4"
     clearance: on-site
   - id: iops-30
@@ -172,6 +177,18 @@ facts:
     text: Architecture for a delivery team of about 40 engineers; 30+ microservices and APIs; releases moved from quarterly to every 2–4 weeks.
     sot: "4"
     clearance: on-site
+
+  # --- Client work at Cognizant and Zensar --------------------------------
+  - id: client-presales
+    kind: achievement
+    text: Ten years at Cognizant and Zensar delivering for bank and insurance clients, presenting solutions and demos to client architects and product owners, and helping win work through proposals, estimates, proofs of concept and extensions.
+    sot: "4"
+    clearance: cleared-22dec
+  - id: cognizant-recommendation-engine
+    kind: achievement
+    text: Designed, built and took to production a Drools rules-based recommendation engine feeding downstream systems through Apache Kafka, then enhanced it over two years.
+    sot: "4"
+    clearance: cleared-22dec
 
   # --- Teaching and speaking ---------------------------------------------
   - id: teaching-10300
@@ -240,3 +257,8 @@ facts:
     sot: "4b"
     clearance: public-repo
     evidence: [repo-planning-agent, repo-multi-agent-pipeline]
+  - id: project-policy-rag
+    kind: personal-project
+    text: "Personal project: a policy assistant that answers only from HR documents and declines when the answer is missing, built with LangChain, OpenAI embeddings and a FAISS vector index."
+    sot: "4b"
+    clearance: public-repo

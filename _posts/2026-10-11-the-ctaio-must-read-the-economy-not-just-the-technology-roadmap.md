@@ -304,7 +304,7 @@ climax: >-
 <p>The answer is not to make technology subordinate to every short-term financial concern. It is to understand technology as a strategic investment whose value depends on purpose, economics, execution, and adaptability.</p>
 
 <h2>From my own work</h2>
-<p>In my previous role I helped migrate more than 50 applications across 10+ product lines to Amazon RDS, Aurora and S3 with zero downtime. Moves like that are judged as engineering projects, but they are just as much decisions about cost, licensing and where capital is tied up, which is where the economics in this article becomes concrete.</p>
+<p>In my previous role I helped build the platform that application teams used to migrate to Amazon RDS, Aurora and S3 with zero downtime. Moves like that are judged as engineering projects, but they are just as much decisions about cost, licensing and where capital is tied up, which is where the economics in this article becomes concrete.</p>
 <h2>The roadmap must evolve with reality</h2>
 
 <p>The next decade will bring advances in AI, changes in global trade, continued debate about monetary power, shifting energy requirements, and new constraints on capital and infrastructure.</p>

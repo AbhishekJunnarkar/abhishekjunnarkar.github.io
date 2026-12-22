@@ -33,7 +33,7 @@ climax: >-
 <p>Fast-forward to today’s AI-driven engineering world, where the difference between a <em>good</em> developer and an <em>exceptional</em> one comes down to how quickly they can <strong>absorb, apply, and operationalise fundamental learnings</strong>.</p>
 <p>As someone who has spent years leading high-performing technology teams and architecting large-scale systems, I can tell you with certainty:</p>
 <blockquote><strong><em>Mastery begins with fundamentals — and thinking creatively.</em></strong></blockquote>
-<p>That’s exactly what this cheatsheet is designed for. It distills Python’s most essential building blocks into a format I can <strong>internalize in minutes</strong> — giving myself the velocity, clarity, and confidence to:</p>
+<p>That’s exactly what this cheatsheet is designed for. It distills Python’s most essential building blocks into a format I can <strong>internalise in minutes</strong> — giving myself the velocity, clarity, and confidence to:</p>
 <ul><li>Solve problems faster</li><li>Automate workflows</li><li>Think in Python, not Java</li><li>And create impact immediately</li></ul>
 <blockquote>These are my Python’s most essential building blocks for my regular reference, I am going to keep it upto date as I solve more and more challenges…</blockquote>
 <figure><img src="https://cdn-images-1.medium.com/max/800/1*lmtifEi44xefyOAw6wbONQ.png" alt="" loading="lazy"></figure>

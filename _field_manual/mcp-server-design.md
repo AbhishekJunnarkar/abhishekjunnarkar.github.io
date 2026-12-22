@@ -70,7 +70,7 @@ The design problem in this review: engineers using an infrastructure-as-code pla
 
 ## Where I used it {#practice}
 
-I conceived, designed and personally built this server in my current role at J.P. Morgan. It became the firm's first MCP server released to customers in its area, and it is written in Python.
+I lead the team that designed and built this server in my current role at J.P. Morgan, and I worked hands-on in both the design and the code. It became my division's first MCP server released to customers, and it is written in Python.
 
 ### Requirements
 
