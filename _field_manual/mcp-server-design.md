@@ -1,7 +1,7 @@
 ---
 title: "An MCP server for an infrastructure-as-code platform"
 subtitle: "A design review of putting Terraform Enterprise in front of AI assistants, safely"
-description: "Requirements, scale, design and bottlenecks of a read-only MCP server that handles 120M+ requests a month, written up as a design review."
+description: "Requirements, scale, design and bottlenecks of a read-only MCP server for Terraform Enterprise, written up as a design review."
 shelf: design-reviews
 mode: practice
 updated: 2026-12-17
@@ -84,7 +84,7 @@ I conceived, designed and personally built this server in my current role at J.P
 
 ### Scale
 
-In production the server handles **more than 120 million MCP requests a month, about 4.1 million a day**, from AI-native clients. That count includes capability discovery as well as tool calls.
+The server was **piloted with about 50 engineers across 5 teams**. Request volume is a poor guide to use here, because AI clients re-read the tool list again and again. So plan capacity for all the traffic, but count endpoint hits, discovery calls and successful tool calls separately, and judge adoption by the last one.
 
 ### Design
 
@@ -126,7 +126,7 @@ The outcome that matters: engineers now diagnose failed runs, explain policy fai
 <p>Remove the ability, rather than rely on the model's judgement. Read-only tools, so there is nothing destructive to call. The engineer's own identity and entitlements on every request. Secrets redacted before output reaches the model. A full audit trail. Rate limits and circuit breakers so even a looping agent can't overload the platform.</p>
 </div></details>
 
-<details class="fm-q"><summary>How does it handle millions of requests a day?</summary><div>
+<details class="fm-q"><summary>How does it handle heavy traffic from AI clients?</summary><div>
 <p>By scaling out rather than up. The server runs as containers on ECS Fargate behind load balancers, active-active in two regions, so capacity grows by adding tasks. Rate limiting keeps the load on the platform itself within agreed bounds, whatever the clients do.</p>
 </div></details>
 
