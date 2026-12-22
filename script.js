@@ -16,7 +16,9 @@ function renderArticles(items) {
   const container = document.getElementById("articles");
   if (!container) return;
   container.innerHTML = "";
-  items.slice(0, 3).forEach(item => {
+  // Stories already teased in the hero panel are left out, so nothing shows twice
+  const teased = new Set(Array.from(document.querySelectorAll(".hk"), a => a.pathname));
+  items.filter(item => !teased.has(item.url)).slice(0, 6).forEach(item => {
     const a = document.createElement("a");
     a.className = "article-card";
     a.href = item.url;
@@ -30,11 +32,15 @@ function renderArticles(items) {
     title.className = "article-title";
     title.textContent = item.title;
 
+    const sub = document.createElement("div");
+    sub.className = "article-sub";
+    sub.textContent = item.subtitle;
+
     const meta = document.createElement("div");
     meta.className = "article-link";
     meta.textContent = item.date + " · " + item.minutes + " min read →";
 
-    a.append(kicker, title, meta);
+    a.append(kicker, title, sub, meta);
     container.appendChild(a);
   });
 }
@@ -124,4 +130,38 @@ fetch("stories/latest.json")
   });
   dialog.querySelector(".diagram-close").addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
+})();
+
+// Hero story hooks: rotate every 8 seconds, with dots and a pause button.
+// Pauses under the pointer or keyboard focus; never auto-rotates for reduced motion.
+(function () {
+  const panel = document.querySelector(".hooks");
+  if (!panel) return;
+  const hooks = Array.from(panel.querySelectorAll(".hk"));
+  const dots = Array.from(panel.querySelectorAll(".hk-dot"));
+  const pause = panel.querySelector(".hk-pause");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let current = 0;
+  let paused = false;
+
+  function show(i) {
+    current = (i + hooks.length) % hooks.length;
+    hooks.forEach((h, n) => h.classList.toggle("is-on", n === current));
+    dots.forEach((d, n) => n === current ? d.setAttribute("aria-current", "true") : d.removeAttribute("aria-current"));
+  }
+  function setPaused(value) {
+    paused = value;
+    pause.classList.toggle("is-paused", paused);
+    pause.setAttribute("aria-label", paused ? "Play the stories" : "Pause the stories");
+  }
+
+  dots.forEach((d, n) => d.addEventListener("click", () => { show(n); setPaused(true); }));
+  pause.addEventListener("click", () => setPaused(!paused));
+  const sync = () => { pause.hidden = reduced.matches; };
+  reduced.addEventListener("change", sync);
+  sync();
+  setInterval(() => {
+    if (paused || reduced.matches || document.hidden || panel.matches(":hover") || panel.querySelector(":focus-visible")) return;
+    show(current + 1);
+  }, 8000);
 })();
