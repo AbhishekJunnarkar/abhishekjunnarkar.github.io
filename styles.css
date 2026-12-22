@@ -248,6 +248,65 @@ main{position:relative;z-index:1}
 @media (max-width:640px){.work-cards .card,.work-cards .card:first-child{grid-template-columns:minmax(0,1fr);gap:20px;padding:22px}
   .card-diagram{max-width:340px;margin:0 auto}}
 
+/* Learning on both sides of Selected Work: certifications left, IIT programmes right.
+   Below 1400px the two lists sit side by side above the cards; on phones they stack. */
+#work h2{margin-bottom:14px}
+.work-intro{max-width:760px;margin-bottom:34px;font-size:17px;line-height:1.6;color:var(--muted2)}
+.work-flow{--gap:44px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap) 20px}
+.work-flow .work-cards{grid-column:1/-1}
+.learn{position:relative;padding:22px;border-radius:24px;background:var(--glass);border:1px solid var(--glass-border);
+  box-shadow:0 0 0 1px rgba(120,145,180,.12)}
+.learn h3{margin-bottom:14px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.learn ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;list-style:none;margin:0;padding:0}
+.learn li{position:relative;padding:11px 13px;border:1px solid #B4C2D6;border-radius:12px;background:#fff}
+.learn li b{display:block;margin:3px 0;font-size:13.5px;font-weight:550;line-height:1.35;color:var(--ink)}
+.learn li span{display:block;font-size:11.5px;line-height:1.4;color:var(--muted2)}
+.learn-iit li{background:#DCE8F6;border-color:#A9C2E0}
+.learn em{font-style:normal;white-space:nowrap;font-weight:600;color:var(--ink)}
+.learn .learn-degree{background:transparent;border-style:dashed}
+/* Arrow from each list down into the work */
+.learn::before{content:"";position:absolute;left:50%;top:100%;width:2px;height:calc(var(--gap) - 12px);margin-left:-1px;
+  background:repeating-linear-gradient(180deg,var(--accent) 0 6px,transparent 6px 11px)}
+.learn::after{content:"";position:absolute;left:50%;top:calc(100% + var(--gap) - 13px);margin-left:-5px;
+  border:5px solid transparent;border-top:8px solid var(--accent);border-bottom:0}
+@media (max-width:640px){
+  .work-flow{--gap:20px;grid-template-columns:minmax(0,1fr)}
+  .learn{padding:18px}
+  .learn-iit ul{grid-template-columns:minmax(0,1fr)}
+  .learn-certs::before,.learn-certs::after{display:none}
+  .learn-iit{margin-bottom:24px}
+  .learn-iit::before{height:32px}
+  .learn-iit::after{top:calc(100% + 31px)}
+}
+@media (min-width:1400px){
+  #work{max-width:1640px;padding-left:24px;padding-right:24px}
+  .work-flow{grid-template-columns:184px minmax(0,1fr) 184px;gap:0 34px}
+  .work-flow .work-cards{grid-column:2;grid-row:1}
+  .learn-certs{grid-column:1;grid-row:1}
+  .learn-iit{grid-column:3;grid-row:1}
+  .learn{padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+  .learn-in{position:sticky;top:20px}
+  .learn ul{grid-template-columns:minmax(0,1fr)}
+  /* The line that carries learning alongside the work, full height */
+  .learn::before{left:auto;top:0;right:-18px;width:2px;height:100%;margin:0;background:#A9C2E0}
+  .learn-iit::before{right:auto;left:-18px}
+  .learn::after{display:none}
+  /* Each item feeds that line */
+  .learn li::before{content:"";position:absolute;top:50%;left:100%;width:12px;height:2px;margin-top:-1px;background:var(--accent)}
+  .learn li::after{content:"";position:absolute;top:50%;left:calc(100% + 9px);margin-top:-5px;
+    border:5px solid transparent;border-left:8px solid var(--accent);border-right:0}
+  .learn-iit li::before{left:auto;right:100%}
+  .learn-iit li::after{left:auto;right:calc(100% + 9px);border:5px solid transparent;border-right:8px solid var(--accent);border-left:0}
+}
+@media (min-width:1400px) and (max-width:1599px){
+  .work-cards .card{grid-template-columns:minmax(0,1fr) 226px;gap:16px;padding:20px}
+  .work-cards .card p{font-size:14px}
+  .work-cards .card:first-child p{font-size:16px}
+}
+@media (min-width:1600px){.work-flow{grid-template-columns:220px minmax(0,1fr) 220px;gap:0 40px}
+  .learn::before{right:-21px}.learn-iit::before{left:-21px}
+  .learn li::before{width:15px}.learn-certs li::after{left:calc(100% + 12px)}.learn-iit li::after{right:calc(100% + 12px)}}
+
 .timeline{position:relative;margin-left:8px;padding-left:28px;border-left:1.5px solid var(--line)}
 .timeline-item{position:relative;margin-bottom:24px}
 .timeline-dot{position:absolute;left:-35px;top:30px;width:12px;height:12px;border-radius:50%;background:var(--cta);
@@ -275,11 +334,6 @@ main{position:relative;z-index:1}
 .skill-tags{display:flex;flex-wrap:wrap;gap:8px}
 .skill-tags span{font-size:13px;padding:6px 12px;border-radius:999px;background:#fff;color:#1B2A44;box-shadow:0 0 0 1px rgba(120,145,180,.2)}
 
-.certs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
-.cert-card{padding:22px;border-radius:20px;background:var(--glass);border:1px solid var(--glass-border)}
-.cert-issuer{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
-.cert-name{font-size:15px;font-weight:500;color:var(--ink);margin-bottom:6px;line-height:1.4}
-.cert-year{font-size:12.5px;color:var(--muted)}
 
 .thinking-intro{max-width:760px;color:var(--muted2);margin-bottom:28px}
 .articles-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
