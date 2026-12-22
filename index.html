@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261221a">
+<link rel="stylesheet" href="styles.css?v=20261222a">
 <link rel="stylesheet" href="assets/listen.css?v=20261221a">
 <link rel="alternate" type="application/atom+xml" title="Stories by Abhishek Junnarkar" href="/feed.xml">
 <script>
@@ -100,51 +100,105 @@
 <main id="top">
 <section id="work" class="section">
     <h2>Selected Work</h2>
-    <div class="cards">
+    <div class="cards work-cards">
         <div class="card">
-            <div class="card-tag">Agentic AI · MCP</div>
-            <h3>Enterprise MCP Server</h3>
-            <p>Led the design and build, hands-on, of my division's first customer-released Model Context Protocol server: 24 read-only tools and 32 prompts over Terraform Enterprise for GitHub Copilot, Claude, IntelliJ and VS Code. Piloted with about 50 engineers across 5 teams, active-active across two AWS regions.</p>
+            <div class="card-text">
+                <div class="card-tag">Agentic AI · MCP</div>
+                <h3>Enterprise MCP Server</h3>
+                <p>Led the design and build, hands-on, of my division's first customer-released Model Context Protocol server: 24 read-only tools and 32 prompts over Terraform Enterprise for GitHub Copilot, Claude, IntelliJ and VS Code. Piloted with about 50 engineers across 5 teams, active-active across two AWS regions.</p>
+            </div>
+            <button class="card-diagram" type="button" aria-haspopup="dialog" aria-label="Enlarge diagram: Enterprise MCP Server" data-note="GitHub Copilot, Claude, IntelliJ and VS Code connect to one MCP server with 24 read-only tools and 32 prompts, which reads from Terraform Enterprise.">
+                <svg viewBox="0 0 300 244" aria-hidden="true"><rect class="d-w" x="1" y="1" width="144" height="32" rx="9"/><text class="d-t" x="73" y="21.5">GitHub Copilot</text><rect class="d-w" x="155" y="1" width="144" height="32" rx="9"/><text class="d-t" x="227" y="21.5">Claude</text><rect class="d-w" x="1" y="41" width="144" height="32" rx="9"/><text class="d-t" x="73" y="61.5">IntelliJ</text><rect class="d-w" x="155" y="41" width="144" height="32" rx="9"/><text class="d-t" x="227" y="61.5">VS Code</text><path class="d-a" d="M150 73V99"/><path class="d-h" d="M150 103l-4 -6L154 97z"/><rect class="d-m" x="30" y="104" width="240" height="58" rx="9"/><text class="d-t d-on" x="150" y="130">MCP Server</text><text class="d-u d-on" x="150" y="146">24 read-only tools · 32 prompts</text><path class="d-a" d="M150 162V188"/><path class="d-h" d="M150 192l-4 -6L154 186z"/><rect class="d-s" x="50" y="193" width="200" height="42" rx="9"/><text class="d-t" x="150" y="218.5">Terraform Enterprise</text></svg>
+                <span class="card-zoom" aria-hidden="true">Enlarge</span>
+            </button>
         </div>
         <div class="card">
-            <div class="card-tag">AI Governance</div>
-            <h3>Guardrails at Platform Scale</h3>
-            <p>Entitlement-scoped sign-in, read-only agent permissions, secret redaction, full audit trail, rate limiting and circuit breakers, protecting a platform that runs 80,000–100,000 Terraform runs a day.</p>
+            <div class="card-text">
+                <div class="card-tag">AI Governance</div>
+                <h3>Guardrails at Platform Scale</h3>
+                <p>Entitlement-scoped sign-in, read-only agent permissions, secret redaction, full audit trail, rate limiting and circuit breakers, protecting a platform that runs 80,000–100,000 Terraform runs a day.</p>
+            </div>
+            <button class="card-diagram" type="button" aria-haspopup="dialog" aria-label="Enlarge diagram: Guardrails at Platform Scale" data-note="Every agent request passes six guardrails before it reaches the Terraform platform: scoped sign-in, read-only access, secret redaction, rate limits, audit trail and circuit breakers.">
+                <svg viewBox="0 0 240 250" aria-hidden="true"><rect class="d-w" x="65" y="1" width="110" height="32" rx="9"/><text class="d-t" x="120" y="21.5">AI Agent</text><path class="d-a" d="M120 33V51"/><path class="d-h" d="M120 55l-4 -6L124 49z"/><rect class="d-g" x="1" y="56" width="238" height="124" rx="12"/><rect class="d-s" x="10" y="65" width="107" height="32" rx="9"/><text class="d-t" x="63.5" y="85.5">Sign-in</text><rect class="d-s" x="123" y="65" width="107" height="32" rx="9"/><text class="d-t" x="176.5" y="85.5">Read-only</text><rect class="d-s" x="10" y="102" width="107" height="32" rx="9"/><text class="d-t" x="63.5" y="122.5">Redaction</text><rect class="d-s" x="123" y="102" width="107" height="32" rx="9"/><text class="d-t" x="176.5" y="122.5">Rate limits</text><rect class="d-s" x="10" y="139" width="107" height="32" rx="9"/><text class="d-t" x="63.5" y="159.5">Audit trail</text><rect class="d-s" x="123" y="139" width="107" height="32" rx="9"/><text class="d-t" x="176.5" y="159.5">Breakers</text><path class="d-a" d="M120 180V198"/><path class="d-h" d="M120 202l-4 -6L124 196z"/><rect class="d-m" x="16" y="203" width="208" height="46" rx="9"/><text class="d-t d-on" x="120" y="223">Terraform Platform</text><text class="d-u d-on" x="120" y="239">80,000–100,000 runs a day</text></svg>
+                <span class="card-zoom" aria-hidden="true">Enlarge</span>
+            </button>
         </div>
         <div class="card">
-            <div class="card-tag">AI-First Engineering</div>
-            <h3>AI Code Review &amp; Evals</h3>
-            <p>A Claude Code plugin that reviews agentic and MCP projects against a rule catalogue: a deterministic scanner finds candidates, the model confirms them, and fixes apply only after human approval. LLM evals at 16/16 trigger accuracy.</p>
+            <div class="card-text">
+                <div class="card-tag">AI-First Engineering</div>
+                <h3>AI Code Review &amp; Evals</h3>
+                <p>A Claude Code plugin that reviews agentic and MCP projects against a rule catalogue: a deterministic scanner finds candidates, the model confirms them, and fixes apply only after human approval. LLM evals at 16/16 trigger accuracy.</p>
+            </div>
+            <button class="card-diagram" type="button" aria-haspopup="dialog" aria-label="Enlarge diagram: AI Code Review &amp; Evals" data-note="A code review in four steps: a rule scanner finds candidates, the model confirms them, a human approves, then the fix is applied.">
+                <svg viewBox="0 0 240 240" aria-hidden="true"><rect class="d-s" x="1" y="1" width="238" height="42" rx="9"/><text class="d-t d-l" x="15" y="26.5">Scan</text><text class="d-u d-r" x="225" y="26">Rule catalogue</text><path class="d-a" d="M120 43V62"/><path class="d-h" d="M120 66l-4 -6L124 60z"/><rect class="d-s" x="1" y="67" width="238" height="42" rx="9"/><text class="d-t d-l" x="15" y="92.5">Confirm</text><text class="d-u d-r" x="225" y="92">Model</text><path class="d-a" d="M120 109V128"/><path class="d-h" d="M120 132l-4 -6L124 126z"/><rect class="d-m" x="1" y="133" width="238" height="42" rx="9"/><text class="d-t d-on d-l" x="15" y="158.5">Approve</text><text class="d-u d-on d-r" x="225" y="158">Human decision</text><path class="d-a" d="M120 175V194"/><path class="d-h" d="M120 198l-4 -6L124 192z"/><rect class="d-s" x="1" y="197" width="238" height="42" rx="9"/><text class="d-t d-l" x="15" y="222.5">Fix</text><text class="d-u d-r" x="225" y="222">Code</text></svg>
+                <span class="card-zoom" aria-hidden="true">Enlarge</span>
+            </button>
         </div>
         <div class="card">
-            <div class="card-tag">Cloud Modernisation</div>
-            <h3>Self-Service Migration Platform</h3>
-            <p>An AWS DMS platform for heterogeneous database migration with full-load and CDC patterns in Terraform and Step Functions orchestration. Application teams use it to move to RDS, Aurora and S3 with zero downtime.</p>
+            <div class="card-text">
+                <div class="card-tag">Cloud Modernisation</div>
+                <h3>Self-Service Migration Platform</h3>
+                <p>An AWS DMS platform for heterogeneous database migration with full-load and CDC patterns in Terraform and Step Functions orchestration. Application teams use it to move to RDS, Aurora and S3 with zero downtime.</p>
+            </div>
+            <button class="card-diagram" type="button" aria-haspopup="dialog" aria-label="Enlarge diagram: Self-Service Migration Platform" data-note="Source databases move through AWS DMS, orchestrated by Step Functions, into RDS, Aurora and S3.">
+                <svg viewBox="0 0 240 240" aria-hidden="true"><rect class="d-w" x="1" y="1" width="118" height="40" rx="9"/><text class="d-t" x="60" y="25.5">Source DBs</text><path class="d-a" d="M60 41V71"/><path class="d-h" d="M60 75l-4 -6L64 69z"/><rect class="d-m" x="1" y="76" width="118" height="56" rx="9"/><text class="d-t d-on" x="60" y="101">AWS DMS</text><text class="d-u d-on" x="60" y="117">Full load + CDC</text><rect class="d-s" x="143" y="76" width="96" height="56" rx="9"/><text class="d-t" x="191" y="101">Step</text><text class="d-t" x="191" y="117">Functions</text><path class="d-a" d="M143 104H124"/><path class="d-h" d="M120 104l6 -4L126 108z"/><path class="d-a" d="M60 132V160M36 160H204"/><path class="d-a" d="M36 160V189"/><path class="d-h" d="M36 193l-4 -6L40 187z"/><path class="d-a" d="M120 160V189"/><path class="d-h" d="M120 193l-4 -6L124 187z"/><path class="d-a" d="M204 160V189"/><path class="d-h" d="M204 193l-4 -6L208 187z"/><rect class="d-s" x="1" y="194" width="70" height="40" rx="9"/><text class="d-t" x="36" y="218.5">RDS</text><rect class="d-s" x="85" y="194" width="70" height="40" rx="9"/><text class="d-t" x="120" y="218.5">Aurora</text><rect class="d-s" x="169" y="194" width="70" height="40" rx="9"/><text class="d-t" x="204" y="218.5">S3</text></svg>
+                <span class="card-zoom" aria-hidden="true">Enlarge</span>
+            </button>
         </div>
         <div class="card">
-            <div class="card-tag">Platform Engineering</div>
-            <h3>Internal Developer Platform</h3>
-            <p>Moved delivery from programme-led projects to a self-service Internal Developer Platform with Terraform golden paths, cutting provisioning time by 85%.</p>
+            <div class="card-text">
+                <div class="card-tag">Platform Engineering</div>
+                <h3>Internal Developer Platform</h3>
+                <p>Moved delivery from programme-led projects to a self-service Internal Developer Platform with Terraform golden paths, cutting provisioning time by 85%.</p>
+            </div>
+            <button class="card-diagram" type="button" aria-haspopup="dialog" aria-label="Enlarge diagram: Internal Developer Platform" data-note="A developer takes a self-service golden path, built in Terraform, to a ready environment, with provisioning time cut by 85%.">
+                <svg viewBox="0 0 240 240" aria-hidden="true"><rect class="d-w" x="1" y="1" width="126" height="38" rx="9"/><text class="d-t" x="64" y="24.5">Developer</text><path class="d-a" d="M64 39V65"/><path class="d-h" d="M64 69l-4 -6L68 63z"/><rect class="d-m" x="1" y="70" width="126" height="50" rx="9"/><text class="d-t d-on" x="64" y="92">Golden Path</text><text class="d-u d-on" x="64" y="108">Self-service</text><rect class="d-s" x="151" y="70" width="88" height="50" rx="9"/><text class="d-t" x="195" y="99.5">Terraform</text><path class="d-a" d="M151 95H132"/><path class="d-h" d="M128 95l6 -4L134 99z"/><path class="d-a" d="M64 120V146"/><path class="d-h" d="M64 150l-4 -6L68 144z"/><rect class="d-s" x="1" y="151" width="126" height="38" rx="9"/><text class="d-t" x="64" y="174.5">Environment</text><rect class="d-g" x="1" y="205" width="238" height="34" rx="17"/><text class="d-t" x="120" y="226.5">85% less provisioning time</text></svg>
+                <span class="card-zoom" aria-hidden="true">Enlarge</span>
+            </button>
         </div>
         <div class="card">
-            <div class="card-tag">Client work</div>
-            <h3>Bank and Insurance Clients</h3>
-            <p>Ten years at Cognizant and Zensar delivering for clients including KBC, XL Catlin and Sanlam. I presented solutions and demos to client architects and product owners, and helped win work through proposals, estimates, proofs of concept and extensions.</p>
+            <div class="card-text">
+                <div class="card-tag">Client work</div>
+                <h3>Bank and Insurance Clients</h3>
+                <p>Ten years at Cognizant and Zensar delivering for clients including KBC, XL Catlin and Sanlam. I presented solutions and demos to client architects and product owners, and helped win work through proposals, estimates, proofs of concept and extensions.</p>
+            </div>
+            <button class="card-diagram" type="button" aria-haspopup="dialog" aria-label="Enlarge diagram: Bank and Insurance Clients" data-note="For clients including KBC, XL Catlin and Sanlam, work moved from proposal to demo, proof of concept and extension.">
+                <svg viewBox="0 0 240 240" aria-hidden="true"><rect class="d-w" x="1" y="1" width="60" height="32" rx="9"/><text class="d-t" x="31" y="21.5">KBC</text><rect class="d-w" x="71" y="1" width="90" height="32" rx="9"/><text class="d-t" x="116" y="21.5">XL Catlin</text><rect class="d-w" x="171" y="1" width="68" height="32" rx="9"/><text class="d-t" x="205" y="21.5">Sanlam</text><path class="d-a" d="M120 33V51"/><path class="d-h" d="M120 55l-4 -6L124 49z"/><rect class="d-s" x="30" y="56" width="180" height="32" rx="9"/><text class="d-t" x="120" y="76.5">Proposal</text><path class="d-a" d="M120 88V102"/><path class="d-h" d="M120 106l-4 -6L124 100z"/><rect class="d-s" x="30" y="107" width="180" height="32" rx="9"/><text class="d-t" x="120" y="127.5">Demo</text><path class="d-a" d="M120 139V153"/><path class="d-h" d="M120 157l-4 -6L124 151z"/><rect class="d-s" x="30" y="158" width="180" height="32" rx="9"/><text class="d-t" x="120" y="178.5">Proof of Concept</text><path class="d-a" d="M120 190V202"/><path class="d-h" d="M120 206l-4 -6L124 200z"/><rect class="d-s" x="30" y="207" width="180" height="32" rx="9"/><text class="d-t" x="120" y="227.5">Extension</text></svg>
+                <span class="card-zoom" aria-hidden="true">Enlarge</span>
+            </button>
         </div>
         <div class="card">
-            <div class="card-tag">Personal project</div>
-            <h3>Compliance-First Agentic AI Stack</h3>
-            <p>A six-layer reference architecture for agentic and RAG systems: consent gate, layered guardrails, PII redaction with Presidio, tracing with Langfuse, audit logging in ChromaDB and evaluation with TruLens. <a href="https://github.com/mlmarketplace" target="_blank">github.com/mlmarketplace</a></p>
+            <div class="card-text">
+                <div class="card-tag">Personal project</div>
+                <h3>Compliance-First Agentic AI Stack</h3>
+                <p>A six-layer reference architecture for agentic and RAG systems: consent gate, layered guardrails, PII redaction with Presidio, tracing with Langfuse, audit logging in ChromaDB and evaluation with TruLens. <a href="https://github.com/mlmarketplace" target="_blank">github.com/mlmarketplace</a></p>
+            </div>
+            <button class="card-diagram" type="button" aria-haspopup="dialog" aria-label="Enlarge diagram: Compliance-First Agentic AI Stack" data-note="Six layers: consent gate, guardrails, PII redaction with Presidio, tracing with Langfuse, audit log in ChromaDB and evaluation with TruLens.">
+                <svg viewBox="0 0 240 238" aria-hidden="true"><rect class="d-s" x="1" y="1" width="238" height="34" rx="9"/><text class="d-t d-l" x="15" y="22.5">Consent Gate</text><rect class="d-s" x="1" y="41" width="238" height="34" rx="9"/><text class="d-t d-l" x="15" y="62.5">Guardrails</text><rect class="d-s" x="1" y="81" width="238" height="34" rx="9"/><text class="d-t d-l" x="15" y="102.5">PII Redaction</text><text class="d-u d-r" x="225" y="102">Presidio</text><rect class="d-s" x="1" y="121" width="238" height="34" rx="9"/><text class="d-t d-l" x="15" y="142.5">Tracing</text><text class="d-u d-r" x="225" y="142">Langfuse</text><rect class="d-s" x="1" y="161" width="238" height="34" rx="9"/><text class="d-t d-l" x="15" y="182.5">Audit Log</text><text class="d-u d-r" x="225" y="182">ChromaDB</text><rect class="d-s" x="1" y="201" width="238" height="34" rx="9"/><text class="d-t d-l" x="15" y="222.5">Evaluation</text><text class="d-u d-r" x="225" y="222">TruLens</text></svg>
+                <span class="card-zoom" aria-hidden="true">Enlarge</span>
+            </button>
         </div>
         <div class="card">
-            <div class="card-tag">Personal project</div>
-            <h3>Policy Assistant with RAG</h3>
-            <p>Answers only from HR policy documents and declines when the answer is missing. Built with LangChain, OpenAI embeddings and a FAISS vector index. <a href="https://github.com/mlmarketplace" target="_blank">github.com/mlmarketplace</a></p>
+            <div class="card-text">
+                <div class="card-tag">Personal project</div>
+                <h3>Policy Assistant with RAG</h3>
+                <p>Answers only from HR policy documents and declines when the answer is missing. Built with LangChain, OpenAI embeddings and a FAISS vector index. <a href="https://github.com/mlmarketplace" target="_blank">github.com/mlmarketplace</a></p>
+            </div>
+            <button class="card-diagram" type="button" aria-haspopup="dialog" aria-label="Enlarge diagram: Policy Assistant with RAG" data-note="A question searches the HR policies through a FAISS index. If the answer is there the assistant answers, and if it is missing it declines.">
+                <svg viewBox="0 0 240 226" aria-hidden="true"><rect class="d-w" x="1" y="1" width="118" height="38" rx="9"/><text class="d-t" x="60" y="24.5">Question</text><path class="d-a" d="M60 39V65"/><path class="d-h" d="M60 69l-4 -6L64 63z"/><rect class="d-m" x="1" y="70" width="118" height="50" rx="9"/><text class="d-t d-on" x="60" y="92">Search</text><text class="d-u d-on" x="60" y="108">FAISS index</text><rect class="d-s" x="143" y="70" width="96" height="50" rx="9"/><text class="d-t" x="191" y="92">HR</text><text class="d-t" x="191" y="108">Policies</text><path class="d-a" d="M143 95H124"/><path class="d-h" d="M120 95l6 -4L126 99z"/><path class="d-a" d="M60 120V140M54 140H186"/><path class="d-a" d="M54 140V180"/><path class="d-h" d="M54 184l-4 -6L58 178z"/><path class="d-a" d="M186 140V180"/><path class="d-h" d="M186 184l-4 -6L190 178z"/><text class="d-u d-l" x="62" y="162">Found</text><text class="d-u d-r" x="178" y="162">Missing</text><rect class="d-s" x="1" y="185" width="106" height="40" rx="9"/><text class="d-t" x="54" y="209.5">Answer</text><rect class="d-w" x="133" y="185" width="106" height="40" rx="9"/><text class="d-t" x="186" y="209.5">Decline</text></svg>
+                <span class="card-zoom" aria-hidden="true">Enlarge</span>
+            </button>
         </div>
         <div class="card">
-            <div class="card-tag">Personal project</div>
-            <h3>Agent Patterns in Python</h3>
-            <p>A planning agent that reflects and retries, and a three-agent researcher, writer and editor pipeline. <a href="https://github.com/mlmarketplace" target="_blank">github.com/mlmarketplace</a></p>
+            <div class="card-text">
+                <div class="card-tag">Personal project</div>
+                <h3>Agent Patterns in Python</h3>
+                <p>A planning agent that reflects and retries, and a three-agent researcher, writer and editor pipeline. <a href="https://github.com/mlmarketplace" target="_blank">github.com/mlmarketplace</a></p>
+            </div>
+            <button class="card-diagram" type="button" aria-haspopup="dialog" aria-label="Enlarge diagram: Agent Patterns in Python" data-note="Two patterns. A planning agent plans, acts, reflects and retries. A pipeline passes work from researcher to writer to editor.">
+                <svg viewBox="0 0 240 216" aria-hidden="true"><text class="d-u d-l" x="1" y="12">Planning agent</text><rect class="d-m" x="1" y="22" width="64" height="40" rx="9"/><text class="d-t d-on" x="33" y="46.5">Plan</text><path class="d-a" d="M65 42H83"/><path class="d-h" d="M87 42l-6 -4L81 46z"/><rect class="d-s" x="88" y="22" width="64" height="40" rx="9"/><text class="d-t" x="120" y="46.5">Act</text><path class="d-a" d="M152 42H170"/><path class="d-h" d="M174 42l-6 -4L168 46z"/><rect class="d-s" x="175" y="22" width="64" height="40" rx="9"/><text class="d-t" x="207" y="46.5">Reflect</text><path class="d-a" d="M207 62V88H33V68"/><path class="d-h" d="M33 63l-4 6L37 69z"/><text class="d-u" x="120" y="104">Retry</text><text class="d-u d-l" x="1" y="146">Three-agent pipeline</text><rect class="d-s" x="1" y="156" width="78" height="40" rx="9"/><text class="d-t" x="40" y="180.5">Research</text><path class="d-a" d="M79 176H95"/><path class="d-h" d="M99 176l-6 -4L93 180z"/><rect class="d-s" x="100" y="156" width="58" height="40" rx="9"/><text class="d-t" x="129" y="180.5">Write</text><path class="d-a" d="M158 176H174"/><path class="d-h" d="M178 176l-6 -4L172 180z"/><rect class="d-s" x="179" y="156" width="60" height="40" rx="9"/><text class="d-t" x="209" y="180.5">Edit</text></svg>
+                <span class="card-zoom" aria-hidden="true">Enlarge</span>
+            </button>
         </div>
     </div>
 </section>
@@ -589,11 +643,20 @@
 
 </main>
 
+<dialog class="diagram-dialog" id="diagram-dialog" aria-labelledby="diagram-title">
+  <div class="diagram-head">
+    <h2 id="diagram-title"></h2>
+    <button type="button" class="diagram-close" aria-label="Close diagram">×</button>
+  </div>
+  <div class="diagram-body"></div>
+  <p class="diagram-note"></p>
+</dialog>
+
 <footer>
   <p>© 2026 Abhishek Junnarkar · Enterprise AI Architect · <a href="mcp/">MCP</a> · <a href="live/">Live</a><span data-count-wrap hidden> · <span data-count="site">0</span> page views since <span data-count="since">launch</span></span></p>
 </footer>
 
-<script src="script.js?v=20261217c"></script>
+<script src="script.js?v=20261222a"></script>
 <script src="assets/visits.js" defer></script>
 <script src="assets/listen.js?v=20261221a" defer></script>
 <script>

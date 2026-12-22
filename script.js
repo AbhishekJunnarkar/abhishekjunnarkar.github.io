@@ -105,3 +105,23 @@ fetch("stories/latest.json")
   window.addEventListener("resize", update);
   update();
 })();
+
+// Selected Work: open a card's diagram at a larger size
+(function () {
+  const dialog = document.getElementById("diagram-dialog");
+  if (!dialog || !dialog.showModal) return;
+  const title = dialog.querySelector("#diagram-title");
+  const body = dialog.querySelector(".diagram-body");
+  const note = dialog.querySelector(".diagram-note");
+
+  document.querySelectorAll(".card-diagram").forEach(btn => {
+    btn.addEventListener("click", () => {
+      title.textContent = btn.closest(".card").querySelector("h3").textContent;
+      note.textContent = btn.dataset.note;
+      body.replaceChildren(btn.querySelector("svg").cloneNode(true));
+      dialog.showModal();
+    });
+  });
+  dialog.querySelector(".diagram-close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
+})();
