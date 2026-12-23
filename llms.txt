@@ -12,6 +12,7 @@ This site has a portfolio page and a stories section. Each story page is plain H
 
 - [Portfolio]({{ site.url }}/): selected work, experience, skills and CV
 - [Stories]({{ site.url }}/stories/): all stories, filterable by series and tag
+- [Catalogue]({{ site.url }}/catalogue/): every story and field note, arranged by subject
 - [The Architect's Field Manual]({{ site.url }}/field-manual/): field notes on architecture patterns, each with the concept, where I used it, trade-offs and design-review questions
 - [Speaking]({{ site.url }}/speaking/): talks and hands-on labs on agentic AI, MCP, RAG and AI adoption, topics, 2026 sessions and how to invite me
 - [MCP server]({{ site.url }}/mcp/): connect this site to an AI assistant over the Model Context Protocol
