@@ -5,7 +5,7 @@
 # To plan another idea, copy this file and startup/novainterview.html.
 idea: nova-interview
 updated: 2026-12-23
-intro: The plan for NovaInterview, from the problem to a running product. Every section below is a placeholder until it is written, and each one lists the questions it has to answer.
+intro: The plan for NovaInterview, from the problem to a running product. Sections marked “To write” are placeholders that list the questions they have to answer.
 statuses:
   - { id: placeholder, name: To write }
   - { id: drafting, name: Drafting }
@@ -17,8 +17,24 @@ parts:
     sections:
       - id: problem
         name: Problem statement
-        status: placeholder
+        status: drafting
         summary: One candidate's story, then the problem in a single paragraph.
+        body: |
+          **Meet Kiran: well prepared, but never sure.** Kiran is an illustrative candidate, not a real person.
+
+          Kiran is an experienced architect with a full-time job, applying for AI solution architect roles. Preparation gets two hours each morning and a few spare moments in the day. It is spread across video courses, interview sites and books, which cost ₹5,000 to ₹10,000 in the past year.
+
+          Then an architect interview turned to Python. Kiran couldn't answer, some system design answers were wrong too, and the process stopped there.
+
+          All that study was done alone. Nobody had heard Kiran explain a design aloud or pointed out the Python gap. Before an interview, "ready" is only a gut feeling.
+
+          **The problem:** experienced engineers moving into AI architect roles study alone, from many sources, with no one to test them. They find their gaps in the real interview, when it is too late to fix them.
+
+          **In scope:** realistic practice for architect interviews. Each mock ends with a detailed summary of the candidate's weaknesses, quoting their own answers, and what to fix first.
+
+          **Not in scope:** new courses, job placement, or any promise of an offer.
+
+          This is one candidate's story, not proof. Section 8 tests it with more people.
         questions:
           - Who is the candidate, and what does a week of preparation look like today?
           - Where does practice break down, and what does that cost them?
