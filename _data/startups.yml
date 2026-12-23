@@ -10,7 +10,7 @@
 # stack:  which /stack/ matrix to start the MVP from (app | frontend | database | model)
 # The interest form posts to the Worker (worker/src/startup.js), which checks
 # idea ids against /startup/ideas.json, so a new idea needs no Worker redeploy.
-updated: 2026-12-21
+updated: 2026-12-23
 studio: Arnova Innovations LLP
 ranges:
   a: "under $1k a month"
@@ -1049,8 +1049,9 @@ ideas:
     moat: Practitioner faculty and GCC hiring links.
   - id: nova-interview
     name: NovaInterview
+    plan: /startup/novainterview/
     cluster: learn
-    status: idea
+    status: exploring
     pitch: Mock technical and system-design interviews with AI and human reviewers.
     pattern: Platforms that help people prepare for technical interviews.
     india_twist: Large Indian candidate pools compete for product and GCC roles.

@@ -49,6 +49,7 @@
     text('#su-d-proof', i.pattern + (band ? ' Top public examples earn ' + band + '.' : ''));
     text('#su-d-proofcat', i.proof ? i.proof.category : '');
     text('#su-d-twist', i.india_twist); text('#su-d-moat', i.moat);
+    var pl = $('#su-d-plan'); pl.hidden = !i.plan; if (i.plan) $('a', pl).href = i.plan;
     var ol = $('#su-d-mvp'); ol.textContent = '';
     (i.mvp || []).forEach(function (m) { var li = document.createElement('li'); li.textContent = m; ol.appendChild(li); });
     var sk = $('#su-d-stack'); sk.href = '/stack/#' + (i.stack || 'app');
