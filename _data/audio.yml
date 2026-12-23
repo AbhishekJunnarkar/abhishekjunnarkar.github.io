@@ -1,0 +1,21 @@
+# Written by tools/make_audio.py. secs = length, hash = text it was made from.
+blockchain-or-database-ai-architect-agent:
+  bytes: 3335877
+  hash: bc222ccc313e
+  secs: 667
+first-agentic-example-langchain:
+  bytes: 1729779
+  hash: 9bc28bb4996f
+  secs: 346
+hugging-face-pipeline:
+  bytes: 1357561
+  hash: c1cc5dcc3c1a
+  secs: 271
+maersk-blockchain-trust:
+  bytes: 1495202
+  hash: 9d52be2df500
+  secs: 299
+multi-agent-content-workflow-crewai:
+  bytes: 1703747
+  hash: 5db1116aa23d
+  secs: 341

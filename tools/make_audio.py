@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+"""Make the MP3s behind "Listen" on the catalogue's subject view.
+
+Reads built pages, takes the same text the Listen button reads (no code,
+tables or figures) and speaks it with Kokoro, an open model (Apache 2.0) that
+runs on this machine. Nothing is sent anywhere and nothing is billed.
+
+    pip install kokoro-onnx soundfile beautifulsoup4 pyyaml     # plus ffmpeg
+    # kokoro-v1.0.int8.onnx and voices-v1.0.bin come from
+    # https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0
+    bundle exec jekyll build
+    python3 tools/make_audio.py --site _site --models ~/kokoro slug [slug ...]
+    python3 tools/make_audio.py --site _site --check      # which MP3s are out of date
+
+Writes assets/audio/<slug>.mp3 and records length, size and a text hash in
+_data/audio.yml. A piece whose text hasn't changed is skipped.
+"""
+import argparse
+import hashlib
+import pathlib
+import re
+import subprocess
+import sys
+import tempfile
+
+import yaml
+from bs4 import BeautifulSoup
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+DATA = ROOT / "_data" / "audio.yml"
+OUT = ROOT / "assets" / "audio"
+VOICE = "bf_emma"
+PARTS = (
+    ".st-head h1, .st-head .st-sub, .st-arc .st-beat, .st-curious li, "
+    ".st-prose p, .st-prose h2, .st-prose h3, .st-prose h4, .st-prose li, "
+    ".st-prose summary, .st-prose blockquote, .st-climax h2, .st-climax p"
+)
+SKIP = (
+    "form, figure, pre, table, svg, nav, .sk-fig, .vs, .ls, .ls-skip, "
+    '.st-tags, .st-meta, .fm-toc, .fm-crumbs, .sd-toc, script, style, [aria-hidden="true"]'
+)
+SAY = [("→", " to "), ("&", " and "), ("≈", "about "), ("~", "about "), ("…", "."), ("_", " ")]
+HEADER = "# Written by tools/make_audio.py. secs = length, hash = text it was made from.\n"
+
+
+def page_for(site, slug):
+    for folder in ("stories", "field-manual"):
+        page = site / folder / slug / "index.html"
+        if page.exists():
+            return page
+    sys.exit(f"No built page for {slug} in {site}")
+
+
+def paragraphs(page):
+    soup = BeautifulSoup(page.read_text(encoding="utf-8"), "html.parser")
+    for el in soup.select(SKIP):
+        el.decompose()
+    out, seen = [], []
+    for el in soup.select(PARTS):
+        if any(parent is s for parent in el.parents for s in seen):
+            continue
+        seen.append(el)
+        for br in el.find_all("br"):
+            br.replace_with(" ")
+        text = re.sub(r"\s+", " ", el.get_text()).strip()
+        if len(text) < 2 or "friend link" in text.lower():
+            continue
+        text = re.sub(r"(\d)…(\d)", r"\1 to \2", text)
+        for a, b in SAY:
+            text = text.replace(a, b)
+        text = re.sub(r"[\U0001F000-\U0001FFFF\u2600-\u27BF\uFE0F]", "", text)
+        text = re.sub(r"\s+", " ", text).strip()
+        if not re.search(r"\w", text):
+            continue
+        if not re.search(r"[.!?:;][\"'”’)]*$", text):
+            text += "."
+        out.append((el.name in ("h1", "h2", "h3", "h4", "summary"), text))
+    return out
+
+
+def digest(parts):
+    return hashlib.sha256("\n".join(t for _, t in parts).encode()).hexdigest()[:12]
+
+
+def speak(kokoro, parts, target, title):
+    import numpy as np
+    import soundfile as sf
+
+    pieces, rate = [], 24000
+    for heading, text in parts:
+        audio, rate = kokoro.create(text, voice=VOICE, speed=1.0, lang="en-gb")
+        if heading:
+            pieces.append(np.zeros(int(rate * 0.35), dtype=np.float32))
+        pieces += [audio, np.zeros(int(rate * (0.55 if heading else 0.4)), dtype=np.float32)]
+    whole = np.concatenate(pieces)
+    with tempfile.NamedTemporaryFile(suffix=".wav") as wav:
+        sf.write(wav.name, whole, rate)
+        subprocess.run(
+            ["ffmpeg", "-y", "-loglevel", "error", "-i", wav.name, "-ac", "1", "-b:a", "40k",
+             "-metadata", f"title={title}", "-metadata", "artist=Abhishek Junnarkar", str(target)],
+            check=True,
+        )
+    return round(len(whole) / rate)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("slugs", nargs="*")
+    ap.add_argument("--site", type=pathlib.Path, required=True)
+    ap.add_argument("--models", type=pathlib.Path)
+    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--text", action="store_true", help="print what would be read, and stop")
+    args = ap.parse_args()
+    data = (yaml.safe_load(DATA.read_text()) if DATA.exists() else None) or {}
+
+    if args.check:
+        stale = [s for s in data if digest(paragraphs(page_for(args.site, s))) != data[s]["hash"]]
+        print("Out of date: " + ", ".join(stale) if stale else f"All {len(data)} recordings match their pages.")
+        sys.exit(1 if stale else 0)
+
+    kokoro = None
+    for slug in args.slugs:
+        parts = paragraphs(page_for(args.site, slug))
+        if args.text:
+            print(f"== {slug}", *(t for _, t in parts), sep="\n")
+            continue
+        mark, target = digest(parts), OUT / f"{slug}.mp3"
+        if target.exists() and data.get(slug, {}).get("hash") == mark:
+            print(f"{slug}: unchanged")
+            continue
+        if kokoro is None:
+            from kokoro_onnx import Kokoro
+
+            kokoro = Kokoro(str(args.models / "kokoro-v1.0.int8.onnx"), str(args.models / "voices-v1.0.bin"))
+        OUT.mkdir(parents=True, exist_ok=True)
+        secs = speak(kokoro, parts, target, parts[0][1])
+        data[slug] = {"secs": secs, "bytes": target.stat().st_size, "hash": mark}
+        DATA.write_text(HEADER + yaml.safe_dump(data, sort_keys=True))
+        print(f"{slug}: {secs // 60} min {secs % 60} s")
+
+
+if __name__ == "__main__":
+    main()

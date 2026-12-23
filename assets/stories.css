@@ -794,5 +794,24 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #2f5f
 .ct-none button{font:inherit;color:var(--accent);background:none;border:0;text-decoration:underline;cursor:pointer}
 @media (max-width:768px){.ct-rows{grid-template-columns:1fr}.ct-wall{width:auto;margin-left:0;transform:none}.ct-spines{min-width:1300px}.ct-sort{flex-basis:100%;justify-content:space-between}}
 
+/* Catalogue: study one subject (subjects in _data/subjects.yml) */
+.ct-study[hidden],.ct-player[hidden],.ct-clear[hidden]{display:none}
+.ct-study{margin:0 0 28px;padding:20px 24px 22px;border-radius:24px;background:var(--glass);border:1px solid var(--glass-border);box-shadow:var(--shadow)}
+.ct-pick{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}.ct-pick .st-h2{margin:0;font-size:24px}
+.ct-pick select{font:inherit;font-size:16px;min-height:46px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);max-width:100%}
+.ct-clear{font:inherit;font-size:14px;min-height:44px;color:var(--accent);background:none;border:0;text-decoration:underline;cursor:pointer}
+.ct-sum{margin-top:8px;color:var(--muted2);font-size:15px}
+.ct-player{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.ct-now{font-weight:600;margin-bottom:8px}
+.ct-player audio{display:block;width:100%}
+.ct-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:12px 0 6px;font-size:14px}
+.ct-ctl button,.ct-ctl select{font:inherit;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.ct-ctl button:disabled{opacity:.45;cursor:default}.ct-ctl a{color:var(--accent);padding:10px 0}
+.ct-tracks{list-style:none}
+.ct-tracks button{display:flex;justify-content:space-between;gap:16px;width:100%;min-height:44px;align-items:center;font:inherit;font-size:15px;text-align:left;padding:8px 12px;border:0;border-radius:12px;background:none;color:var(--ink);cursor:pointer}
+.ct-tracks button:hover{color:var(--accent)}.ct-tracks button[aria-current]{background:#fff;font-weight:600}
+.ct-tracks span{color:var(--muted2);font-weight:400;white-space:nowrap}
+@media (max-width:768px){.ct-study{padding:18px 16px}.ct-pick select{width:100%}}
+
 /* With ten links the bar needs to scroll before the phone layout starts */
 @media (max-width:1040px){.st-nav{min-width:0;overflow-x:auto;scrollbar-width:none}.st-nav::-webkit-scrollbar{display:none}.st-nav a{white-space:nowrap;flex:none}.st-brand{flex:none}}

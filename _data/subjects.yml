@@ -1,0 +1,18 @@
+# Subjects to study on /catalogue/. A piece belongs to a subject when it has
+# one of its `tags`, or is listed in `items` (for Field Manual notes, which
+# have no tags). A subject shows only once a published piece belongs to it, so
+# Java and TOGAF appear by themselves with their first piece.
+- {id: agents, name: "AI agents", tags: [Agentic AI, LangChain, Multi-agent, CrewAI, Guardrails, ReAct], items: [mcp-server-design]}
+- {id: mcp, name: "MCP", tags: [MCP], items: [mcp-server-design]}
+- {id: rag, name: "RAG", tags: [RAG, Chunking], items: []}
+- {id: llms, name: "LLMs", tags: [LLMs, Transformers, Prompting, Hugging Face], items: []}
+- {id: evaluation, name: "Evaluation and governance", tags: [Evaluation, Explainability, AI governance, Guardrails, Risk], items: []}
+- {id: system-design, name: "System design", tags: [System design, Architecture, Resilience], items: [circuit-breakers, cdc-database-migration, mcp-server-design, ctem-ai-remediation]}
+- {id: togaf, name: "TOGAF", tags: [TOGAF], items: [togaf-in-practice]}
+- {id: blockchain, name: "Blockchain", tags: [Blockchain], items: [maersk-blockchain-trust]}
+- {id: cloud, name: "Cloud and migration", tags: [Cloud, AWS DMS, Migration, SageMaker, Cloudflare Workers], items: [cdc-database-migration]}
+- {id: python, name: "Python", tags: [Python], items: []}
+- {id: java, name: "Java", tags: [Java], items: [java-spring-idioms, oop-python-vs-java]}
+- {id: leadership, name: "Leadership", tags: [Leadership, AI leadership, CTAIO, Change, Books], items: []}
+- {id: strategy, name: "Strategy", tags: [Strategy, Operating model, Value, Innovation], items: []}
+- {id: economics, name: "Economics", tags: [Economics], items: []}
