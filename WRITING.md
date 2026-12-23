@@ -55,6 +55,13 @@ draws these layers as an architecture-style map, foundations at the bottom.
 When you add a story, add its slug to the right layer, or it will only
 appear in the series' story list.
 
+## Catalogue
+
+`/catalogue/` shows every published story and Field Manual note on subject
+shelves. A new story appears by itself on the shelf for its series. To choose
+its place, picture or spine label, add its slug to a shelf in
+`_data/catalogue.yml`. Only published pages show, so there is nothing to hide.
+
 ## Bringing in full text from Medium
 
 Most Medium stories are member-only, so only their opening could be copied

@@ -1,0 +1,11 @@
+{%- comment -%} One catalogue entry. include.p = story or field note, include.s = shelf, include.n = place in "My order". {%- endcomment -%}
+{%- assign p = include.p -%}{%- assign s = include.s -%}
+{%- assign parts = p.title | split: ": " -%}
+{%- if p.collection == "field_manual" -%}{%- assign key = p.title -%}{%- assign q = p.subtitle -%}{%- assign kind = "Field note" -%}{%- assign d = p.updated -%}
+{%- else -%}{%- assign key = parts[0] -%}{%- assign q = p.title | remove_first: key | remove_first: ": " -%}{%- assign kind = "Story" -%}{%- if p.series == "system-design" -%}{%- assign kind = "Design breakdown" -%}{%- endif -%}{%- assign d = p.date -%}{%- endif -%}
+{%- if p.minutes -%}{%- assign mins = p.minutes -%}{%- else -%}{%- assign w = p.content | strip_html | number_of_words -%}{%- assign mins = w | divided_by: 200 | plus: 1 -%}{%- endif -%}
+<a class="ct-item" id="c-{{ p.slug }}" href="{{ p.url | relative_url }}" data-n="{{ include.n }}" data-title="{{ key | escape }}" data-date="{{ d | date: '%Y-%m-%d' }}" data-mins="{{ mins }}" data-text="{{ p.title | append: ' ' | append: q | append: ' ' | append: p.description | append: ' ' | append: s.name | append: ' ' | append: kind | downcase | escape }} {{ p.tags | join: ' ' | downcase | escape }}">
+  {%- if s.layout == "cards" -%}{%- assign art = s.arts[p.slug] | default: s.art -%}{%- include catalogue-art.html art=art -%}{%- endif -%}
+  <div class="ct-body"><h3>{{ key }}{% if q and q != "" %}<span>{{ q }}</span>{% endif %}</h3>
+  <span class="ct-meta"><span>{{ kind }}</span><span>{{ mins }} min read</span>{% if s.badges[p.slug] %}<b>{{ s.badges[p.slug] }}</b>{% endif %}</span></div>
+</a>

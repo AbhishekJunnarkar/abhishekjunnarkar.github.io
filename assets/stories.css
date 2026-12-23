@@ -753,3 +753,46 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #2f5f
 @media (max-width:1000px){.su-lanes{grid-template-columns:repeat(3,1fr)}.su-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.su-lanes{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.su-lane{scroll-snap-align:start}.su-grid,.su-d-grid,.su-row{grid-template-columns:1fr}.su-wide{grid-column:auto}.su-tools{flex-direction:column}.su-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-right:-16px}.su-chips button{white-space:nowrap;flex:none}.su-tools select{width:100%}.su-dlg-in{padding:22px 18px}.su-dlg h2{font-size:23px}}
 @media (prefers-reduced-motion:reduce){.su-card{transition:none}.su-card:hover{transform:none}}
+
+/* Catalogue: /catalogue/ (shelves in _data/catalogue.yml) */
+.ct-wall{overflow-x:auto;padding-top:12px;scrollbar-width:thin;width:min(100vw - 48px,1360px);margin-left:50%;transform:translateX(-50%)}
+.ct-spines{display:flex;align-items:flex-end;gap:2px;min-width:1160px;padding:0 6px;border-bottom:9px solid #b9c7da;border-radius:0 0 4px 4px}
+.ct-gap{flex:0 0 10px}
+.ct-spine{flex:1 1 0;min-width:0;height:calc(200px + var(--h)*13px);display:flex;align-items:center;writing-mode:vertical-rl;white-space:nowrap;overflow:hidden;
+  padding:12px 0 8px;border-radius:4px 4px 0 0;background:var(--c);color:var(--ink);text-decoration:none;font-size:12.5px;font-weight:570;letter-spacing:-.01em;line-height:1;
+  box-shadow:inset 4px 0 0 rgba(255,255,255,.25),inset -3px 0 0 rgba(2,12,33,.08);transition:translate .15s}
+.ct-spine:hover,.ct-spine:focus-visible{translate:0 -8px}
+.ct-spine:focus-visible{outline-offset:-3px}
+.ct-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:32px 0 0}
+.ct-bar[hidden],.ct-item[hidden],.ct-shelf[hidden]{display:none}
+.ct-bar .st-search{flex:1 1 260px}.ct-bar .st-search input{width:100%;min-height:46px;font-size:16px}
+.ct-sort{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted2)}
+.ct-sort select{font:inherit;font-size:16px;color:var(--ink);min-height:46px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff}
+.ct-chips{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px}
+.ct-chips .st-chip{min-height:42px;padding:7px 15px}
+.ct-chips i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:8px}
+.ct-chips [aria-pressed="true"]{background:var(--cta);color:#fff;box-shadow:none}
+.ct-shelf{padding:40px 0 4px}
+.ct-shelf header{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:baseline;margin-bottom:16px}
+.ct-shelf header .st-h2{margin:0}.ct-shelf header p{color:var(--muted2)}
+.ct-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:16px}
+.ct-item{color:inherit;text-decoration:none;scroll-margin-top:96px}
+.ct-item h3{font-size:17px;font-weight:620;letter-spacing:-.015em;line-height:1.35}
+.ct-item h3 span{display:block;font-weight:400;color:var(--ink-soft)}
+.ct-item:hover h3{color:var(--accent)}
+.ct-item:target{outline:3px solid var(--accent);outline-offset:2px}
+.ct-cards .ct-item{display:flex;flex-direction:column;overflow:hidden;border-radius:22px;background:rgba(255,255,255,.78);border:1px solid var(--glass-border);box-shadow:var(--shadow)}
+.ct-cards svg{display:block;width:100%;height:auto;background:color-mix(in srgb,var(--c) 26%,#fff)}
+.ct-body{display:flex;flex-direction:column;gap:8px;flex:1}
+.ct-cards .ct-body{padding:16px 18px 18px}
+.ct-meta{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:auto;font-size:13.5px;color:var(--muted2)}
+.ct-meta b{font-weight:600;color:var(--ink-soft)}
+.ct-rows{display:grid;grid-template-columns:1fr 1fr;border-radius:22px;padding:8px 0;background:var(--glass);border:1px solid var(--glass-border);box-shadow:var(--shadow)}
+.ct-rows .ct-item{padding:12px 22px;border-radius:14px}
+.ct-rows h3{font-size:15.5px}.ct-rows .ct-body{gap:3px}
+.ct-none{padding:36px 0;color:var(--muted2)}
+.ct-none button{font:inherit;color:var(--accent);background:none;border:0;text-decoration:underline;cursor:pointer}
+@media (max-width:768px){.ct-rows{grid-template-columns:1fr}.ct-wall{width:auto;margin-left:0;transform:none}.ct-spines{min-width:1300px}.ct-sort{flex-basis:100%;justify-content:space-between}}
+
+/* With ten links the bar needs to scroll before the phone layout starts */
+@media (max-width:1040px){.st-nav{min-width:0;overflow-x:auto;scrollbar-width:none}.st-nav::-webkit-scrollbar{display:none}.st-nav a{white-space:nowrap;flex:none}.st-brand{flex:none}}

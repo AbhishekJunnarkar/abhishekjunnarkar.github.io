@@ -3,6 +3,7 @@
   <nav class="st-nav" aria-label="Main">
     <a href="{{ '/#work' | relative_url }}">Work</a>
     <a href="{{ '/stories/' | relative_url }}"{% if page.url contains '/stories/' and page.url != '/stories/subscribe/' %} aria-current="page"{% endif %}>Stories</a>
+    <a href="{{ '/catalogue/' | relative_url }}"{% if page.url == '/catalogue/' %} aria-current="page"{% endif %}>Catalogue</a>
     <a href="{{ '/field-manual/' | relative_url }}"{% if page.url contains '/field-manual/' %} aria-current="page"{% endif %}>Field Manual</a>
     <a href="{{ '/stack/' | relative_url }}"{% if page.url == '/stack/' %} aria-current="page"{% endif %}>Stack</a>
     <a href="{{ '/speaking/' | relative_url }}"{% if page.url == '/speaking/' %} aria-current="page"{% endif %}>Speaking</a>

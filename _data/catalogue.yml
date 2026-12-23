@@ -1,0 +1,73 @@
+# Shelves of the catalogue at /catalogue/, top to bottom. `items` sets "My
+# order" within a shelf: story slugs (file name without the date) or Field
+# Manual slugs. A new story that isn't listed still appears, at the end of the
+# shelf that names its `series`; unlisted Field Manual notes go to the shelf
+# with `field_notes: true`. Only published pages show.
+#
+# layout: cards (with an illustration) | rows (compact list)
+# art:    default illustration; per-item choices are in `arts` (see
+#         _includes/catalogue-art.html for the names)
+# short:  shorter spine labels for long titles
+# badges: a few words shown on the item, only where they are true
+- id: agents
+  name: "Agentic AI and MCP"
+  blurb: "Agents that plan, use tools and stay inside their limits"
+  color: "#8fbcff"
+  layout: cards
+  series: [agentic-systems]
+  art: loop
+  items: [ai-agent-guardrails-what-stops-an-agent, mcp-architecture-decisions, rag-vs-agents-with-tools, task-decomposition-reliable-agentic-systems, mcp-server-design, evolution-of-agentic-ai, multi-agent-content-workflow-crewai, learning-and-adaptation-in-ai-agents, hidden-machinery-behind-agentic-ai, first-agentic-example-langchain, langchain-zero-shot-react-agent-types]
+  arts: {ai-agent-guardrails-what-stops-an-agent: gate, mcp-architecture-decisions: fork, rag-vs-agents-with-tools: loop, task-decomposition-reliable-agentic-systems: tree, mcp-server-design: sync, evolution-of-agentic-ai: count, multi-agent-content-workflow-crewai: seats, learning-and-adaptation-in-ai-agents: trace, hidden-machinery-behind-agentic-ai: chunk, first-agentic-example-langchain: face, langchain-zero-shot-react-agent-types: fork}
+  short: {mcp-server-design: "MCP server for IaC"}
+
+- id: systems
+  name: "System design and platforms"
+  blurb: "What changes when systems have to scale, move and survive"
+  color: "#ffb28a"
+  layout: cards
+  series: [system-design]
+  field_notes: true
+  art: tree
+  items: [design-an-mcp-endpoint-for-a-website, design-a-live-page-view-counter, blockchain-or-database-ai-architect-agent, circuit-breakers, cdc-database-migration, the-architecture-of-an-ai-enabled-enterprise, generative-ai-schema-conversion, 24gb-gpu-vs-aws-sagemaker, ctem-ai-remediation]
+  arts: {design-an-mcp-endpoint-for-a-website: fork, design-a-live-page-view-counter: count, blockchain-or-database-ai-architect-agent: chunk, circuit-breakers: gate, cdc-database-migration: sync, the-architecture-of-an-ai-enabled-enterprise: tree, generative-ai-schema-conversion: lift, 24gb-gpu-vs-aws-sagemaker: bucket, ctem-ai-remediation: trace}
+  short: {cdc-database-migration: "Zero-downtime migration", ctem-ai-remediation: "CTEM and remediation", circuit-breakers: "Circuit breakers", 24gb-gpu-vs-aws-sagemaker: "GPU vs SageMaker"}
+  badges: {design-an-mcp-endpoint-for-a-website: "Built and live", design-a-live-page-view-counter: "Built and live"}
+
+- id: models
+  name: "Models, data and evaluation"
+  blurb: "Models that have to be measured, explained and trusted"
+  color: "#c4a5ff"
+  layout: cards
+  series: [trustworthy-ai]
+  art: count
+  items: [explainable-ai, ground-truth-evaluating-agentic-ai, data-management-for-ai-why-cant-you-trust-the-decision, chunking-strategies-rag-agentic, your-llm-is-guessing, dark-side-of-llms, attention-is-all-you-need, measuring-enterprise-ai-success, hugging-face-pipeline]
+  arts: {explainable-ai: face, ground-truth-evaluating-agentic-ai: trace, data-management-for-ai-why-cant-you-trust-the-decision: bucket, chunking-strategies-rag-agentic: chunk, your-llm-is-guessing: fork, dark-side-of-llms: gate, attention-is-all-you-need: seats, measuring-enterprise-ai-success: count, hugging-face-pipeline: sync}
+
+- id: building
+  name: "Building with AI"
+  blurb: "Working with an assistant without giving up the judgement"
+  color: "#8fdcea"
+  layout: cards
+  series: [builders-notebook]
+  art: sync
+  items: [deploying-an-mcp-server-on-cloudflare-what-broke, claude-chat-code-cowork-projects-skills, prompt-formatting-response-parsing]
+  arts: {deploying-an-mcp-server-on-cloudflare-what-broke: trace, claude-chat-code-cowork-projects-skills: fork, prompt-formatting-response-parsing: chunk}
+  short: {deploying-an-mcp-server-on-cloudflare-what-broke: "Shipping an MCP server", claude-chat-code-cowork-projects-skills: "Choosing a Claude mode"}
+  badges: {deploying-an-mcp-server-on-cloudflare-what-broke: "Built and live"}
+
+- id: leading
+  name: "Leadership, strategy and economics"
+  blurb: "The decisions around the technology"
+  color: "#ffd08a"
+  layout: rows
+  series: [leadership-and-thinking, strategy-and-economics]
+  items: [the-ctaios-role-in-building-an-ai-ready-enterprise, responsible-ai-is-a-leadership-responsibility, beyond-technology-the-five-dimensions-of-an-effective-ctaio, engineering-resilience-as-a-business-imperative, from-cloud-adoption-to-enterprise-transformation, why-technology-strategy-often-fails-at-execution, from-technology-investment-to-measurable-business-value, ai-engineering-leader-business-strategist, maersk-blockchain-trust, strategic-sensemaking]
+  short: {the-ctaio-must-read-the-economy-not-just-the-technology-roadmap: "Rates and roadmaps", every-technology-strategy-has-an-economic-philosophy: "Strategy and economics"}
+
+- id: code
+  name: "Code and algorithms"
+  blurb: "The patterns underneath everything above"
+  color: "#9be0bd"
+  layout: rows
+  series: []
+  items: [string-patterns, python-cheat-sheet]
