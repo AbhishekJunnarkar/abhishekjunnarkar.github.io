@@ -1,0 +1,39 @@
+---
+layout: base
+---
+{% assign su = site.data.startups %}{% assign plan = site.data.startup_plans[page.plan] %}{% assign idea = su.ideas | where: "id", plan.idea | first %}{% assign total = 0 %}{% assign finished = 0 %}{% for p in plan.parts %}{% assign total = total | plus: p.sections.size %}{% assign d = p.sections | where: "status", "done" %}{% assign finished = finished | plus: d.size %}{% endfor %}
+<section class="st-hero su-hero">
+  <span class="st-kicker"><a href="{{ '/startup/' | relative_url }}">{{ su.studio }} · Startup studio</a></span>
+  <h1>{{ idea.name }}</h1>
+  <p class="st-lede">{{ idea.pitch }}</p>
+  <p class="sp-intro">{{ plan.intro }}</p>
+  <div class="su-meta">
+    <span><b>{{ finished }}</b> of <b>{{ total }}</b> sections done</span>
+    <span>Updated <b>{{ plan.updated | date: "%-d %B %Y" }}</b></span>
+  </div>
+</section>
+
+<nav class="sp-toc" aria-labelledby="sp-toc-h">
+  <h2 class="st-h2" id="sp-toc-h">Contents</h2>
+  <div class="sp-toc-grid">
+    {% assign n = 0 %}{% for p in plan.parts %}
+    <div class="sp-toc-part"><h3>{{ p.name }}</h3>
+      <ol start="{{ n | plus: 1 }}">{% for s in p.sections %}{% assign n = n | plus: 1 %}<li><a href="#{{ s.id }}">{{ s.name }}</a></li>{% endfor %}</ol>
+    </div>{% endfor %}
+  </div>
+</nav>
+
+{% assign n = 0 %}{% for p in plan.parts %}
+<section class="sp-part" aria-labelledby="part-{{ p.id }}">
+  <h2 class="st-h2" id="part-{{ p.id }}">{{ p.name }}</h2>
+  <p class="sp-note">{{ p.note }}</p>
+  {% for s in p.sections %}{% assign n = n | plus: 1 %}{% assign st = plan.statuses | where: "id", s.status | first %}
+  <article class="sp-sec sp-{{ s.status }}" id="{{ s.id }}">
+    <div class="sp-head"><span class="sp-n" aria-hidden="true">{{ n }}</span><h3>{{ s.name }}</h3><span class="sp-st">{{ st.name }}</span></div>
+    <p class="sp-sum">{{ s.summary }}</p>
+    {% if s.body %}<div class="sp-body">{{ s.body | markdownify }}</div>{% endif %}
+    {% if s.status != "done" %}<div class="sp-q"><h4>Questions to answer</h4><ul>{% for q in s.questions %}<li>{{ q }}</li>{% endfor %}</ul></div>{% endif %}
+  </article>{% endfor %}
+</section>{% endfor %}
+
+<p class="sp-back"><a href="{{ '/startup/' | relative_url }}#{{ idea.id }}">← Back to the idea and the interest form</a></p>

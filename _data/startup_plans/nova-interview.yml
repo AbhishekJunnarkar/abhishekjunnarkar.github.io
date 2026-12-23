@@ -1,0 +1,173 @@
+# The full plan for one idea, shown at /startup/novainterview/.
+# Each section starts as a placeholder. To fill one in: write `body` (Markdown),
+# then set status to drafting or done. This repository is public, so keep costs,
+# customer names, keys and anything confidential out of this file.
+# To plan another idea, copy this file and startup/novainterview.html.
+idea: nova-interview
+updated: 2026-12-23
+intro: The plan for NovaInterview, from the problem to a running product. Every section below is a placeholder until it is written, and each one lists the questions it has to answer.
+statuses:
+  - { id: placeholder, name: To write }
+  - { id: drafting, name: Drafting }
+  - { id: done, name: Done }
+parts:
+  - id: why
+    name: Why build it
+    note: The business case, before any design.
+    sections:
+      - id: problem
+        name: Problem statement
+        status: placeholder
+        summary: One candidate's story, then the problem in a single paragraph.
+        questions:
+          - Who is the candidate, and what does a week of preparation look like today?
+          - Where does practice break down, and what does that cost them?
+          - What is in scope for the first version, and what is not?
+      - id: trends
+        name: Global macroeconomic and technology trends
+        status: placeholder
+        summary: The outside forces that make this the right or wrong time.
+        questions:
+          - How is technology hiring changing worldwide?
+          - What can AI models now do well enough in an interview, and what can they not do?
+          - Which of these trends would still matter in three years?
+      - id: industry
+        name: Industry challenges, disruptions and competitive pressures
+        status: placeholder
+        summary: Who already serves candidates, and where each one stops.
+        questions:
+          - Who are the direct rivals, the free substitutes and the human coaches?
+          - What would a candidate give up by choosing us?
+          - What can we do that is hard to copy?
+      - id: india
+        name: Country and regional context
+        status: placeholder
+        summary: What is different about preparing for interviews in India.
+        questions:
+          - How large is the group we want first, and which source supports the number?
+          - Which prices, payment methods and languages fit?
+          - Which rules on data, consumers and tax apply?
+      - id: risks
+        name: Risks of inaction and opportunities for value creation
+        status: placeholder
+        summary: What happens if nothing changes, and who gains if it does.
+        questions:
+          - What does a candidate lose by continuing to practise alone?
+          - What value can we measure, and what is still a guess?
+          - Which risks could stop the product, and how would we notice early?
+      - id: vision
+        name: Digital vision
+        status: placeholder
+        summary: One sentence on the future, then a from-and-to table.
+        questions:
+          - What does good preparation look like in 2030?
+          - What changes for the candidate from today to then?
+          - What will we refuse to build?
+      - id: business-model
+        name: Business models, strategic objectives and guiding principles
+        status: placeholder
+        summary: Who pays, what for, and the rules we keep.
+        questions:
+          - Who pays, for which outcome, and at what price?
+          - What are the three to five objectives, each with a measure?
+          - Which principles settle an argument when two goals conflict?
+  - id: design
+    name: How it works
+    note: The design comes after the business case, so each choice has a reason.
+    sections:
+      - id: customer-evidence
+        name: Customer interviews and pilot
+        status: placeholder
+        summary: Evidence that the problem is real, collected before the design is fixed.
+        questions:
+          - Which assumptions are most likely to be wrong?
+          - Who do we interview, and what do we ask?
+          - What result would make us change or stop the idea?
+      - id: system-design
+        name: System design
+        status: placeholder
+        summary: Requirements, size, architecture, main flows and trade-offs.
+        questions:
+          - What must the first version do, and how well?
+          - What are the main parts, and what happens when one fails?
+          - Which decisions are hard to reverse?
+      - id: low-level-design
+        name: Low-level design
+        status: placeholder
+        summary: Tables, APIs, states, classes and tests, ready to build from.
+        questions:
+          - Which tables, keys and rules protect the data?
+          - What does each API accept and return, and is it safe to repeat?
+          - Which tests prove that it works?
+      - id: ai-quality
+        name: AI interviewer, scoring and cost
+        status: placeholder
+        summary: How the AI asks, scores and shows its evidence.
+        questions:
+          - How do we know that a score is fair and repeatable?
+          - How do we stop a candidate from tricking the scorer?
+          - What does one interview cost, once measured?
+  - id: setup
+    name: Setting it up
+    note: Accounts and services, chosen once and reused for later ideas.
+    sections:
+      - id: domain
+        name: Domain and hosting
+        status: placeholder
+        summary: Product address, DNS move and where the site runs.
+        questions:
+          - What is the product's final name and web address?
+          - What has to be saved or changed before the domain moves?
+          - Which free limits apply, and when do we start paying?
+      - id: github
+        name: GitHub, code and releases
+        status: placeholder
+        summary: Private repository, shared code, tests and release steps.
+        questions:
+          - What is shared between products, and what stays separate?
+          - Which checks must pass before a release?
+          - How do we undo a bad release?
+      - id: database
+        name: Database, login and files
+        status: placeholder
+        summary: Compare Cloudflare D1 with Supabase, then choose one.
+        questions:
+          - Do we need full Postgres and ready-made login, or is a smaller database enough?
+          - What does each option cost for one product, and for ten?
+          - How do we back up, restore and delete a person's data?
+      - id: payments
+        name: Payments with Razorpay
+        status: placeholder
+        summary: Account, checkout, payment messages, refunds and tax.
+        questions:
+          - Which business owns the account, and what does Razorpay need to approve it?
+          - How do we make sure that one payment gives exactly one purchase?
+          - What are the refund and tax rules?
+      - id: privacy
+        name: Privacy, security and approvals
+        status: placeholder
+        summary: What must be in place before anyone signs up or pays.
+        questions:
+          - Which personal data do we collect, why, and for how long?
+          - Which policies and approvals are needed before launch?
+          - What do we do if something leaks or breaks?
+  - id: launch
+    name: Launch and run
+    note: Getting the first users, then keeping the service healthy.
+    sections:
+      - id: go-to-market
+        name: Launch and first customers
+        status: placeholder
+        summary: Landing page, waitlist, pilot, then the first sale.
+        questions:
+          - Where do the first ten users come from, without advertising?
+          - What must a pilot prove before we charge?
+          - What do we offer free, and what is paid?
+      - id: operations
+        name: Measures, support and running costs
+        status: placeholder
+        summary: The few numbers to watch, and who responds when one goes wrong.
+        questions:
+          - Which five numbers tell us that the product is healthy?
+          - How does a customer get help, and how fast?
+          - What is the monthly spending limit, and what stops at that limit?
