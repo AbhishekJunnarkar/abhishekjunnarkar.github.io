@@ -91,8 +91,30 @@ parts:
           - What can we do that is hard to copy?
       - id: india
         name: Country and regional context
-        status: placeholder
+        status: drafting
         summary: What is different about preparing for interviews in India.
+        body: |
+          **The jobs are growing where Kiran is looking.** In September 2026, hiring for AI and machine learning roles in India [rose 20% in a year, while IT hiring fell 4%](https://indiantelevision.com/mam/india-white-collar-hiring-grows-2-per-cent-in-september-2026/) (Naukri). In May, AI roles for people with [13 to 16 years of experience grew 32%](https://www.naukri.com/blog/naukri-jobspeak-may-2026-white-collar-hiring-remains-stable-in-may-ai-ml-roles-and-insurance-sector-continue-to-lead/).
+
+          **The first group is small, and we can't size it exactly.** We found no published count of architects moving into AI roles. The nearest estimate, from the staffing firm Xpheno, is [18,000 to 20,000 people in India with some AI exposure, of whom 4,000 to 5,000 are true specialists](https://www.businesstoday.in/technology/news/story/indias-ai-talent-gap-only-5000-core-ai-engineers-in-a-pool-of-20000-says-xpheno-515351-2026-02-10). Our group is different: experienced people trying to join that pool. Customer interviews have to test its size.
+
+          **Price:** ₹999 for three AI mocks, against a [₹999 median](https://topmate.io/reports/cost/system-design-interview) for one call with a human expert.
+
+          **Payment:** UPI first, then cards. UPI handled [24.72 billion payments in November 2026](https://inc42.com/buzz/upi-transactions-fall-2-9-mom-to-24-72-bn-in-november/).
+
+          **Language:** English first, because we expect these interviews to be in English. The interviewer must understand Indian English and Indian examples. Customer interviews will check this.
+
+          **Rules to plan for**
+
+          | Rule | What it means for us | When |
+          |---|---|---|
+          | [Personal data (DPDP)](https://www.barandbench.com/law-firms/view-point/meity-notifies-final-digital-personal-data-protection-rules-2025) | Clear notice and consent, good security, and a way to see, correct or delete data | 13 May 2027 |
+          | [Consumer protection for online sellers](https://www.barandbench.com/law-firms/view-point/consumer-protection-e-commerce-amendment-rules-2026-from-consumer-disclosure-to-platform-governance) | Acknowledge complaints within 48 hours and resolve them within a month. Check each year for misleading design | Yearly check from 1 January 2027 |
+          | [GST](https://cleartax.in/s/gst-registration-limits-increased) | Service businesses must generally register once yearly turnover passes ₹20 lakh | Confirm before the first sale |
+
+          This is our reading, not legal or tax advice. A chartered accountant and a lawyer should confirm it before launch.
+
+          **So what:** demand is rising for a small, senior group. We should win a few hundred of them before widening to other roles.
         questions:
           - How large is the group we want first, and which source supports the number?
           - Which prices, payment methods and languages fit?
