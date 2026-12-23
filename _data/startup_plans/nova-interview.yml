@@ -165,16 +165,78 @@ parts:
           - Which risks could stop the product, and how would we notice early?
       - id: vision
         name: Digital vision
-        status: placeholder
+        status: drafting
         summary: One sentence on the future, then a from-and-to table.
+        body: |
+          **Our vision:** by 2030, a candidate walks into an interview knowing what they are good at and what they have fixed, instead of hoping.
+
+          **What changes for Kiran**
+
+          | | Today | 2030 |
+          |---|---|---|
+          | Practice | Alone, from videos and books | Out loud, with an interviewer who pushes back |
+          | Feedback | None, or a rejection email | Each weakness shown with Kiran's own words and a stronger answer |
+          | Feeling ready | A gut feeling | A record of what improved on new questions |
+          | Trust in the score | "The AI said so" | Regular checks against human architects, with the results published |
+          | Time | Hours spent choosing what to study | Short practice on the weakest area first |
+          | Data | Spread across many sites | Seen, exported or deleted by Kiran at any time |
+
+          **How we get there**
+
+          1. **Prove it by hand.** Human architects and AI score the same mocks, and we compare them.
+          2. **Sell one thing well.** Three AI architect mocks, with a detailed summary of weaknesses after each.
+          3. **Widen slowly.** Add roles only after the first group improves and comes back.
+
+          **What we will refuse to build**
+
+          - Anything that feeds answers to a candidate during a real interview.
+          - A bank of leaked or copied interview questions.
+          - A way for employers to see or buy a candidate's practice results.
+          - A promise of a job or an offer.
+
+          **So what:** the product is not the mock. It is proof, for the candidate, that they got better.
         questions:
           - What does good preparation look like in 2030?
           - What changes for the candidate from today to then?
           - What will we refuse to build?
       - id: business-model
         name: Business models, strategic objectives and guiding principles
-        status: placeholder
+        status: drafting
         summary: Who pays, what for, and the rules we keep.
+        body: |
+          **Who pays, and for what:** the candidate pays, for finding and fixing weaknesses before the real interview.
+
+          | Way to earn | Decision | Why |
+          |---|---|---|
+          | ₹999 for three AI mocks, up to three attempts each | Start here | One clear price, with no subscription to cancel |
+          | ₹2,500 for a mock with a human architect | Test second | Gives us human scores to check the AI against |
+          | Monthly subscription | Not now | We expect most people to prepare for a short time, then stop |
+          | Companies or colleges paying for groups | Later, if ever | They must never see one person's results |
+          | Selling data, or charging recruiters for access | Never | It would break the trust the product depends on |
+
+          The price is a decision, not a proven fact. Several rivals are free to start, so section 8 has to show that candidates see enough extra value to pay.
+
+          **Objectives.** These targets are proposals, to be agreed before the pilot starts.
+
+          | Objective | Measure | First target |
+          |---|---|---|
+          | The problem is real | Candidates who describe it before we mention it | 10 of 15 interviews |
+          | The scores can be trusted | AI and human architects within one point, on a five-point scale | 8 of 10 answers |
+          | Candidates improve | Higher score on a new question that tests the same weakness | 6 of 10 candidates |
+          | People will pay | Full-price sales to people we don't know | 10 sales |
+          | Data is respected | Deletion requests finished within seven days | All of them |
+
+          **Guiding principles.** When two of these conflict, the higher one wins.
+
+          1. **The candidate's privacy** comes before our learning.
+          2. **An honest score** comes before a flattering one.
+          3. **Evidence** comes before claims. We don't advertise what we haven't measured.
+          4. **One role done well** comes before many roles.
+          5. **Quality** comes before a lower price.
+
+          **When we stop:** if candidates who have tried the free products see no reason to pay, or human architects keep disagreeing with our scores, we change the idea or close it.
+
+          **So what:** we earn only when a candidate chooses to pay for getting better, so every feature has to help them do that.
         questions:
           - Who pays, for which outcome, and at what price?
           - What are the three to five objectives, each with a measure?
