@@ -247,8 +247,44 @@ parts:
     sections:
       - id: customer-evidence
         name: Customer interviews and pilot
-        status: placeholder
+        status: drafting
         summary: Evidence that the problem is real, collected before the design is fixed.
+        body: |
+          **Status:** interviews have not started. This section says how we will test the idea, and results will be added here without names.
+
+          **What is most likely to be wrong**
+
+          | Assumption | What would prove us wrong |
+          |---|---|
+          | Architects struggle because nobody tests them | They name a different problem first |
+          | Free AI products leave a gap | People are happy with a free one |
+          | An AI score can be trusted | Human architects disagree with it |
+          | ₹999 for three mocks is fair | People like the idea but won't book or pay |
+
+          **Who we interview:** 15 architects and senior engineers who interviewed in the past year or plan to soon. We start with five. At least one should have tried an AI mock product.
+
+          **What we ask:** about their last real preparation, what they tried, what it cost and how they knew they were ready. We describe the product only at the end, so that people don't agree just to be polite.
+
+          **What counts as evidence:** money already spent, a workaround they built, or a trial they book. "Great idea" does not count.
+
+          **Then a small pilot**
+
+          1. Candidates do a mock, and human architects score the same answers without seeing the AI score.
+          2. Candidates read their summary of weaknesses and tell us which points are right.
+          3. They try a new question that tests the same weakness.
+          4. We compare the scores, then ask them to pay for the next mock.
+
+          **What happens next**
+
+          | After five interviews | Decision |
+          |---|---|
+          | Three or more describe the problem before we do | Continue to 15 |
+          | Most describe a different problem | Rewrite section 1 |
+          | Most are happy with a free product | Narrow the idea, or stop |
+
+          **Privacy:** no names, employers or confidential interview questions in our notes, and no recording without permission.
+
+          **So what:** five conversations can show that the idea is wrong. They can't prove that it is right.
         questions:
           - Which assumptions are most likely to be wrong?
           - Who do we interview, and what do we ask?
