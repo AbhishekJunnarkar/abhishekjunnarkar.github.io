@@ -20,7 +20,7 @@ parts:
         status: drafting
         summary: One candidate's story, then the problem in a single paragraph.
         body: |
-          **Meet Kiran: well prepared, but never sure.** Kiran is an illustrative candidate, not a real person.
+          **Meet Kiran: well prepared, but never sure.** Kiran is an illustrative persona. The details are a starting assumption, not research.
 
           Kiran is an experienced architect with a full-time job, applying for AI solution architect roles. Preparation gets two hours each morning and a few spare moments in the day. It is spread across video courses, interview sites and books, which cost ₹5,000 to ₹10,000 in the past year.
 
@@ -28,13 +28,13 @@ parts:
 
           All that study was done alone. Nobody had heard Kiran explain a design aloud or pointed out the Python gap. Before an interview, "ready" is only a gut feeling.
 
-          **The problem:** experienced engineers moving into AI architect roles study alone, from many sources, with no one to test them. They find their gaps in the real interview, when it is too late to fix them.
+          **The problem we believe exists:** experienced engineers moving into AI architect roles study alone, from many sources, with no one to test them. They find their gaps in the real interview, when it is too late to fix them.
 
           **In scope:** realistic practice for architect interviews. Each mock ends with a detailed summary of the candidate's weaknesses, quoting their own answers, and what to fix first.
 
           **Not in scope:** new courses, job placement, or any promise of an offer.
 
-          This is one candidate's story, not proof. Section 8 tests it with more people.
+          Section 8 tests this story with real candidates. If they don't recognise it, the problem changes before the product does.
         questions:
           - Who is the candidate, and what does a week of preparation look like today?
           - Where does practice break down, and what does that cost them?
@@ -44,19 +44,19 @@ parts:
         status: drafting
         summary: The outside forces that make this the right or wrong time.
         body: |
-          **Money is flowing into AI, but the outlook is fragile.** The IMF expects world growth of [3.1% in 2026 and 3.4% in 2027](https://www.khaleejtimes.com/business/ai-investment-props-up-global-growth-but-war-and-debt-threaten-outlook-imf-says). It credits AI investment for the improvement and warns that a fall in AI profits could hurt.
+          **Money is flowing into AI, but the outlook is fragile.** The IMF expects world growth of [3.1% in 2026 and 3.4% in 2027](https://www.khaleejtimes.com/business/ai-investment-props-up-global-growth-but-war-and-debt-threaten-outlook-imf-says). It credits AI investment for the improvement and warns that investment and share prices could fall if AI profits disappoint.
 
-          **Hiring is recovering, mostly for senior people.** US software job adverts are up about 15% since early 2025, but still about 27.5% below pre-pandemic levels. Senior roles made up [71% of the past year's increase](https://officechai.com/ai/us-software-job-postings-are-up-15-since-launch-of-claude-code-while-overall-job-postings-are-down-7-indeed-data/) (Indeed data, to May 2026).
+          **Hiring is recovering, mostly for senior people.** US software job adverts are up about 15% since early 2025, but still about 27.5% below pre-pandemic levels. Senior roles made up [71% of the increase between May 2025 and May 2026](https://officechai.com/ai/us-software-job-postings-are-up-15-since-launch-of-claude-code-while-overall-job-postings-are-down-7-indeed-data/) (Indeed data, as reported by OfficeChai).
 
-          **AI skills are in demand and keep changing.** Adverts for AI specialists rose [68.9% in 2025, against 8.6% for all jobs](https://www.pwc.com/gx/en/issues/artificial-intelligence/job-barometer/2026/2026-global-ai-jobs-barometer-global-findings.pdf) (PwC, 27 countries). Employers expect [39% of core skills to change by 2030](https://www.weforum.org/publications/the-future-of-jobs-report-2025/in-full/3-skills-outlook/) (World Economic Forum).
+          **AI skills are in demand and keep changing.** Adverts for AI specialists rose [68.9% in 2025, against 8.6% for all jobs](https://www.pwc.com/gx/en/issues/artificial-intelligence/job-barometer/2026/2026-global-ai-jobs-barometer-global-findings.pdf) (PwC). Employers expect [39% of core skills to change by 2030](https://www.weforum.org/publications/the-future-of-jobs-report-2025/in-full/3-skills-outlook/) (World Economic Forum).
 
-          **AI can run a structured interview.** In a trial with 70,000 customer service applicants, those interviewed by AI got [12% more job offers](https://www.chicagobooth.edu/review/does-ai-beat-humans-recruiting), with people making the decisions. About 80% chose the AI when given a choice.
+          **AI can run a structured interview.** In a trial with 70,000 customer service applicants, those interviewed by AI were [12% more likely to get a job offer](https://www.chicagobooth.edu/review/does-ai-beat-humans-recruiting), with people making the decisions. About 80% chose the AI when given a choice. The researchers say it suits structured, high-volume roles best, which an architect interview is not.
 
-          **AI scoring still needs checking.** One small study found AI judges that [gave consistent scores but often disagreed with people](https://arxiv.org/pdf/2609.13824). It used small, older models. We found no proof yet that AI can judge an architect's design well.
+          **AI scoring still needs checking.** One small study found AI judges that [gave consistent scores but often disagreed with people](https://arxiv.org/pdf/2609.13824). It tested small models on short written answers, not interviews, so it is a warning and not a verdict. We found no proof yet that AI can judge an architect's design well.
 
           **What should still matter in three years:** explaining a design aloud and defending its trade-offs. This is our view, not a finding.
 
-          **So what:** Kiran's market is growing, but the skills it tests keep moving. Practice must stay current, and our scores must be checked against human experts.
+          **So what:** demand for AI skills is growing, but the skills being tested keep moving. Practice must stay current, and our scores must be checked against human experts.
         questions:
           - How is technology hiring changing worldwide?
           - What can AI models now do well enough in an interview, and what can they not do?
@@ -66,23 +66,34 @@ parts:
         status: drafting
         summary: Who already serves candidates, and where each one stops.
         body: |
-          | Option | What the candidate gets | Price | Where it stops for Kiran |
-          |---|---|---|---|
-          | [InterviewSkool](https://interviewskool.com) | AI coding and system design mocks, scored on 12 skills | ₹399 for one, ₹1,500 for five | Built for software engineers |
-          | [Hello Interview](https://www.hellointerview.com/pricing) | Lessons, an AI tutor and AI mock interviews | From $47 (about ₹4,400) for a month | One live mock in the monthly plan |
-          | [Aced, formerly Exponent](https://www.aced.io/practice/system-design-mock-interviews) | Practice with other candidates, plus AI feedback | Free to start | Quality depends on your partner |
-          | [Adaface](https://www.adaface.com/mock-interview/solutions-architect) | 10 solutions architect questions with a scorecard | Free | Two-minute answers, no full design |
-          | [Human experts on Topmate](https://topmate.io/reports/cost/system-design-interview) | A one-to-one call, usually an hour | ₹999 median | One conversation, and you must book it |
+          **The market is crowded.** Practising system design with an AI interviewer is already common, and several products are free to start.
 
-          General AI chatbots are also a free substitute, but the candidate has to set up and judge the practice alone.
+          | Option | What the candidate gets | Price |
+          |---|---|---|
+          | [DesignRounds](https://designrounds.in/) | AI interviewer and design canvas, scored on six areas. Includes an AI engineering track | Free with one live AI round, paid plan coming |
+          | [Mockingly](https://www.mockingly.ai/) | AI system design mocks, with a readiness score and trends in the paid plan | Free, or $29 a month |
+          | [EngMock](https://engmock.com/system-design) | Voice interviewer, with scores tied to evidence from the session. Includes agent systems | Two free, then from $15 |
+          | [Codemia](https://codemia.io/) | Large problem library, including 18 on agentic AI, with AI feedback | Some problems free |
+          | [tech-interview.ai](https://tech-interview.ai/) | Voice mocks for cloud architecture interviews | Short free trial, $29 for three on a waitlist |
+          | [InterviewSkool](https://interviewskool.com) | AI coding and system design mocks, scored on 12 skills | ₹399 for one, ₹1,500 for five |
+          | [Hello Interview](https://www.hellointerview.com/pricing) | Guided practice and videos, with one live AI mock in the monthly plan | From $47 for a month |
+          | [Human experts on Topmate](https://topmate.io/reports/cost/system-design-interview) | A one-to-one call, usually an hour | ₹999 median |
 
-          **What a candidate gives up with us:** a human expert's judgement and contacts, and a well-known name.
+          Practice with other candidates and general AI chatbots are free substitutes too.
 
-          **Our opening:** we found no product here that is built around AI architect interviews and shows improvement across repeated attempts.
+          **What a candidate gives up with us:** a human expert's judgement, a known name, and in several cases a free product.
 
-          **What is hard to copy:** not the AI model, which anyone can rent. It is original questions reviewed by architects, scores checked against human experts, and evidence that candidates improve.
+          **What is not special:** an AI interviewer, a drawing canvas, follow-up questions or a scored report. Others have them.
 
-          **So what:** we can't win on price. We have to be the most useful practice for one kind of candidate.
+          **Where we might still be different:**
+
+          - One mock that covers what an AI architect round covers: the design, its trade-offs and explaining it to business people.
+          - Scores checked against human architects, with the results published. This is a plan, not something we have done. We did not see this on the pages we read.
+          - A second and third attempt that prove whether a weakness was fixed.
+
+          **What is hard to copy:** not the AI model, which anyone can rent. It is original questions reviewed by architects, and evidence that our scores are right and candidates improve. We have neither yet.
+
+          **So what:** "AI mock interview" is not enough of a reason to build this. We go ahead only if candidates who have tried the free products still see a gap.
 
           This comes from public web pages read in December 2026. We have not tried these products yet, and prices may change.
         questions:
@@ -91,16 +102,63 @@ parts:
           - What can we do that is hard to copy?
       - id: india
         name: Country and regional context
-        status: placeholder
+        status: drafting
         summary: What is different about preparing for interviews in India.
+        body: |
+          **The jobs are growing where Kiran is looking.** In September 2026, hiring for AI and machine learning roles in India [rose 20% in a year, while IT hiring fell 4%](https://indiantelevision.com/mam/india-white-collar-hiring-grows-2-per-cent-in-september-2026/) (Naukri). In May, AI roles for people with [13 to 16 years of experience grew 32%](https://www.naukri.com/blog/naukri-jobspeak-may-2026-white-collar-hiring-remains-stable-in-may-ai-ml-roles-and-insurance-sector-continue-to-lead/).
+
+          **The first group is small, and we can't size it exactly.** We found no published count of architects moving into AI roles. The nearest estimate, from the staffing firm Xpheno, is [18,000 to 20,000 people in India with some AI exposure, of whom 4,000 to 5,000 are true specialists](https://www.businesstoday.in/technology/news/story/indias-ai-talent-gap-only-5000-core-ai-engineers-in-a-pool-of-20000-says-xpheno-515351-2026-02-10). Our group is different: experienced people trying to join that pool. Customer interviews have to test its size.
+
+          **Price:** ₹999 for three AI mocks, against a [₹999 median](https://topmate.io/reports/cost/system-design-interview) for one call with a human expert. Several AI products are free to start, so the price has to be earned.
+
+          **Payment:** UPI first, then cards. UPI handled [24.72 billion payments in November 2026](https://inc42.com/buzz/upi-transactions-fall-2-9-mom-to-24-72-bn-in-november/).
+
+          **Language:** English first, because we expect these interviews to be in English. The interviewer must understand Indian English and Indian examples. Customer interviews will check this.
+
+          **Rules to plan for**
+
+          | Rule | What it means for us | When |
+          |---|---|---|
+          | [Personal data (DPDP)](https://www.barandbench.com/law-firms/view-point/meity-notifies-final-digital-personal-data-protection-rules-2025) | Clear notice and consent, good security, and a way to see, correct or delete data | 13 May 2027 |
+          | [Consumer protection for online sellers](https://www.barandbench.com/law-firms/view-point/consumer-protection-e-commerce-amendment-rules-2026-from-consumer-disclosure-to-platform-governance) | Acknowledge complaints within 48 hours and resolve them within a month. Check each year for misleading design | Yearly check from 1 January 2027 |
+          | [GST](https://cleartax.in/s/gst-registration-limits-increased) | Service businesses must generally register once yearly turnover passes ₹20 lakh | Confirm before the first sale |
+
+          This is our reading, not legal or tax advice. A chartered accountant and a lawyer should confirm it before launch.
+
+          **So what:** demand is rising for a small, senior group. We should win a few hundred of them before widening to other roles.
         questions:
           - How large is the group we want first, and which source supports the number?
           - Which prices, payment methods and languages fit?
           - Which rules on data, consumers and tax apply?
       - id: risks
         name: Risks of inaction and opportunities for value creation
-        status: placeholder
+        status: drafting
         summary: What happens if nothing changes, and who gains if it does.
+        body: |
+          **If nothing changes,** Kiran keeps studying alone and finds the next gap in the next real interview. A failed attempt can also mean a wait: one guide puts it at [6 to 12 months before trying Google again](https://www.educative.io/blog/how-many-times-can-i-attempt-google-interview), though that is not official policy. We don't yet know what this costs a candidate in time or pay, so we will ask.
+
+          **Why help could work.** A review of 47 studies found that people in job-search programmes had [2.67 times higher odds of finding work](https://research.monash.edu/en/publications/effectiveness-of-job-search-interventions-a-meta-analytic-review/) than those without. Those programmes were broader than mock interviews, so this is encouraging but not proof for us.
+
+          **What we can measure, and what is still a guess**
+
+          | Value to the candidate | How we would measure it | Today |
+          |---|---|---|
+          | Weaknesses found before the real interview | Weaknesses the candidate agrees with | A guess |
+          | Real improvement | Change in score from first to last attempt, checked by a human | A guess |
+          | A better sense of being ready | Confidence before the mock, compared with the score | A guess |
+          | More offers | Candidates tell us their results later | A guess, and slow to prove |
+
+          **What could stop the product**
+
+          | Risk | Early warning | What we would do |
+          |---|---|---|
+          | Free rivals are good enough | Candidates can't say why they would pay | Narrow the product, or stop |
+          | The scores are wrong | Human architects disagree with the AI | Don't sell until they agree |
+          | Scores rise only because the mock is repeated | Gains vanish on a new question | Change the question, keep the skill |
+          | The group is too small | Few architects agree to an interview | Widen to senior engineers |
+          | Candidates don't trust us with their answers | They stop at the consent page | Collect less, delete sooner |
+
+          **So what:** the biggest risk is not technology. It is building something candidates can already get free. Section 8 has to test that first.
         questions:
           - What does a candidate lose by continuing to practise alone?
           - What value can we measure, and what is still a guess?
