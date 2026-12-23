@@ -41,16 +41,50 @@ parts:
           - What is in scope for the first version, and what is not?
       - id: trends
         name: Global macroeconomic and technology trends
-        status: placeholder
+        status: drafting
         summary: The outside forces that make this the right or wrong time.
+        body: |
+          **Money is flowing into AI, but the outlook is fragile.** The IMF expects world growth of [3.1% in 2026 and 3.4% in 2027](https://www.khaleejtimes.com/business/ai-investment-props-up-global-growth-but-war-and-debt-threaten-outlook-imf-says). It credits AI investment for the improvement and warns that a fall in AI profits could hurt.
+
+          **Hiring is recovering, mostly for senior people.** US software job adverts are up about 15% since early 2025, but still about 27.5% below pre-pandemic levels. Senior roles made up [71% of the past year's increase](https://officechai.com/ai/us-software-job-postings-are-up-15-since-launch-of-claude-code-while-overall-job-postings-are-down-7-indeed-data/) (Indeed data, to May 2026).
+
+          **AI skills are in demand and keep changing.** Adverts for AI specialists rose [68.9% in 2025, against 8.6% for all jobs](https://www.pwc.com/gx/en/issues/artificial-intelligence/job-barometer/2026/2026-global-ai-jobs-barometer-global-findings.pdf) (PwC, 27 countries). Employers expect [39% of core skills to change by 2030](https://www.weforum.org/publications/the-future-of-jobs-report-2025/in-full/3-skills-outlook/) (World Economic Forum).
+
+          **AI can run a structured interview.** In a trial with 70,000 customer service applicants, those interviewed by AI got [12% more job offers](https://www.chicagobooth.edu/review/does-ai-beat-humans-recruiting), with people making the decisions. About 80% chose the AI when given a choice.
+
+          **AI scoring still needs checking.** One small study found AI judges that [gave consistent scores but often disagreed with people](https://arxiv.org/pdf/2609.13824). It used small, older models. We found no proof yet that AI can judge an architect's design well.
+
+          **What should still matter in three years:** explaining a design aloud and defending its trade-offs. This is our view, not a finding.
+
+          **So what:** Kiran's market is growing, but the skills it tests keep moving. Practice must stay current, and our scores must be checked against human experts.
         questions:
           - How is technology hiring changing worldwide?
           - What can AI models now do well enough in an interview, and what can they not do?
           - Which of these trends would still matter in three years?
       - id: industry
         name: Industry challenges, disruptions and competitive pressures
-        status: placeholder
+        status: drafting
         summary: Who already serves candidates, and where each one stops.
+        body: |
+          | Option | What the candidate gets | Price | Where it stops for Kiran |
+          |---|---|---|---|
+          | [InterviewSkool](https://interviewskool.com) | AI coding and system design mocks, scored on 12 skills | ₹399 for one, ₹1,500 for five | Built for software engineers |
+          | [Hello Interview](https://www.hellointerview.com/pricing) | Lessons, an AI tutor and AI mock interviews | From $47 (about ₹4,400) for a month | One live mock in the monthly plan |
+          | [Aced, formerly Exponent](https://www.aced.io/practice/system-design-mock-interviews) | Practice with other candidates, plus AI feedback | Free to start | Quality depends on your partner |
+          | [Adaface](https://www.adaface.com/mock-interview/solutions-architect) | 10 solutions architect questions with a scorecard | Free | Two-minute answers, no full design |
+          | [Human experts on Topmate](https://topmate.io/reports/cost/system-design-interview) | A one-to-one call, usually an hour | ₹999 median | One conversation, and you must book it |
+
+          General AI chatbots are also a free substitute, but the candidate has to set up and judge the practice alone.
+
+          **What a candidate gives up with us:** a human expert's judgement and contacts, and a well-known name.
+
+          **Our opening:** we found no product here that is built around AI architect interviews and shows improvement across repeated attempts.
+
+          **What is hard to copy:** not the AI model, which anyone can rent. It is original questions reviewed by architects, scores checked against human experts, and evidence that candidates improve.
+
+          **So what:** we can't win on price. We have to be the most useful practice for one kind of candidate.
+
+          This comes from public web pages read in December 2026. We have not tried these products yet, and prices may change.
         questions:
           - Who are the direct rivals, the free substitutes and the human coaches?
           - What would a candidate give up by choosing us?

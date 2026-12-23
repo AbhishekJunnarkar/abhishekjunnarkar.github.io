@@ -838,6 +838,10 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #2f5f
 .sp-sum{margin:6px 0 0 34px;color:var(--ink-soft)}
 .sp-body{margin:12px 0 0 34px}
 .sp-body p,.sp-body ul,.sp-body ol,.sp-body table{margin-bottom:12px}.sp-body ul,.sp-body ol{padding-left:22px}
+.sp-body a{color:var(--accent)}
+.sp-body table{display:block;overflow-x:auto;border-collapse:collapse;font-size:15px}
+.sp-body th,.sp-body td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line);min-width:130px}
+.sp-body th{font-size:13px;font-weight:600;color:var(--muted)}
 .sp-q{margin:12px 0 0 34px}
 .sp-q h4{font-size:13px;font-weight:600;color:var(--muted)}
 .sp-q ul{padding-left:20px;margin-top:4px;font-size:15px;color:var(--muted2)}
