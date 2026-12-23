@@ -62,6 +62,13 @@ shelves. A new story appears by itself on the shelf for its series. To choose
 its place, picture or spine label, add its slug to a shelf in
 `_data/catalogue.yml`. Only published pages show, so there is nothing to hide.
 
+"Study one subject" at the top shows only the pieces on Python, blockchain
+and so on. Subjects are in `_data/subjects.yml`, matched by tag; one appears
+with its first published piece. `/catalogue/?subject=python` opens a subject
+directly. Pieces with a recording play one after another, also with the
+phone locked. Make recordings with `tools/make_audio.py`, which explains its
+set-up, and run it with `--check` after editing a recorded piece.
+
 ## Bringing in full text from Medium
 
 Most Medium stories are member-only, so only their opening could be copied

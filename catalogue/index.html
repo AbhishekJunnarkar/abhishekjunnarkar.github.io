@@ -34,6 +34,25 @@ permalink: /catalogue/
   <h1>Ideas I have worked through, shelf by shelf</h1>
   <p class="st-lede">All {{ total }} stories and field notes on this site, arranged by subject. Pick a book from the shelf, or search and sort below.</p>
 </section>
+<section class="ct-study" id="ct-study" aria-labelledby="ct-study-h" hidden>
+  <div class="ct-pick">
+    <h2 class="st-h2" id="ct-study-h"><label for="ct-subject">Study one subject</label></h2>
+    <select id="ct-subject"><option value="">Choose a subject</option>{% for sj in site.data.subjects %}<option value="{{ sj.id }}">{{ sj.name }}</option>{% endfor %}</select>
+    <button type="button" class="ct-clear" id="ct-clear" hidden>Show every subject</button>
+  </div>
+  <p class="ct-sum" id="ct-sum" aria-live="polite">See only what belongs to it, and listen where there is a recording.</p>
+  <div class="ct-player" id="ct-player" hidden>
+    <p class="ct-now" id="ct-now"></p>
+    <audio id="ct-audio" controls preload="none"></audio>
+    <div class="ct-ctl">
+      <button type="button" id="ct-prev">Previous</button>
+      <button type="button" id="ct-next">Next</button>
+      <label>Speed <select id="ct-rate"><option value="0.8">0.8×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option></select></label>
+      <a id="ct-save" download>Save this one offline</a>
+    </div>
+    <ol class="ct-tracks" id="ct-tracks"></ol>
+  </div>
+</section>
 <nav class="ct-wall" aria-label="Bookshelf of every piece" tabindex="0"><div class="ct-spines">{{ spines }}</div></nav>
 <div class="ct-bar" id="ct-bar" hidden>
   <label class="st-search"><span class="sr">Search the catalogue</span><input type="search" id="ct-q" placeholder="Search the catalogue" autocomplete="off"></label>
