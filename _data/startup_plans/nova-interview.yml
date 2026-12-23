@@ -74,7 +74,7 @@ parts:
           | [Mockingly](https://www.mockingly.ai/) | AI system design mocks, with a readiness score and trends in the paid plan | Free, or $29 a month |
           | [EngMock](https://engmock.com/system-design) | Voice interviewer, with scores tied to evidence from the session. Includes agent systems | Two free, then from $15 |
           | [Codemia](https://codemia.io/) | Large problem library, including 18 on agentic AI, with AI feedback | Some problems free |
-          | [tech-interview.ai](https://tech-interview.ai/) | Voice mocks for cloud and solutions architects | $29 for three |
+          | [tech-interview.ai](https://tech-interview.ai/) | Voice mocks for cloud architecture interviews | Short free trial, $29 for three on a waitlist |
           | [InterviewSkool](https://interviewskool.com) | AI coding and system design mocks, scored on 12 skills | ₹399 for one, ₹1,500 for five |
           | [Hello Interview](https://www.hellointerview.com/pricing) | Guided practice and videos, with one live AI mock in the monthly plan | From $47 for a month |
           | [Human experts on Topmate](https://topmate.io/reports/cost/system-design-interview) | A one-to-one call, usually an hour | ₹999 median |
@@ -88,7 +88,7 @@ parts:
           **Where we might still be different:**
 
           - One mock that covers what an AI architect round covers: the design, its trade-offs and explaining it to business people.
-          - Scores checked against human architects, with the results published. We did not see this on the pages we read.
+          - Scores checked against human architects, with the results published. This is a plan, not something we have done. We did not see this on the pages we read.
           - A second and third attempt that prove whether a weakness was fixed.
 
           **What is hard to copy:** not the AI model, which anyone can rent. It is original questions reviewed by architects, and evidence that our scores are right and candidates improve. We have neither yet.
