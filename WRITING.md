@@ -187,6 +187,12 @@ Career facts that the site, the chat, the MCP server and the agents may use live
 - **Pencil sketch:** every story shows `_includes/sketches/<slug>.svg` under the header. Add a sketch for each new story, or set `sketch: false`.
 - **Video space:** `video: soon` shows a 16:9 "Video explanation, coming soon" player. Replace it with the real video when it exists.
 
+## The Python series
+
+"Python, One Question at a Time" is an ordered series: `ordered: true` in `_data/series.yml` adds previous and next links in the order of its layers, and `quiet: true` keeps the set out of "Latest stories" on the home page. The parcel company in it is invented; never swap in a real one.
+
+Put code in ```` ```python ```` blocks, with its exact output in a ```` ```text ```` block straight after. `python3 tools/check_code.py` runs every story and compares the two (it needs `pytest` installed). Run it after any edit. Explain each block in prose too, because the audio skips code.
+
 ## Listen button (read aloud)
 
 Every story and Field Manual note gets a **Listen** player automatically: it is part of `_layouts/story.html` and `_layouts/field-note.html`, so new stories need nothing extra. It uses the browser's own speech engine (Web Speech API), so there are no audio files and nothing is sent anywhere.

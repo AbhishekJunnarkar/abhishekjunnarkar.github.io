@@ -69,5 +69,5 @@
   blurb: "The patterns underneath everything above"
   color: "#9be0bd"
   layout: rows
-  series: []
-  items: [string-patterns, python-cheat-sheet]
+  series: [python-one-question-at-a-time]
+  items: [python-cheat-sheet, python-variables-and-text, python-decisions-and-loops, python-lists-dictionaries-sets, python-functions-and-scope, python-classes-and-dataclasses, python-errors-files-modules, python-generators-large-files, python-decorators-retry, python-asyncio-threads-gil, python-testing-and-types, rate-limiter-in-python, circuit-breaker-in-python, idempotent-consumer-in-python, vector-search-in-python, llm-evaluation-scorecard-in-python, ai-agent-tool-loop-in-python, two-pointers-sliding-window-python, string-patterns, sorting-and-intervals-in-python, binary-search-and-heaps-python, linked-lists-queues-lru-cache-python, trees-and-graphs-in-python, backtracking-in-python, dynamic-programming-in-python]

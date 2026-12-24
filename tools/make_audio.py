@@ -40,6 +40,13 @@ SKIP = (
     '.st-tags, .st-meta, .fm-toc, .fm-crumbs, .sd-toc, script, style, [aria-hidden="true"]'
 )
 SAY = [("→", " to "), ("&", " and "), ("≈", "about "), ("~", "about "), ("…", "."), ("_", " ")]
+# Code words that a voice would stumble over, as (pattern, spoken form).
+CODE_WORDS = [
+    (r"(\w) ?= ?(\w)", r"\1 equals \2"), (r"(\w)\.(\w+)\(([^()]*)\)", r"\1 dot \2 \3"), (r"(\w)\(\)", r"\1"),
+    (r"\bdeque(s?)\b", r"deck\1"), (r"\basyncio\b", "async I O"), (r"\bAsyncio\b", "Async I O"), (r"\bpytest\b", "pie test"),
+    (r"\bmypy\b", "my pie"), (r"\bJSON\b", "Jason"), (r"\bheapq\b", "heap queue"), (r"\bn log n\b", "N log N"),
+    (r"\border n\b", "order N"),
+]
 HEADER = "# Written by tools/make_audio.py. secs = length, hash = text it was made from.\n"
 
 
@@ -66,6 +73,8 @@ def paragraphs(page):
         if len(text) < 2 or "friend link" in text.lower():
             continue
         text = re.sub(r"(\d)…(\d)", r"\1 to \2", text)
+        for pattern, spoken in CODE_WORDS:
+            text = re.sub(pattern, spoken, text)
         for a, b in SAY:
             text = text.replace(a, b)
         text = re.sub(r"[\U0001F000-\U0001FFFF\u2600-\u27BF\uFE0F]", "", text)
@@ -134,6 +143,7 @@ def main():
             kokoro = Kokoro(str(args.models / "kokoro-v1.0.int8.onnx"), str(args.models / "voices-v1.0.bin"))
         OUT.mkdir(parents=True, exist_ok=True)
         secs = speak(kokoro, parts, target, parts[0][1])
+        data = (yaml.safe_load(DATA.read_text()) if DATA.exists() else None) or {}  # another run may have written
         data[slug] = {"secs": secs, "bytes": target.stat().st_size, "hash": mark}
         DATA.write_text(HEADER + yaml.safe_dump(data, sort_keys=True))
         print(f"{slug}: {secs // 60} min {secs % 60} s")
