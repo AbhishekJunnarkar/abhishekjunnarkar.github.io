@@ -35,6 +35,94 @@ idempotent-consumer-in-python:
   bytes: 1299949
   hash: d8840518c2ae
   secs: 260
+java-1-4-exceptions-regex-nio:
+  bytes: 1193846
+  hash: 9f29b2df3179
+  secs: 239
+java-1-bytecode-and-the-virtual-machine:
+  bytes: 1439283
+  hash: 26a19f5f9061
+  secs: 288
+java-1-to-21-every-version-explained:
+  bytes: 1262969
+  hash: 11fd76842a1f
+  secs: 252
+java-11-var-and-http-client:
+  bytes: 1180777
+  hash: 52f77b8c862a
+  secs: 236
+java-14-switch-expressions-text-blocks:
+  bytes: 1231902
+  hash: 2850b946eb56
+  secs: 246
+java-16-records-explained:
+  bytes: 962965
+  hash: 6144ffa2c743
+  secs: 192
+java-17-sealed-classes:
+  bytes: 1253854
+  hash: 4ff627651a4c
+  secs: 251
+java-2-collections-hashmap-equals:
+  bytes: 1109738
+  hash: fdaec5a13e69
+  secs: 222
+java-21-pattern-matching-switch:
+  bytes: 815257
+  hash: b5a99ead2d78
+  secs: 163
+java-21-sequenced-collections:
+  bytes: 1203477
+  hash: 77b07fb29196
+  secs: 241
+java-21-virtual-threads:
+  bytes: 1234917
+  hash: 57d3b4ab06fe
+  secs: 247
+java-5-concurrency-executors-locks:
+  bytes: 1163024
+  hash: ce884c85e53e
+  secs: 232
+java-5-enums-autoboxing:
+  bytes: 1122596
+  hash: 8acb4439e425
+  secs: 224
+java-5-generics-type-erasure:
+  bytes: 1209699
+  hash: 7aebfbf4c552
+  secs: 242
+java-7-try-with-resources:
+  bytes: 1072428
+  hash: a057d60a582f
+  secs: 214
+java-8-completablefuture:
+  bytes: 1071110
+  hash: e2f1199814ea
+  secs: 214
+java-8-lambdas-functional-interfaces:
+  bytes: 1164335
+  hash: 02c0348240a2
+  secs: 233
+java-8-optional-and-java-time:
+  bytes: 1006076
+  hash: 5925f8a0e995
+  secs: 201
+java-8-streams-explained:
+  bytes: 1069417
+  hash: 10337375f1f7
+  secs: 214
+java-8-to-21-upgrade:
+  bytes: 1767567
+  hash: f11745b1bea5
+  secs: 353
+java-9-modules-explained:
+  bytes: 1327424
+  hash: c67f9ad252c4
+  secs: 265
+java-garbage-collection-g1-zgc:
+  bytes: 1629585
+  hash: eec8bfd8edfc
+  secs: 326
 linked-lists-queues-lru-cache-python:
   bytes: 1301995
   hash: 70c67aedf0a3
