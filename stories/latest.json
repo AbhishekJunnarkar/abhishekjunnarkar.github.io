@@ -1,6 +1,6 @@
 ---
 permalink: /stories/latest.json
 ---
-[{% for p in site.posts limit: 11 %}{% assign s = site.data.series | where: "slug", p.series | first %}
+{% assign latest = site.posts %}{% for q in site.data.series %}{% if q.quiet %}{% assign latest = latest | where_exp: "p", "p.series != q.slug" %}{% endif %}{% endfor %}[{% for p in latest limit: 11 %}{% assign s = site.data.series | where: "slug", p.series | first %}
   {"title": {{ p.title | jsonify }}, "subtitle": {{ p.subtitle | default: "" | jsonify }}, "url": {{ p.url | relative_url | jsonify }}, "date": {{ p.date | date: "%-d %b %Y" | jsonify }}, "series": {{ s.name | jsonify }}, "minutes": {{ p.minutes | default: 3 }}}{% unless forloop.last %},{% endunless %}{% endfor %}
 ]
