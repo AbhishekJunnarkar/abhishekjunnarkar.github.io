@@ -81,6 +81,9 @@
     history.replaceState(null, "", url);
 
     const own = id ? items.filter((it) => it.dataset.subjects.split(" ").includes(id)) : [];
+    // A subject can name the shelf that its listening order starts with.
+    const first = option && option.dataset.first;
+    if (first) own.sort((a, b) => (b.closest(".ct-shelf").dataset.shelf === first) - (a.closest(".ct-shelf").dataset.shelf === first));
     tracks = own.filter((it) => it.dataset.audio).map((it) => ({
       title: it.dataset.title, src: it.dataset.audio, secs: +it.dataset.secs,
     }));

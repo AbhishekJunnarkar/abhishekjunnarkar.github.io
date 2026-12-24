@@ -37,7 +37,7 @@ permalink: /catalogue/
 <section class="ct-study" id="ct-study" aria-labelledby="ct-study-h" hidden>
   <div class="ct-pick">
     <h2 class="st-h2" id="ct-study-h"><label for="ct-subject">Study one subject</label></h2>
-    <select id="ct-subject"><option value="">Choose a subject</option>{% for sj in site.data.subjects %}<option value="{{ sj.id }}">{{ sj.name }}</option>{% endfor %}</select>
+    <select id="ct-subject"><option value="">Choose a subject</option>{% for sj in site.data.subjects %}<option value="{{ sj.id }}"{% if sj.first %} data-first="{{ sj.first }}"{% endif %}>{{ sj.name }}</option>{% endfor %}</select>
     <button type="button" class="ct-clear" id="ct-clear" hidden>Show every subject</button>
   </div>
   <p class="ct-sum" id="ct-sum" aria-live="polite">See only what belongs to it, and listen where there is a recording.</p>

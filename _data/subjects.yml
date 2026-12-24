@@ -11,7 +11,7 @@
 - {id: togaf, name: "TOGAF", tags: [TOGAF], items: [togaf-in-practice]}
 - {id: blockchain, name: "Blockchain", tags: [Blockchain], items: [maersk-blockchain-trust]}
 - {id: cloud, name: "Cloud and migration", tags: [Cloud, AWS DMS, Migration, SageMaker, Cloudflare Workers], items: [cdc-database-migration]}
-- {id: python, name: "Python", tags: [Python], items: []}
+- {id: python, name: "Python", tags: [Python], items: [], first: code}  # first = the shelf its audio starts with
 - {id: java, name: "Java", tags: [Java], items: [java-spring-idioms, oop-python-vs-java]}
 - {id: leadership, name: "Leadership", tags: [Leadership, AI leadership, CTAIO, Change, Books], items: []}
 - {id: strategy, name: "Strategy", tags: [Strategy, Operating model, Value, Innovation], items: []}

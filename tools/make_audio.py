@@ -117,6 +117,8 @@ def main():
     ap.add_argument("slugs", nargs="*")
     ap.add_argument("--site", type=pathlib.Path, required=True)
     ap.add_argument("--models", type=pathlib.Path)
+    ap.add_argument("--threads", type=int, default=0,
+                    help="processor threads to use; four runs with --threads 1 beat one run with four")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--text", action="store_true", help="print what would be read, and stop")
     args = ap.parse_args()
@@ -138,15 +140,20 @@ def main():
             print(f"{slug}: unchanged")
             continue
         if kokoro is None:
+            import onnxruntime
             from kokoro_onnx import Kokoro
 
-            kokoro = Kokoro(str(args.models / "kokoro-v1.0.int8.onnx"), str(args.models / "voices-v1.0.bin"))
+            options = onnxruntime.SessionOptions()
+            options.intra_op_num_threads = args.threads
+            session = onnxruntime.InferenceSession(
+                str(args.models / "kokoro-v1.0.int8.onnx"), options, providers=["CPUExecutionProvider"])
+            kokoro = Kokoro.from_session(session, str(args.models / "voices-v1.0.bin"))
         OUT.mkdir(parents=True, exist_ok=True)
         secs = speak(kokoro, parts, target, parts[0][1])
         data = (yaml.safe_load(DATA.read_text()) if DATA.exists() else None) or {}  # another run may have written
         data[slug] = {"secs": secs, "bytes": target.stat().st_size, "hash": mark}
         DATA.write_text(HEADER + yaml.safe_dump(data, sort_keys=True))
-        print(f"{slug}: {secs // 60} min {secs % 60} s")
+        print(f"{slug}: {secs // 60} min {secs % 60} s", flush=True)
 
 
 if __name__ == "__main__":

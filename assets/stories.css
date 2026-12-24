@@ -764,7 +764,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #2f5f
 .ct-spine:hover,.ct-spine:focus-visible{translate:0 -8px}
 .ct-spine:focus-visible{outline-offset:-3px}
 .ct-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:32px 0 0}
-.ct-bar[hidden],.ct-item[hidden],.ct-shelf[hidden]{display:none}
+.ct-bar[hidden],.ct-item[hidden],.ct-cards .ct-item[hidden],.ct-shelf[hidden]{display:none}
 .ct-bar .st-search{flex:1 1 260px}.ct-bar .st-search input{width:100%;min-height:46px;font-size:16px}
 .ct-sort{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted2)}
 .ct-sort select{font:inherit;font-size:16px;color:var(--ink);min-height:46px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff}
