@@ -47,6 +47,15 @@ CODE_WORDS = [
     (r"\bmypy\b", "my pie"), (r"\bJSON\b", "Jason"), (r"\bheapq\b", "heap queue"), (r"\bn log n\b", "N log N"),
     (r"\border n\b", "order N"),
 ]
+# The same for pages whose slug starts with "java-". Kept apart so that the
+# recordings of other pages don't count as out of date.
+JAVA_WORDS = [
+    (r"-XX:\+HeapDumpOnOutOfMemoryError", "the option heap dump on out of memory error"), (r"--?(add-opens|ea)\b", r"\1"),
+    (r"\bea\b", "E A"), (r"\? (extends|super)", r"question mark \1"), (r"(\w)<>\((\w+)\.(\w+)\(\)\)", r"\1 of \2 dot \3"),
+    (r"(\w)<(\w+)>", r"\1 of \2"), (r"@(\w)", r"at \1"), (r"\bT\(\)", "T"), (r"(\w)\((var \w+)\)", r"\1, \2"), (r"\+\+", " plus plus"),
+    (r"\b([A-Za-z]\w+)\.(?=[A-Za-z])", r"\1 dot "), (r"\bjavax\b", "java X"), (r"\bNIO\b", "N I O"), (r"\bJAX(B|-WS)\b", r"Jax \1"),
+    (r"\bj(deps|link|shell|webserver)\b", r"J \1"), (r"\bJShell\b", "J Shell"), (r"\bjdeprscan\b", "J depr scan"), (r"([a-z])([A-Z])", r"\1 \2"),
+]
 HEADER = "# Written by tools/make_audio.py. secs = length, hash = text it was made from.\n"
 
 
@@ -73,7 +82,7 @@ def paragraphs(page):
         if len(text) < 2 or "friend link" in text.lower():
             continue
         text = re.sub(r"(\d)…(\d)", r"\1 to \2", text)
-        for pattern, spoken in CODE_WORDS:
+        for pattern, spoken in (JAVA_WORDS if page.parent.name.startswith("java-") else []) + CODE_WORDS:
             text = re.sub(pattern, spoken, text)
         for a, b in SAY:
             text = text.replace(a, b)
