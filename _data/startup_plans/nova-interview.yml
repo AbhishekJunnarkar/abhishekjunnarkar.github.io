@@ -406,8 +406,155 @@ parts:
           - Which decisions are hard to reverse?
       - id: low-level-design
         name: Low-level design
-        status: placeholder
+        status: drafting
         summary: Tables, APIs, states, classes and tests, ready to build from.
+        body: |
+          **Status:** first version, written before the customer interviews. Nothing is built yet. The payment, credit and attempt rules below passed a small test on a local copy of D1, Cloudflare's database.
+
+          **Where the data lives**
+
+          | Table | Holds | Rule that protects it |
+          |---|---|---|
+          | `users` | Email, consent version, deletion date | One account per email |
+          | `orders` | Who is buying, amount, Razorpay order ID | The server sets the price, never the browser |
+          | `payment_events` | Each message from Razorpay, exactly as received | Event ID is unique |
+          | `payments` | Razorpay payment ID and its order | One payment per order |
+          | `credit_entries` | +3 bought, -1 used, or a refund | One entry per payment, mock or refund |
+          | `question_versions` | Question, private notes, scoring guide, parts | A published version never changes |
+          | `mocks` | Owner and question family | Created together with its "used" entry |
+          | `attempts` | Mock, number, question version, state | One counted attempt for each number, 1 to 3 |
+          | `reports` | Ratings, quotes, total, AI model, scoring version | One current report per attempt |
+
+          Answers and drawings stay in the interview room's own storage, not in this database. Each answer has an ID that is unique in its room.
+
+          Every attempt records its parts, such as `design` and, if we add it, `python`. The Python task can then be added without changing the tables.
+
+          **The rules that matter most**
+
+          ```sql
+          CREATE TABLE credit_entries (
+            id      INTEGER PRIMARY KEY,
+            user_id TEXT NOT NULL REFERENCES users(id),
+            kind    TEXT NOT NULL,
+            ref_id  TEXT NOT NULL,  -- payment, mock or refund ID
+            change  INTEGER NOT NULL,
+            CHECK ((kind = 'bought'   AND change = 3)
+                OR (kind = 'used'     AND change = -1)
+                OR (kind = 'refunded' AND change BETWEEN -3 AND -1)),
+            UNIQUE (kind, ref_id)
+          );
+
+          -- Attempts that failed through our fault don't count.
+          CREATE UNIQUE INDEX one_per_number
+            ON attempts (mock_id, number) WHERE state <> 'void';
+          CREATE UNIQUE INDEX one_per_question
+            ON attempts (mock_id, question_id) WHERE state <> 'void';
+          ```
+
+          **Starting a mock.** One statement checks the balance and uses the credit, so two open tabs can't spend the same one. The mock is created in the same transaction.
+
+          ```sql
+          INSERT INTO credit_entries (user_id, kind, ref_id, change)
+          SELECT ?1, 'used', ?2, -1
+          WHERE (SELECT COALESCE(SUM(change), 0)
+                 FROM credit_entries WHERE user_id = ?1) > 0
+          ON CONFLICT DO NOTHING;
+          ```
+
+          **The life of an attempt**
+
+          <div class="sp-diagram">
+          <svg viewBox="0 0 860 210" role="img" aria-labelledby="ld-t">
+          <title id="ld-t">An attempt moves from ready to live, then scoring, then done. A live attempt can pause if the AI is down and resume when it recovers. If it can't recover, the paused attempt becomes void and doesn't count.</title>
+          <defs><marker id="lda" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#59627E"/></marker></defs>
+          <rect x="10" y="30" width="130" height="46" rx="12" fill="#FFFFFF" stroke="#CED5E0" stroke-width="1.2"/>
+          <text x="75" y="58" text-anchor="middle" font-size="15" font-weight="600" fill="#020C21">Ready</text>
+          <rect x="245" y="30" width="130" height="46" rx="12" fill="#E3EDFA" stroke="#4A78B0" stroke-width="2"/>
+          <text x="310" y="58" text-anchor="middle" font-size="15" font-weight="600" fill="#020C21">Live</text>
+          <rect x="480" y="30" width="130" height="46" rx="12" fill="#FFFFFF" stroke="#CED5E0" stroke-width="1.2"/>
+          <text x="545" y="58" text-anchor="middle" font-size="15" font-weight="600" fill="#020C21">Scoring</text>
+          <rect x="715" y="30" width="130" height="46" rx="12" fill="#FFFFFF" stroke="#CED5E0" stroke-width="1.2"/>
+          <text x="780" y="58" text-anchor="middle" font-size="15" font-weight="600" fill="#020C21">Done</text>
+          <rect x="245" y="150" width="130" height="46" rx="12" fill="#FFFFFF" stroke="#CED5E0" stroke-width="1.2"/>
+          <text x="310" y="178" text-anchor="middle" font-size="15" font-weight="600" fill="#020C21">Paused</text>
+          <rect x="480" y="150" width="130" height="46" rx="12" fill="#FFFFFF" stroke="#CED5E0" stroke-width="1.2"/>
+          <text x="545" y="178" text-anchor="middle" font-size="15" font-weight="600" fill="#020C21">Void</text>
+          <path d="M140 53H242" fill="none" stroke="#59627E" stroke-width="1.6" marker-end="url(#lda)"/>
+          <path d="M375 53H477" fill="none" stroke="#59627E" stroke-width="1.6" marker-end="url(#lda)"/>
+          <path d="M610 53H712" fill="none" stroke="#59627E" stroke-width="1.6" marker-end="url(#lda)"/>
+          <path d="M290 76V147" fill="none" stroke="#59627E" stroke-width="1.6" marker-end="url(#lda)"/>
+          <path d="M330 150V79" fill="none" stroke="#59627E" stroke-width="1.6" marker-end="url(#lda)"/>
+          <path d="M375 173H477" fill="none" stroke="#59627E" stroke-width="1.6" marker-end="url(#lda)"/>
+          <text x="191" y="44" text-anchor="middle" font-size="12.5" fill="#4D5B77">Start</text>
+          <text x="426" y="44" text-anchor="middle" font-size="12.5" fill="#4D5B77">Time ends</text>
+          <text x="661" y="44" text-anchor="middle" font-size="12.5" fill="#4D5B77">Report saved</text>
+          <text x="281" y="117" text-anchor="end" font-size="12.5" fill="#4D5B77">AI is down</text>
+          <text x="339" y="117" font-size="12.5" fill="#4D5B77">AI is back</text>
+          <text x="426" y="164" text-anchor="middle" font-size="12.5" fill="#4D5B77">Can't recover</text>
+          </svg>
+          </div>
+
+          Each move names the state it expects, such as "change to scoring only if live". If two requests race, only one succeeds. "Paused" exists only inside the room. The database still shows "live".
+
+          **The APIs**
+
+          | Call | Accepts and returns | Safe to repeat? |
+          |---|---|---|
+          | `POST /orders` | Request ID. Returns a Razorpay order | Yes, the same request ID returns the same order |
+          | `POST /webhooks/razorpay` | Signed message. Returns 200 once it is saved | Yes, by event ID and payment ID |
+          | `POST /mocks` | Mock ID made by the browser. Returns the mock, or "no credits left" | Yes, by mock ID |
+          | `POST /mocks/{id}/attempts` | Attempt number. Returns the attempt | Yes, an open attempt is returned again |
+          | `GET /attempts/{id}/live` | Last message number seen. Opens the live connection | Yes, it continues from that message |
+          | `GET /attempts/{id}/report` | Returns the report, or "scoring" | Yes |
+          | `DELETE /me` | Starts deletion | Yes |
+
+          Every call except the Razorpay one needs a signed-in user and checks that the mock or attempt belongs to them.
+
+          **Messages in the room**
+
+          - The browser sends `answer` with an ID, a part and the text. The room stores it first, then replies `saved`. If the same ID arrives again, it replies `saved` and does nothing else.
+          - The browser sends `drawing` as a list of boxes and arrows. The room keeps the latest one with each answer.
+          - The room sends `question`, `clock` and `ended`. The room's clock decides when time is up, not the browser's.
+
+          **Payments.** Razorpay's guide says that messages [can arrive twice or out of order](https://razorpay.com/docs/webhooks/validate-test/), and that the signature must be checked against the raw message. So we check it, save it, reply, and only then add credits. A second payment for the same order adds nothing and is marked for a refund.
+
+          **When a step is lost.** Cloudflare's queue [can deliver a message twice](https://developers.cloudflare.com/queues/reference/delivery-guarantees/), so saving a report twice changes nothing. The room's timer [stops retrying after six failures](https://developers.cloudflare.com/durable-objects/api/alarms/). A check every few minutes therefore finds attempts stuck in "live" or "scoring" and restarts that step.
+
+          **The parts of the code**
+
+          | Part | Its one job |
+          |---|---|
+          | `InterviewRoom` | Owns the clock, the answers and the live connection |
+          | `Interviewer` | Turns the conversation so far into the next question |
+          | `Scorer` | Asks the AI for ratings and quotes |
+          | `QuoteChecker` | Rejects any quote that isn't in the answer it points to |
+          | `CreditLedger` | The only code that adds or uses credits |
+          | `PaymentInbox` | Checks, saves and processes Razorpay messages |
+          | `Sweeper` | Finds stuck attempts and missing payments |
+
+          `Interviewer` and `Scorer` hide the AI provider, so tests can use a fake one and we can change models later.
+
+          **Tests that must pass before launch**
+
+          | Test | Expected result | Status |
+          |---|---|---|
+          | The same payment is processed three times | Three credits, not nine | Passed locally |
+          | Five mocks start at once with two credits | Two start | Passed locally |
+          | A fourth attempt, or a repeated question | The database refuses | Passed locally |
+          | Two reports arrive for one attempt | The first is kept | Passed locally |
+          | The connection drops in the middle of an answer | Nothing marked "saved" is lost | To build |
+          | The room restarts during an interview | The clock and answers are unchanged | To build |
+          | The AI invents a quote | The report is rejected and scored again | To build |
+          | One candidate opens another's report | "Not found" | To build |
+          | A candidate asks for deletion | Answers and reports are gone from every store | To build |
+
+          **Still to decide**
+
+          - Whether the first mock includes the Python task. If its code must run, it should run in the candidate's own browser, never on our server.
+          - How candidates sign in, because Cloudflare doesn't include this for us.
+          - How long to keep answers, and which payment records the law makes us keep after deletion.
+
+          **So what:** the database itself blocks double credits and extra attempts, every call is safe to repeat, and the hardest tests are written down before any code.
         questions:
           - Which tables, keys and rules protect the data?
           - What does each API accept and return, and is it safe to repeat?
