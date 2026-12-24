@@ -4,7 +4,7 @@
 # customer names, keys and anything confidential out of this file.
 # To plan another idea, copy this file and startup/novainterview.html.
 idea: nova-interview
-updated: 2026-12-23
+updated: 2026-12-24
 intro: The plan for NovaInterview, from the problem to a running product. Sections marked “To write” are placeholders that list the questions they have to answer.
 statuses:
   - { id: placeholder, name: To write }
@@ -291,8 +291,115 @@ parts:
           - What result would make us change or stop the idea?
       - id: system-design
         name: System design
-        status: placeholder
+        status: drafting
         summary: Requirements, size, architecture, main flows and trade-offs.
+        body: |
+          **Status:** first version, written before the customer interviews. Their answers may change the scope. Nothing is built yet.
+
+          **What the first version must do**
+
+          - Let a candidate sign in, buy three mocks and see which attempts are left.
+          - Run a timed interview of about 45 minutes, with typed answers and a drawing board.
+          - Ask follow-up questions about what the candidate wrote and drew.
+          - Bring the candidate back to the same point after a lost connection.
+          - Show a summary of weaknesses that quotes the candidate's own answers.
+          - Delete the candidate's data when asked.
+
+          A short Python task is proposed but not decided. **Left out for now:** voice, a mobile app, and mocks for other roles.
+
+          **How well it must work.** These are targets to test, not results.
+
+          | Quality | Target |
+          |---|---|
+          | The interviewer starts to reply | Within 3 seconds, for 95% of answers |
+          | Lost answers | None, once the screen says "saved" |
+          | Report ready | Within 5 minutes |
+          | Payments | One payment adds exactly three mocks, never more or fewer |
+          | Working time | 99.5% of each month |
+
+          **How big it needs to be.** Suppose 1,000 candidates each take four mocks a month. That is about 133 a day. If 60% start between 7 pm and 11 pm, about 15 run at once. Traffic is small, so the hard parts are fair scores and never losing an answer.
+
+          **The main parts**
+
+          <div class="sp-diagram">
+          <svg viewBox="0 0 860 330" role="img" aria-labelledby="sd-t">
+          <title id="sd-t">The browser talks to the API, which opens one interview room per attempt. The room talks to the AI interviewer. Finished interviews go through a queue to the scorer, and the report is saved in the database. Razorpay sends signed payment messages to the API.</title>
+          <defs><marker id="sda" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#59627E"/></marker></defs>
+          <rect x="10" y="24" width="170" height="62" rx="12" fill="#FFFFFF" stroke="#CED5E0" stroke-width="1.2"/>
+          <text x="95" y="51" text-anchor="middle" font-size="15" font-weight="600" fill="#020C21">Browser</text>
+          <text x="95" y="71" text-anchor="middle" font-size="12.5" fill="#4D5B77">Answers and drawing</text>
+          <rect x="235" y="24" width="170" height="62" rx="12" fill="#FFFFFF" stroke="#CED5E0" stroke-width="1.2"/>
+          <text x="320" y="51" text-anchor="middle" font-size="15" font-weight="600" fill="#020C21">API</text>
+          <text x="320" y="71" text-anchor="middle" font-size="12.5" fill="#4D5B77">Sign-in, orders, reports</text>
+          <rect x="460" y="24" width="170" height="62" rx="12" fill="#E3EDFA" stroke="#4A78B0" stroke-width="2"/>
+          <text x="545" y="51" text-anchor="middle" font-size="15" font-weight="600" fill="#020C21">Interview room</text>
+          <text x="545" y="71" text-anchor="middle" font-size="12.5" fill="#4D5B77">One per attempt</text>
+          <rect x="680" y="24" width="170" height="62" rx="12" fill="#FFFFFF" stroke="#CED5E0" stroke-width="1.2"/>
+          <text x="765" y="51" text-anchor="middle" font-size="15" font-weight="600" fill="#020C21">AI interviewer</text>
+          <text x="765" y="71" text-anchor="middle" font-size="12.5" fill="#4D5B77">Follow-up questions</text>
+          <rect x="10" y="220" width="170" height="62" rx="12" fill="#FFFFFF" stroke="#CED5E0" stroke-width="1.2"/>
+          <text x="95" y="247" text-anchor="middle" font-size="15" font-weight="600" fill="#020C21">Razorpay</text>
+          <text x="95" y="267" text-anchor="middle" font-size="12.5" fill="#4D5B77">Takes the payment</text>
+          <rect x="235" y="220" width="170" height="62" rx="12" fill="#FFFFFF" stroke="#CED5E0" stroke-width="1.2"/>
+          <text x="320" y="247" text-anchor="middle" font-size="15" font-weight="600" fill="#020C21">Database</text>
+          <text x="320" y="267" text-anchor="middle" font-size="12.5" fill="#4D5B77">Credits and reports</text>
+          <rect x="460" y="220" width="170" height="62" rx="12" fill="#FFFFFF" stroke="#CED5E0" stroke-width="1.2"/>
+          <text x="545" y="247" text-anchor="middle" font-size="15" font-weight="600" fill="#020C21">Queue</text>
+          <text x="545" y="267" text-anchor="middle" font-size="12.5" fill="#4D5B77">Retries if scoring fails</text>
+          <rect x="680" y="220" width="170" height="62" rx="12" fill="#FFFFFF" stroke="#CED5E0" stroke-width="1.2"/>
+          <text x="765" y="247" text-anchor="middle" font-size="15" font-weight="600" fill="#020C21">AI scorer</text>
+          <text x="765" y="267" text-anchor="middle" font-size="12.5" fill="#4D5B77">Checked by code</text>
+          <path d="M180 55H232" fill="none" stroke="#59627E" stroke-width="1.6" marker-end="url(#sda)"/>
+          <path d="M405 55H457" fill="none" stroke="#59627E" stroke-width="1.6" marker-end="url(#sda)"/>
+          <path d="M630 55H677" fill="none" stroke="#59627E" stroke-width="1.6" marker-end="url(#sda)"/>
+          <path d="M320 86V217" fill="none" stroke="#59627E" stroke-width="1.6" marker-end="url(#sda)"/>
+          <path d="M545 86V217" fill="none" stroke="#59627E" stroke-width="1.6" marker-end="url(#sda)"/>
+          <path d="M630 251H677" fill="none" stroke="#59627E" stroke-width="1.6" marker-end="url(#sda)"/>
+          <path d="M765 282V306H320V285" fill="none" stroke="#59627E" stroke-width="1.6" marker-end="url(#sda)"/>
+          <path d="M95 220V152H280V89" fill="none" stroke="#59627E" stroke-width="1.6" marker-end="url(#sda)"/>
+          <text x="104" y="144" font-size="12.5" fill="#4D5B77">Signed message</text>
+          <text x="553" y="156" font-size="12.5" fill="#4D5B77">When time ends</text>
+          <text x="500" y="323" font-size="12.5" fill="#4D5B77">Report</text>
+          </svg>
+          </div>
+
+          **One interview, step by step**
+
+          1. The first attempt uses one of the three mocks. The API opens a new room for every attempt.
+          2. The room saves each answer, then confirms "saved". A repeated answer is ignored.
+          3. The room sends the conversation and the drawing, described in words, to the AI interviewer.
+          4. When time ends, the room puts the interview in a queue for scoring.
+          5. The AI scorer rates each skill and quotes the candidate. Code checks that every quote is real, and works out the total.
+          6. The report shows each weakness, a stronger answer and what to practise. On a retry, it also shows what improved.
+
+          **When something fails**
+
+          | Failure | What happens |
+          |---|---|
+          | The candidate loses the connection | The clock keeps running, and they rejoin at the same point |
+          | The AI is slow or down | The clock pauses. If it can't recover, the attempt is returned |
+          | Scoring fails | The queue tries again, then a person is told |
+          | A payment message is lost | A daily check against Razorpay adds the missing mocks |
+
+          **Cloudflare or Supabase?**
+
+          | | Cloudflare | Supabase |
+          |---|---|---|
+          | Live interview room | Built for it: one small server with its own storage per attempt | Needs extra design to keep one clock and one order of answers |
+          | Database | D1, which is simple but has fewer features | Full Postgres, which is stronger for reports and complex queries |
+          | Sign-in | We build it or add a service | Included |
+          | Data kept in India | [Not guaranteed](https://developers.cloudflare.com/d1/configuration/data-location/) | [Mumbai can be chosen](https://supabase.com/docs/guides/platform/regions) |
+          | Free plan | Doesn't pause when it is quiet | [Pauses after a week without use](https://supabase.com/pricing) |
+
+          **Our choice:** Cloudflare, because the live room is the hardest part. We would change if a customer needs data kept in India, or if reporting outgrows D1. Using Supabase only for sign-in and data, with Cloudflare for the room, is the fallback. Either way, answers also go to the AI provider, and the privacy notice must say so.
+
+          **Decisions that are hard to reverse**
+
+          - **Credits are a list of entries,** not one number that is overwritten, so every mock can be traced to a payment.
+          - **A published question never changes.** A new version is added instead, so old scores still make sense.
+          - **Every report keeps its AI model and scoring version,** so scores can be compared fairly later.
+
+          **So what:** one room owns each interview, scoring happens afterwards, and code checks what the AI says. Section 10 turns this into tables and APIs.
         questions:
           - What must the first version do, and how well?
           - What are the main parts, and what happens when one fails?

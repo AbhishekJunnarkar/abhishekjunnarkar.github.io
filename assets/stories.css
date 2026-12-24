@@ -842,6 +842,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #2f5f
 .sp-body table{display:block;overflow-x:auto;border-collapse:collapse;font-size:15px}
 .sp-body th,.sp-body td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line);min-width:130px}
 .sp-body th{font-size:13px;font-weight:600;color:var(--muted)}
+.sp-diagram{overflow-x:auto;margin:4px 0 16px}.sp-diagram svg{display:block;width:100%;min-width:680px;height:auto;font-family:inherit}
 .sp-q{margin:12px 0 0 34px}
 .sp-q h4{font-size:13px;font-weight:600;color:var(--muted)}
 .sp-q ul{padding-left:20px;margin-top:4px;font-size:15px;color:var(--muted2)}
