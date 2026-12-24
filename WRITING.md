@@ -193,6 +193,10 @@ Career facts that the site, the chat, the MCP server and the agents may use live
 
 Put code in ```` ```python ```` blocks, with its exact output in a ```` ```text ```` block straight after. `python3 tools/check_code.py` runs every story and compares the two (it needs `pytest` installed). Run it after any edit. Explain each block in prose too, because the audio skips code.
 
+## The Java series
+
+"Java, One Version at a Time" follows the same pattern, from Java 1 to 21, with the same invented parcel company. `python3 tools/check_java.py` runs its code and needs a JDK 21. `java: 8` in the front matter compiles the story for Java 8, so it can't use anything newer by accident. A ```` ```text ```` block that starts with `error:` means that the code above it must fail to compile with that message. Give a record's compact constructor the word `public`, or it won't run in `jshell`.
+
 ## Listen button (read aloud)
 
 Every story and Field Manual note gets a **Listen** player automatically: it is part of `_layouts/story.html` and `_layouts/field-note.html`, so new stories need nothing extra. It uses the browser's own speech engine (Web Speech API), so there are no audio files and nothing is sent anywhere.

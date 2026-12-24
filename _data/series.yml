@@ -134,3 +134,29 @@
     - name: Patterns for problems
       note: Ways of thinking that turn hard puzzles into short ones
       stories: [two-pointers-sliding-window-python, sorting-and-intervals-in-python, binary-search-and-heaps-python, linked-lists-queues-lru-cache-python, trees-and-graphs-in-python, backtracking-in-python, dynamic-programming-in-python]
+
+- slug: java-one-version-at-a-time
+  name: "Java, One Version at a Time"
+  short: Java
+  ordered: true
+  quiet: true
+  blurb: How Java grew from version 1 to version 21, one curious question at a time. The parcel company in the stories is invented, and all the code has been run.
+  layers:
+    - name: The map
+      note: All twenty-one versions in one sitting
+      stories: [java-1-to-21-every-version-explained]
+    - name: The foundation
+      note: Java 1 to 1.4
+      stories: [java-1-bytecode-and-the-virtual-machine, java-2-collections-hashmap-equals, java-1-4-exceptions-regex-nio]
+    - name: The type system grows up
+      note: Java 5 to 7
+      stories: [java-5-generics-type-erasure, java-5-enums-autoboxing, java-5-concurrency-executors-locks, java-7-try-with-resources]
+    - name: The big turn
+      note: Java 8
+      stories: [java-8-lambdas-functional-interfaces, java-8-streams-explained, java-8-optional-and-java-time, java-8-completablefuture]
+    - name: The clean-up
+      note: Java 9 to 17, and a look at memory across all versions
+      stories: [java-9-modules-explained, java-11-var-and-http-client, java-14-switch-expressions-text-blocks, java-16-records-explained, java-17-sealed-classes, java-garbage-collection-g1-zgc]
+    - name: Waiting becomes cheap
+      note: Java 21, and how to get there
+      stories: [java-21-virtual-threads, java-21-pattern-matching-switch, java-21-sequenced-collections, java-8-to-21-upgrade]

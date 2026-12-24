@@ -861,3 +861,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #2f5f
 .st-prose pre:has(>code.language-text){background:rgba(255,255,255,.72);color:var(--ink);border:1px solid var(--glass-border)}
 .st-prose pre:has(>code.language-text)::before{content:"Prints";display:block;margin-bottom:6px;font-family:inherit;font-size:12px;color:var(--muted)}
 .st-prose pre>code.language-text{color:inherit}
+.st-prose .refused pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.st-prose .refused pre:has(>code.language-text)::before{content:"The compiler refuses"}
+.st-prose .refused code{white-space:inherit}
+/* Code words inside a question stay in the sentence */
+.st-prose .fm-q summary{display:block;position:relative;padding-left:52px;overflow-wrap:anywhere}
+.st-prose .fm-q summary::before{position:absolute;left:18px;top:15px}

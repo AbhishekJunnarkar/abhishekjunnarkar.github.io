@@ -15,7 +15,7 @@
   tags: [Evaluation, Explainability, Risk, AI governance, Reliability, AI value]
 - name: Builder's Toolkit
   color: "#5fd39b"
-  tags: [Python, Algorithms, Claude, AI tooling, AWS, SageMaker, AWS DMS, Migration, GenAI, Cost]
+  tags: [Python, Java, Algorithms, Claude, AI tooling, AWS, SageMaker, AWS DMS, Migration, GenAI, Cost]
 - name: Leadership
   color: "#ffb35c"
   tags: [Leadership, AI leadership, CTAIO, Books, Habits, Decision making, Change, Careers]
