@@ -53,6 +53,20 @@ layout: base
   </aside>
   {% endif %}
 
+  {%- if s.ordered -%}
+  {%- assign order = "" | split: "" -%}
+  {%- for l in s.layers -%}{%- assign order = order | concat: l.stories -%}{%- endfor -%}
+  {%- for slug in order -%}{%- if slug == page.slug -%}
+    {%- assign after = forloop.index -%}
+    {%- if forloop.index0 > 0 -%}{%- assign before = forloop.index0 | minus: 1 -%}{%- assign prev_slug = order[before] -%}{%- assign prev = site.posts | where: "slug", prev_slug | first -%}{%- endif -%}
+    {%- assign next_slug = order[after] -%}{%- if next_slug -%}{%- assign next = site.posts | where: "slug", next_slug | first -%}{%- endif -%}
+  {%- endif -%}{%- endfor -%}
+  <nav class="st-step" aria-label="Previous and next in {{ s.name }}">
+    {% if prev %}<a href="{{ prev.url | relative_url }}" rel="prev"><span>Previous</span><b>{{ prev.title | split: ":" | first }}</b></a>{% endif %}
+    {% if next %}<a class="is-next" href="{{ next.url | relative_url }}" rel="next"><span>Next</span><b>{{ next.title | split: ":" | first }}</b></a>{% endif %}
+  </nav>
+  {%- endif %}
+
   <nav class="st-series-nav" aria-label="More in {{ s.name }}">
     <h2>More in {{ s.name }}</h2>
     {% include series-map.html series=s compact=true %}

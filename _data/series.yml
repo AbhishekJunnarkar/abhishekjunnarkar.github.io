@@ -114,3 +114,23 @@
     - name: Data and telemetry
       note: Measuring honestly, at a known cost
       stories: [design-a-live-page-view-counter]
+
+- slug: python-one-question-at-a-time
+  name: "Python, One Question at a Time"
+  short: Python
+  ordered: true   # shows previous and next links, in the order below
+  quiet: true     # keeps the set out of "Latest stories" on the home page
+  blurb: Short pieces on the language and the patterns underneath it, each starting from one curious question. The parcel company in them is invented, and all the code has been run.
+  layers:
+    - name: The basics
+      note: The cheat sheet, one part at a time
+      stories: [python-variables-and-text, python-decisions-and-loops, python-lists-dictionaries-sets, python-functions-and-scope, python-classes-and-dataclasses, python-errors-files-modules]
+    - name: Going deeper
+      note: What makes Python feel like Python
+      stories: [python-generators-large-files, python-decorators-retry, python-asyncio-threads-gil, python-testing-and-types]
+    - name: Small machines
+      note: Little versions of the parts that real systems rely on
+      stories: [rate-limiter-in-python, circuit-breaker-in-python, idempotent-consumer-in-python, vector-search-in-python, llm-evaluation-scorecard-in-python, ai-agent-tool-loop-in-python]
+    - name: Patterns for problems
+      note: Ways of thinking that turn hard puzzles into short ones
+      stories: [two-pointers-sliding-window-python, sorting-and-intervals-in-python, binary-search-and-heaps-python, linked-lists-queues-lru-cache-python, trees-and-graphs-in-python, backtracking-in-python, dynamic-programming-in-python]

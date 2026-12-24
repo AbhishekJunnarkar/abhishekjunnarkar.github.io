@@ -1,16 +1,48 @@
 # Written by tools/make_audio.py. secs = length, hash = text it was made from.
+ai-agent-tool-loop-in-python:
+  bytes: 1129200
+  hash: 2c3a5c3b665e
+  secs: 226
+backtracking-in-python:
+  bytes: 1303194
+  hash: c012568008f8
+  secs: 261
+binary-search-and-heaps-python:
+  bytes: 1394636
+  hash: beec3854437b
+  secs: 279
 blockchain-or-database-ai-architect-agent:
   bytes: 3335877
   hash: bc222ccc313e
   secs: 667
+circuit-breaker-in-python:
+  bytes: 1187022
+  hash: 509790962a09
+  secs: 237
+dynamic-programming-in-python:
+  bytes: 1387797
+  hash: fea464bafc6f
+  secs: 277
 first-agentic-example-langchain:
   bytes: 1729779
   hash: 9bc28bb4996f
   secs: 346
 hugging-face-pipeline:
-  bytes: 1357561
-  hash: c1cc5dcc3c1a
+  bytes: 1357081
+  hash: 434f10d231cd
   secs: 271
+idempotent-consumer-in-python:
+  bytes: 1299949
+  hash: d8840518c2ae
+  secs: 260
+linked-lists-queues-lru-cache-python:
+  bytes: 1301995
+  hash: 70c67aedf0a3
+  secs: 260
+llm-evaluation-scorecard-in-python:
+  bytes: 1080466
+  hash: c4bbd29aa63e
+  secs: 216
 maersk-blockchain-trust:
   bytes: 1495202
   hash: 9d52be2df500
@@ -19,3 +51,63 @@ multi-agent-content-workflow-crewai:
   bytes: 1703747
   hash: 5db1116aa23d
   secs: 341
+python-asyncio-threads-gil:
+  bytes: 1221584
+  hash: 6976a9e1194b
+  secs: 244
+python-classes-and-dataclasses:
+  bytes: 1160024
+  hash: 477776686f14
+  secs: 232
+python-decisions-and-loops:
+  bytes: 1106012
+  hash: 087cba695945
+  secs: 221
+python-decorators-retry:
+  bytes: 1142511
+  hash: b889b0959b85
+  secs: 228
+python-errors-files-modules:
+  bytes: 1174427
+  hash: 63c4468e0092
+  secs: 235
+python-functions-and-scope:
+  bytes: 1092459
+  hash: 657723af83b8
+  secs: 218
+python-generators-large-files:
+  bytes: 1115265
+  hash: 5038d6309add
+  secs: 223
+python-lists-dictionaries-sets:
+  bytes: 1156672
+  hash: 84d03b3c061d
+  secs: 231
+python-testing-and-types:
+  bytes: 1075908
+  hash: a4ccdf6885fe
+  secs: 215
+python-variables-and-text:
+  bytes: 1173220
+  hash: 1f62516aeecf
+  secs: 235
+rate-limiter-in-python:
+  bytes: 1210901
+  hash: 16047e64cabe
+  secs: 242
+sorting-and-intervals-in-python:
+  bytes: 1209833
+  hash: 457ae5caf9ea
+  secs: 242
+trees-and-graphs-in-python:
+  bytes: 1265998
+  hash: fb4ff2acbbec
+  secs: 253
+two-pointers-sliding-window-python:
+  bytes: 1229394
+  hash: 07c13c741926
+  secs: 246
+vector-search-in-python:
+  bytes: 1253267
+  hash: 897d38b39f23
+  secs: 251
