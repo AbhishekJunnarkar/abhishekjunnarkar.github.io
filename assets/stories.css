@@ -844,6 +844,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #2f5f
 .sp-body th{font-size:13px;font-weight:600;color:var(--muted)}
 .sp-diagram{overflow-x:auto;margin:4px 0 16px}.sp-diagram svg{display:block;width:100%;min-width:680px;height:auto;font-family:inherit}
 .sp-body pre{background:var(--cta);color:#E6EDF6;padding:16px 18px;border-radius:14px;overflow:auto;font-size:13.5px;line-height:1.55;margin-bottom:14px}.sp-body td code{white-space:nowrap}
+.sp-body blockquote{margin:0 0 14px;padding:14px 18px;border-left:3px solid var(--accent);background:rgba(74,120,176,.07);border-radius:0 12px 12px 0}.sp-body blockquote p:last-child{margin-bottom:0}
 .sp-q{margin:12px 0 0 34px}
 .sp-q h4{font-size:13px;font-weight:600;color:var(--muted)}
 .sp-q ul{padding-left:20px;margin-top:4px;font-size:15px;color:var(--muted2)}
