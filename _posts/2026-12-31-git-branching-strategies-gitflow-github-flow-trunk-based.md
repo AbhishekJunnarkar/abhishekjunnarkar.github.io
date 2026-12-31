@@ -2,7 +2,7 @@
 title: "Git Branching Strategies: Why Did a Fixed Bug Come Back?"
 subtitle: "GitFlow, GitHub Flow and trunk-based development, compared by the way each one goes wrong."
 date: 2026-12-31
-series: builders-notebook
+series: terraform-and-source-control
 topic: Builder's Toolkit
 tags: ["Git", "Source control", "CI/CD", "Platform engineering"]
 description: "GitFlow vs GitHub Flow vs trunk-based development: how each Git branching strategy works, its pros and cons, how each one fails, and how to choose for your team."
