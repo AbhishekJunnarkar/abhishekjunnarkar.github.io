@@ -141,6 +141,9 @@
     - name: Source control
       note: How changes come together
       stories: [git-branching-strategies-gitflow-github-flow-trunk-based]
+    - name: Enterprise Terraform
+      note: Sharing one platform without sharing every mistake
+      stories: [enterprise-terraform-what-breaks-at-scale]
     - name: Terraform and AI
       note: What happens when the volume rises
       stories: [terraform-at-ai-speed-when-agents-multiply-runs]
