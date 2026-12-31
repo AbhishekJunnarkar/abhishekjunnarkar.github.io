@@ -7,7 +7,6 @@ topic: Builder's Toolkit
 tags: ["Terraform", "Platform engineering", "Architecture", "Resilience"]
 description: "How to run Terraform for thousands of engineers: who owns what, how to limit blast radius with state boundaries, how to release shared modules, and which edition to choose."
 full_text: true
-published: false
 hook: >-
   Two teams at the same company make the same mistake on the same day. Someone types “parcel” where the name should be “parcels”. In the first team, Terraform proposes to destroy and rebuild some monitoring. They laugh, fix the typo and go for coffee. In the second team, it proposes to destroy and rebuild everything, including the network and the database. Same tool, same company, same missing letter.
 questions:
