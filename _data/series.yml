@@ -140,7 +140,7 @@
   layers:
     - name: Source control
       note: How changes come together
-      stories: [git-branching-strategies-gitflow-github-flow-trunk-based]
+      stories: [git-branching-strategies-gitflow-github-flow-trunk-based, scm-governance-in-banks-who-approved-this-change]
     - name: Enterprise Terraform
       note: Sharing one platform without sharing every mistake
       stories: [enterprise-terraform-what-breaks-at-scale]
