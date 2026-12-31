@@ -2,7 +2,7 @@
 title: "Python Decorators: How Do You Add Retries Without Touching the Function?"
 subtitle: "Wrapping functions, and a retry with backoff that knows when to give up."
 date: 2026-12-24
-minutes: 6
+minutes: 7
 series: python-one-question-at-a-time
 tags: ["Python"]
 description: "What the at sign really does, how to write a decorator with settings, and how to build a retry with exponential backoff, jitter and a limit."
@@ -23,6 +23,29 @@ climax: >-
 ## The at sign is just an assignment
 
 A decorator is a function that takes a function and gives back another one, usually a wrapped version of the first. Writing the decorator's name with an at sign above a function means: define this function, pass it to the decorator, and keep whatever comes back under the same name.
+
+<div class="st-eg" markdown="1">
+
+Think of gift wrap. The present inside is the same, and you still hand over one parcel. But now something happens before it's opened. Here's one that makes any reply louder.
+
+```python
+def loud(fn):
+    def wrapper(name):
+        return fn(name).upper() + "!"
+    return wrapper
+
+@loud
+def greet(name):
+    return f"hello {name}"
+
+print(greet("Meera"))
+```
+
+```text
+HELLO MEERA!
+```
+
+</div>
 
 ```python
 import functools
@@ -57,11 +80,31 @@ The line with `wraps` copies the original name and description onto the wrapper.
 
 When a service is struggling, the worst thing its callers can do is ask again at once, all together. So a polite caller waits, and doubles the wait after each failure. That's called exponential backoff.
 
+<div class="st-eg" markdown="1">
+
+You ring a friend, and the line is busy. You try again after one minute, then after two, then after four. If you'd rung every second, you'd have been part of the reason that it was busy.
+
+```python
+print([1 * 2 ** n for n in range(5)])
+```
+
+```text
+[1, 2, 4, 8, 16]
+```
+
+</div>
+
 If a thousand callers failed at the same moment, they'd still come back at the same moment. So each adds a little randomness to its wait. That's called jitter. There's also a limit on the number of attempts, because a retry without a limit is just a slow way to hang.
 
 ## A decorator with settings
 
 Our retry needs settings: how many attempts, how long the first wait is, and which errors count. That adds one more layer. The outer function takes the settings and returns the decorator, which takes the function and returns the wrapper. Three layers, each with one job.
+
+<div class="st-eg" markdown="1">
+
+Order a coffee in three steps. First you say how you'd like it: strong, no sugar. Then you hand over your cup. Then you drink from it, as often as you want. Settings, function, calls. Those are the three layers, in order.
+
+</div>
 
 ```python
 import random
@@ -122,6 +165,12 @@ gave up: attempt 4 timed out [1.0, 2.0, 4.0]
 ```
 
 Two failures, then success, with waits of one and two seconds. When it never recovers, there are four attempts and only three waits. Off-by-one mistakes hide in exactly that place, so it's worth checking both.
+
+<div class="st-eg" markdown="1">
+
+A fence with four posts has three gaps. Four attempts have three waits. When you're unsure about a count, draw the fence.
+
+</div>
 
 Passing in the clock or the sleep function is called injecting a dependency. It sounds grand. It only means that the test gets to choose.
 

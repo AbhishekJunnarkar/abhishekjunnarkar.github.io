@@ -121,6 +121,10 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #2f5f
 .st-prose a{color:var(--accent)}
 .st-prose img{display:block;max-width:100%;height:auto;border-radius:18px;margin:1.6em auto .4em;box-shadow:var(--shadow)}
 .st-prose img+em,.st-prose p:has(>img)+p{font-size:13px;color:var(--muted);text-align:center}
+.st-eg{padding:14px 20px 16px;border-radius:16px;background:#FFF9E8;border:1px solid #F0E0B0}
+.st-eg::before{content:"Example";display:block;font-size:12.5px;font-weight:600;color:#7A5A00;margin-bottom:2px}
+.st-eg>*+*{margin-top:.8em}
+.st-eg pre{padding:12px 16px}
 .st-prose blockquote{padding:4px 0 4px 20px;border-left:3px solid var(--accent);color:var(--muted2)}
 .st-prose ul,.st-prose ol{padding-left:1.3em}
 .st-prose li+li{margin-top:.35em}

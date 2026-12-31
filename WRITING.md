@@ -200,7 +200,7 @@ Every one of these has:
 
 "Python, One Question at a Time" is an ordered series: `ordered: true` in `_data/series.yml` adds previous and next links in the order of its layers, and `quiet: true` keeps the set out of "Latest stories" on the home page. The parcel company in it is invented; never swap in a real one.
 
-Put code in ```` ```python ```` blocks, with its exact output in a ```` ```text ```` block straight after. `python3 tools/check_code.py` runs every story and compares the two (it needs `pytest` installed). Run it after any edit. Explain each block in prose too, because the audio skips code.
+Put code in ```` ```python ```` blocks, with its exact output in a ```` ```text ```` block straight after. `python3 tools/check_code.py` runs every story and compares the two (it needs `pytest` installed). Run it after any edit. Explain each block in prose too, because the audio skips code. Between the ideas, put short examples to remember them by: `<div class="st-eg" markdown="1">`, a paragraph that works by ear, and a few lines of code if they help. The box labels itself "Example".
 
 ## The Java series
 
@@ -209,6 +209,8 @@ Put code in ```` ```python ```` blocks, with its exact output in a ```` ```text 
 ## Listen button (read aloud)
 
 Every story and Field Manual note gets a **Listen** player automatically: it is part of `_layouts/story.html` and `_layouts/field-note.html`, so new stories need nothing extra. It uses the browser's own speech engine (Web Speech API), so there are no audio files and nothing is sent anywhere.
+
+A page with a recording from `tools/make_audio.py` plays that instead, and highlights each sentence as it is spoken. The timings sit beside the MP3, in `assets/audio/<slug>.json`. **After editing such a page, record it again**: until then, the page goes back to the browser's voice. Readers can still pick a browser voice from the list.
 
 For any other long page, add the player and its script:
 

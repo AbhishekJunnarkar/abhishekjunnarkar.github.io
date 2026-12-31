@@ -2,7 +2,7 @@
 title: "Vector Search in Python: How Does a Machine Find a Similar Sentence?"
 subtitle: "Chunks, vectors and cosine similarity, built by hand with no library."
 date: 2026-12-24
-minutes: 6
+minutes: 7
 series: python-one-question-at-a-time
 tags: ["Python", "RAG"]
 description: "Split a document into overlapping chunks, turn text into vectors, and rank them by cosine similarity in plain Python, to see what a vector database really does."
@@ -26,6 +26,12 @@ You could hand a model the whole document. But it's slower, it costs more, and t
 
 Where to cut is a real decision. If the chunks are too large, each one is about several things. If they're too small, the answer gets separated from its subject. And a cut can fall in the middle of a thought, so neighbouring chunks usually share a few words. That shared part is called the overlap.
 
+<div class="st-eg" markdown="1">
+
+Cut this sentence in the wrong place: "Refunds take five days, except in December." One chunk now says that refunds take five days. The other says "except in December", about nothing in particular. With a few shared words, one of them keeps the whole thought.
+
+</div>
+
 ```python
 def chunk(text, size, overlap):
     if not 0 <= overlap < size:
@@ -48,6 +54,12 @@ The check on the first line matters. If the overlap were as large as the chunk, 
 ## Turning text into numbers
 
 To compare texts, we turn each into a list of numbers, called a vector. The simplest way counts words. Each different word gets a place, and the number in that place says how often the word appears.
+
+<div class="st-eg" markdown="1">
+
+Give the first place to "parcel" and the second to "refund". The text "parcel, parcel, refund" becomes two and one. The text "refund" becomes zero and one. That's all a vector is here: a row of counts, always in the same order.
+
+</div>
 
 Most places would be zero, so we store only the words that occur. A `Counter` does that for us.
 
@@ -76,6 +88,20 @@ Think of each vector as an arrow. Two texts about the same thing point in simila
 Why the angle, and not the distance between the tips? Because a long text makes a long arrow. A paragraph and a page on the same subject would be far apart, though they agree. The angle ignores length.
 
 The sum has three steps. Multiply the matching numbers and add them up. Work out the length of each arrow. Divide the first by the two lengths.
+
+<div class="st-eg" markdown="1">
+
+Take two short arrows: three and four, and four and three. Multiply the matching numbers: twelve and twelve, which makes twenty-four. Each arrow is five long, so five times five is twenty-five. Twenty-four over twenty-five is nought point nine six. They point almost the same way.
+
+```python
+print((3 * 4 + 4 * 3) / (math.hypot(3, 4) * math.hypot(4, 3)))
+```
+
+```text
+0.96
+```
+
+</div>
 
 ```python
 def cosine(a, b):

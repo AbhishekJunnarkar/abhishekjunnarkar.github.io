@@ -22,3 +22,5 @@ body.ls-playing{padding-bottom:120px}
 @media print{.ls{display:none}}
 .ls.ls-static.is-on{position:static;transform:none;width:auto;margin:14px 0 4px;box-shadow:none}
 .about .ls,.cv .ls{margin:4px 0 18px}
+/* The sentence being spoken, when the page has a recording with timings */
+::highlight(ls-say){background-color:#FFE08A;color:#1B2A44}

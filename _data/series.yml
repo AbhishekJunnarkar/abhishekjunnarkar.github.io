@@ -115,6 +115,24 @@
       note: Measuring honestly, at a known cost
       stories: [design-a-live-page-view-counter]
 
+- slug: enterprise-architecture
+  name: "Enterprise Architecture"
+  short: Architecture
+  blurb: My view of TOGAF in practice, drawn from platforms I have helped to build. How the method, building blocks and governance hold up when delivery is fast and the technology is new.
+  layers:
+    - name: Method
+      note: Reasoning from vision to change
+      stories: [togaf-adm-in-practice-how-architecture-survives-delivery]
+    - name: Building blocks
+      note: Separating the need from the solution
+      stories: [togaf-building-blocks-abb-sbb-enterprise-asset]
+    - name: Governance
+      note: Decision rights, conformance and evidence
+      stories: [architecture-governance-without-precedent]
+    - name: Pace
+      note: Architecture alongside Agile, DevOps and AI
+      stories: [togaf-agile-devops-ai-how-much-architecture]
+
 - slug: terraform-and-source-control
   name: "Terraform and Source Control"
   short: Platform

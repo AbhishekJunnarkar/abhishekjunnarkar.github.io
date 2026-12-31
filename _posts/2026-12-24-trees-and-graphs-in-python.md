@@ -2,7 +2,7 @@
 title: "Trees and Graphs in Python: How Do You Find the Shortest Way Through a Network?"
 subtitle: "Two ways to explore, one way to put tasks in order, and the visited set that saves you."
 date: 2026-12-24
-minutes: 6
+minutes: 7
 series: python-one-question-at-a-time
 tags: ["Python", "Algorithms"]
 description: "Represent a network with a dictionary, explore it breadth first and depth first, find a path with the fewest hops, and put dependent tasks in order."
@@ -41,6 +41,12 @@ A tree is a graph with manners. There's one starting point, and exactly one way 
 ## Fewest hops
 
 To find the shortest route, explore in rings. First, everywhere one hop away. Then everywhere two hops away. The first time you touch the destination, you must have arrived by the fewest hops, because you'd already looked at everything nearer. This is called breadth-first search.
+
+<div class="st-eg" markdown="1">
+
+Drop a stone in a pond. The ring touches everything one metre away before it touches anything two metres away. From Pune, the first ring is Mumbai and Hyderabad. The second is Surat, Goa and Chennai. The third reaches Kochi. So Kochi is three hops away, and there can't be a shorter way.
+
+</div>
 
 The program needs a memory of where it has been. Without one, it would go from Pune to Mumbai, back to Pune, and on like that for ever. Our memory does two jobs. For each place, it records which place we came from. So at the end, we can walk back along it to read out the route.
 
@@ -83,6 +89,12 @@ The work is easy to state. Each place is handled once, and each link is looked a
 
 Fewest hops isn't always shortest. Three short roads can beat two long ones. When links have lengths, swap the queue for a heap that always gives you the place with the smallest total distance so far. That's Dijkstra's method. It works as long as no length is negative.
 
+<div class="st-eg" markdown="1">
+
+Pune straight to Goa might take ten hours on a slow road. Pune to Mumbai takes three, and Mumbai to Goa takes five. That's two hops and eight hours, against one hop and ten. The numbers are made up, but every traveller knows the feeling.
+
+</div>
+
 ## Going deep
 
 The other way to explore is to follow one path as far as it goes, and then come back and try the next. It's called depth-first search. On a tree, it's natural to write with a function that calls itself.
@@ -109,6 +121,23 @@ print(total_kb(folder), depth(folder))
 ```
 
 Trust the function. Suppose that it already gives the right answer for each child. Then your only job is to combine those answers. The end of the line is an item with nothing inside, and here the empty sum and the `default` take care of it.
+
+<div class="st-eg" markdown="1">
+
+You want to know how many people are in a long queue, and you can't see the front. Ask the person ahead, "how many are in front of you?", and add one. They do the same. The person at the front says "nobody", and the answers come back down the line.
+
+```python
+def ahead(place):
+    return 0 if place == 1 else 1 + ahead(place - 1)
+
+print(ahead(5))
+```
+
+```text
+4
+```
+
+</div>
 
 Python limits how deep functions may call each other, at about a thousand by default. A very deep tree needs a loop and a stack of your own.
 
@@ -144,6 +173,20 @@ None
 ```
 
 The second example is a circle: each task waits for the other. Nothing is ever ready, so the finished list comes up short, and that's how we notice. The standard library has a ready-made version, called `TopologicalSorter`, in `graphlib`.
+
+<div class="st-eg" markdown="1">
+
+Getting dressed works the same way. Socks wait for nothing. Shoes wait for socks and trousers. So socks and trousers can go now, in either order, and shoes are ready only when both are done.
+
+```python
+print(in_order({"shoes": ["socks", "trousers"], "socks": [], "trousers": []}))
+```
+
+```text
+['socks', 'trousers', 'shoes']
+```
+
+</div>
 
 ## Explain it in your own words
 

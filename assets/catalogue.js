@@ -86,6 +86,7 @@
     if (first) own.sort((a, b) => (b.closest(".ct-shelf").dataset.shelf === first) - (a.closest(".ct-shelf").dataset.shelf === first));
     tracks = own.filter((it) => it.dataset.audio).map((it) => ({
       title: it.dataset.title, src: it.dataset.audio, secs: +it.dataset.secs,
+      page: "along" in it.dataset ? it.href : "",
     }));
     $("ct-player").hidden = !tracks.length;
     if (!id) {
@@ -125,6 +126,9 @@
     startAt = time;
     $("ct-now").textContent = (time > 5 ? `Continue at ${Math.floor(time / 60)}:${String(Math.floor(time % 60)).padStart(2, "0")}: ` : "") + t.title;
     $("ct-save").href = t.src;
+    // The story page follows this recording with a highlight; see assets/listen.js.
+    $("ct-along").hidden = !t.page;
+    $("ct-along").href = t.page;
     $("ct-prev").disabled = i === 0;
     $("ct-next").disabled = i === tracks.length - 1;
     [...$("ct-tracks").children].forEach((li, n) => li.firstChild.toggleAttribute("aria-current", n === i));
@@ -155,6 +159,9 @@
     else memory.set(subject, null);
   });
   addEventListener("pagehide", remember);
+  $("ct-along").addEventListener("click", () => {
+    $("ct-along").href = `${tracks[at].page}#listen=${Math.floor(startAt || audio.currentTime)}`;
+  });
   $("ct-prev").addEventListener("click", () => load(at - 1, 0, !audio.paused));
   $("ct-next").addEventListener("click", () => load(at + 1, 0, !audio.paused));
   $("ct-rate").addEventListener("change", () => {

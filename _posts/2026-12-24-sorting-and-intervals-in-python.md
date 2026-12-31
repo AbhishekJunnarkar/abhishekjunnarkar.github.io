@@ -2,7 +2,7 @@
 title: "Sorting in Python: How Can Putting Things in Order Solve Half the Problem?"
 subtitle: "Sort keys, stability, and merging delivery slots that overlap."
 date: 2026-12-24
-minutes: 5
+minutes: 6
 series: python-one-question-at-a-time
 tags: ["Python", "Algorithms"]
 description: "How to sort by several things at once, why a stable sort is useful, and how sorting first makes overlapping time slots easy to merge and count."
@@ -24,6 +24,21 @@ climax: >-
 
 `sorted` takes a `key`, a function that says what to compare. If the key gives back a tuple, Python compares the first part, and uses the second only when the first is equal. So a tuple means "sort by this, and then by that".
 
+<div class="st-eg" markdown="1">
+
+A phone book does exactly this. It compares surnames first. Only when two people are both called Rao does it look at the first name. The tuple is surname, then first name.
+
+```python
+people = [("Rao", "Ravi"), ("Das", "Meera"), ("Rao", "Asha")]
+print(sorted(people))
+```
+
+```text
+[('Das', 'Meera'), ('Rao', 'Asha'), ('Rao', 'Ravi')]
+```
+
+</div>
+
 To reverse a number, put a minus sign in front of it.
 
 ```python
@@ -41,6 +56,12 @@ City goes from A to Z, and within each city the heaviest comes first. You can't 
 ## Stable is a quiet promise
 
 Python's sort is stable. When two items have equal keys, they stay in the order they were in before. It sounds like a small thing, and it lets you sort in rounds: first by the least important thing, and last by the most important.
+
+<div class="st-eg" markdown="1">
+
+Meera and Ravi both have two parcels, and Meera arrived first. Sort the queue by number of parcels, and Meera is still ahead of Ravi. An unstable sort might swap them for no reason, and Ravi would be delighted.
+
+</div>
 
 ```python
 by_weight = sorted(parcels, key=lambda p: p[1])
@@ -79,9 +100,29 @@ print(merge(slots))
 
 Two details deserve care. The `max` handles a slot that sits inside another, such as a quarter past to half past inside a two-hour one. Without it, the longer slot would be cut short. And the comparison uses "less than or equal", so slots that only touch are joined. Whether touching counts as overlapping is a business question. Ask it.
 
+<div class="st-eg" markdown="1">
+
+Three slots: one to four, two to three, and six to seven. Start with one to four. Two is before four, so the second overlaps, and four is still the later end. Six is after four, so begin again. The answer is one to four, and six to seven.
+
+```python
+print(merge([(1, 4), (2, 3), (6, 7)]))
+```
+
+```text
+[[1, 4], [6, 7]]
+```
+
+</div>
+
 ## The busiest moment
 
 How many vans do we need, if each slot needs one? Forget the slots, and think about events. At each start, one more van is out. At each end, one comes back. Put all the events in time order, and keep a running count. The highest count is the answer.
+
+<div class="st-eg" markdown="1">
+
+Stand at the door of a café with a clicker. Click up when somebody walks in, and down when somebody leaves. Up, up, down, up, up. The count goes one, two, one, two, three. The most chairs you needed was three, and you never had to know who sat where.
+
+</div>
 
 ```python
 def vans_needed(slots):

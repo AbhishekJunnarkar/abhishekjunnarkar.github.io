@@ -2,7 +2,7 @@
 title: "Python Testing: What Should You Check Before You Trust Your Own Code?"
 subtitle: "Small tests, type hints, and the habit of trying to break your own work."
 date: 2026-12-24
-minutes: 5
+minutes: 6
 series: python-one-question-at-a-time
 tags: ["Python"]
 description: "How to write a clear test, test for errors, avoid the network with a stand-in, and use type hints for what they’re good at."
@@ -35,6 +35,12 @@ def delivery_price(kg: float) -> float:
 
 A good test reads like a short story. Set the scene, do one thing, check what happened. The name says what should be true, so that when it fails, the name alone tells you what broke.
 
+<div class="st-eg" markdown="1">
+
+Take the van. Set the scene: an empty van that holds two parcels. Do one thing: load three. Check: the third was refused. If you can't tell a test in three short sentences like that, it's probably testing two things.
+
+</div>
+
 With `pytest`, a test is a function whose name begins with "test", and a check is a plain `assert`. When several examples follow the same shape, list them as data.
 
 ```python
@@ -57,11 +63,45 @@ def test_impossible_weights_are_refused(kg):
 
 That's six tests in a few lines. The second function matters as much as the first. It checks that the code refuses what it should refuse, for the reason we expect.
 
+<div class="st-eg" markdown="1">
+
+Here's the breaking on purpose, done by hand. Suppose somebody wrote nine where the rule says ten. The two kilo parcel still costs a hundred, so an easy test wouldn't notice. The ten kilo parcel now costs a hundred and ten.
+
+```python
+def wrong_price(kg):
+    return 100 + max(0, kg - 9) * 10
+
+print(delivery_price(2) == wrong_price(2), delivery_price(10) == wrong_price(10))
+```
+
+```text
+True False
+```
+
+</div>
+
 I like to break the code on purpose once: change a sign and run the tests. If they still pass, they were only decoration.
 
 ## When the code calls the outside world
 
 A test shouldn't need the network, today's date or luck. If a function reaches out for those things itself, it's hard to test. If they're passed in, the test can pass in a stand-in.
+
+<div class="st-eg" markdown="1">
+
+A greeting depends on the hour. If the function looks at the clock itself, you'd have to run the test at breakfast. Pass the hour in, and you can test the morning at midnight.
+
+```python
+def greeting(hour):
+    return "Good morning" if hour < 12 else "Hello"
+
+print(greeting(9), "|", greeting(12))
+```
+
+```text
+Good morning | Hello
+```
+
+</div>
 
 ```python
 def notify(parcel, send):
@@ -93,6 +133,12 @@ The stand-in is a list that remembers what it was given. For bigger jobs there's
 ## What type hints promise
 
 A type hint says what you intend. Python itself doesn't enforce it while the program runs. You can pass text to a function that asks for a number, and nothing stops you until something breaks inside.
+
+<div class="st-eg" markdown="1">
+
+A label on a jar says "sugar". Nothing stops you from filling it with salt. The label helps everyone who reads it, and a type checker is the friend who tastes the jar before the guests arrive.
+
+</div>
 
 ```python
 def label(code: str, copies: int = 1) -> str:
