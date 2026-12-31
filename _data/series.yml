@@ -65,7 +65,7 @@
       stories: [claude-chat-code-cowork-projects-skills]
     - name: Shipping it
       note: What breaks between working code and live
-      stories: [deploying-an-mcp-server-on-cloudflare-what-broke]
+      stories: [deploying-an-mcp-server-on-cloudflare-what-broke, git-branching-strategies-gitflow-github-flow-trunk-based]
 
 - slug: leadership-and-thinking
   name: Leadership and Thinking
