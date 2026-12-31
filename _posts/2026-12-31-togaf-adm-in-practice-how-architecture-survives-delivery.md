@@ -1,10 +1,10 @@
 ---
 title: "TOGAF ADM in Practice: How Does an Architecture Survive Delivery?"
-subtitle: "How I read the Architecture Development Method, using a database migration platform as the worked example."
+subtitle: "The ADM diagram explained phase by phase, then applied to a database migration platform."
 date: 2026-12-31
 series: enterprise-architecture
 tags: ["TOGAF", "Enterprise architecture", "Architecture", "Governance", "Migration"]
-description: "An enterprise architect's view of the TOGAF ADM: entering it at the right phase, gap analysis, transition architectures, governance and change, applied to a migration platform."
+description: "The TOGAF ADM diagram explained phase by phase by an enterprise architect: gap analysis, transition architectures, governance and change, applied to a migration platform."
 full_text: true
 hook: >-
   A database can move to the cloud with no downtime and not a row lost, and the enterprise can still be no better off. The next team starts from nothing. The knowledge stays with the people who did the work. The hundredth migration costs as much as the first. In 2024 and 2025 I helped build a platform meant to change that, and the hardest questions it raised had very little to do with databases.
@@ -17,7 +17,7 @@ questions:
     a: "When it alters the vision or the principles underneath the design. A change that only refines how the design is delivered can be handled as an update."
 burning: "What does the ADM give an enterprise that a well-run delivery plan does not?"
 plot: >-
-  I’m TOGAF 9 certified, and I’ve applied the ideas in the ADM throughout my career, tailored to the work in front of me. So please read the phases below as a lens and not as a project plan. I’ll use the migration platform to show where each phase earns its place, what I’d spend time on, and what I’d keep light.
+  I’m TOGAF 9 certified, and I’ve applied the ideas in the ADM throughout my career, tailored to the work in front of me. So please read the phases below as a lens and not as a project plan. I’ll start with the ADM diagram and walk round it. Then I’ll use the migration platform to show where each phase earns its place, what I’d spend time on, and what I’d keep light.
 climax: >-
   **A line of reasoning that can be reopened.** A delivery plan records what will be done and when. The ADM records why: which business outcome, which principle, which gap, which trade-off. When the engine, the vendor or the strategy changes, a plan has to be rewritten. An architecture with its reasoning intact can be re-entered at exactly the point where the assumption broke. That’s how it survives delivery, and it’s the reason I still think in this method when nobody in the room is using its vocabulary.
 ---
@@ -51,7 +51,35 @@ The Architecture Development Method is the core of TOGAF. A Preliminary Phase se
 
 The Open Group describes it as [iterative, with no required waterfall and no fixed order once a cycle has started](https://pubs.opengroup.org/pocket-guides/togaf-pocket-guide/main/chap06.html). The 10th Edition went as far as [removing the arrowheads](https://pubs.opengroup.org/architecture/w212) between the phases. I read the phases as four groups that iterate at their own pace: establishing the capability and the vision, developing the architecture, planning the transition, and governing the result.
 
-Scope comes before any of that. TOGAF asks for it in [four dimensions](https://pubs.opengroup.org/togaf-standard/adm/chap01.html): breadth, depth, time period and architecture domains. In my experience depth is the one that gets away from people. The useful level of detail is the least that lets the next decision be made safely.
+### Reading the diagram, phase by phase
+
+Start at the top and go clockwise. For each phase, I’ve given its purpose, its main outputs in [TOGAF’s terms](https://pubs.opengroup.org/pocket-guides/togaf-pocket-guide/main/chap07.html), and what I look for before moving on.
+
+**Preliminary: prepare the capability.** It sits outside the circle because it isn’t repeated for every project. It sets the principles, the tailored framework and the organisation model for architecture. *I look for* agreed decision rights. Without them, every later phase has to negotiate its own authority.
+
+**A. Architecture Vision: agree the outcome and the scope.** It produces the vision itself and the Statement of Architecture Work, which acts as the agreement between sponsor and architects. *I look for* a sponsor who can describe the outcome without naming a product.
+
+**B. Business Architecture: design how the enterprise needs to operate.** It adds the business view to the Architecture Definition Document, and measurable requirements to the Architecture Requirements Specification. *I look for* changes in roles and ownership, since those shape every phase that follows.
+
+**C. Information Systems Architectures: design the data and the applications.** The two can be developed in sequence or side by side. *I look for* one accountable owner for each important data entity.
+
+**D. Technology Architecture: design the platforms that support it.** It completes the four domains. *I look for* choices that trace back to a requirement from B or C, and I question the ones that don’t.
+
+**E. Opportunities and Solutions: turn gaps into deliverable work.** This is the first phase directly concerned with implementation. Solution Building Blocks appear here, along with the first version of the roadmap and any transition architectures. *I look for* an honest comparison of building, buying and reusing.
+
+**F. Migration Planning: put the work in order.** It finalises the Implementation and Migration Plan with cost, value and sequence. *I look for* early work that removes uncertainty.
+
+**G. Implementation Governance: keep delivery and architecture aligned.** It works through Architecture Contracts and compliance assessments. *I look for* controls that are part of the delivery route.
+
+**H. Architecture Change Management: keep the architecture relevant.** It assesses change requests and decides whether a new cycle is needed. The line from H back to A is what makes the diagram a loop. *I look for* evidence that the architecture is still being used.
+
+**Requirements Management: the centre.** It isn’t a step. It’s a continuous process that receives requirements from every phase and passes changes back to them. The spokes in the diagram matter as much as the ring: a constraint discovered in D can reopen a decision made in B. *I look for* a requirement that has changed since the start. If none has, I doubt that anyone is recording them.
+
+<details class="fm-q"><summary>Which phases iterate together?</summary><div><p>Preliminary and A iterate to establish the capability and the mandate. B, C and D iterate to develop the architecture, often more than once. E and F iterate until the transition is affordable and agreed. G and H run for as long as the architecture is in use. The colours in the diagram mark these four groups.</p></div></details>
+
+## Setting the scope
+
+Scope shapes how much of each phase is needed. TOGAF asks for it in [four dimensions](https://pubs.opengroup.org/togaf-standard/adm/chap01.html): breadth, depth, time period and architecture domains. In my experience depth is the one that gets away from people. The useful level of detail is the least that lets the next decision be made safely.
 
 <details class="fm-q"><summary>How do I tailor the ADM without weakening it?</summary><div><p>I tailor the deliverables freely and the reasoning hardly at all. Two phases can share a page, and a formal document can become a decision record. What I keep is the trace from requirement to principle to decision to work package, because that’s what makes the architecture auditable later.</p></div></details>
 
