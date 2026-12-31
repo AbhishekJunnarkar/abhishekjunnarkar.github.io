@@ -65,7 +65,7 @@
       stories: [claude-chat-code-cowork-projects-skills]
     - name: Shipping it
       note: What breaks between working code and live
-      stories: [deploying-an-mcp-server-on-cloudflare-what-broke, git-branching-strategies-gitflow-github-flow-trunk-based]
+      stories: [deploying-an-mcp-server-on-cloudflare-what-broke]
 
 - slug: leadership-and-thinking
   name: Leadership and Thinking
@@ -114,6 +114,18 @@
     - name: Data and telemetry
       note: Measuring honestly, at a known cost
       stories: [design-a-live-page-view-counter]
+
+- slug: terraform-and-source-control
+  name: "Terraform and Source Control"
+  short: Platform
+  blurb: How large engineering organisations change code and infrastructure safely, and what shifts when AI agents start making the changes.
+  layers:
+    - name: Source control
+      note: How changes come together
+      stories: [git-branching-strategies-gitflow-github-flow-trunk-based]
+    - name: Terraform and AI
+      note: What happens when the volume rises
+      stories: [terraform-at-ai-speed-when-agents-multiply-runs]
 
 - slug: python-one-question-at-a-time
   name: "Python, One Question at a Time"
