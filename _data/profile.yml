@@ -9,6 +9,7 @@
 #   on-site       already published on this site before the fact layer existed
 #   cleared-15dec internal metric cleared by the owner on 15 Dec 2026
 #   cleared-22dec provided, confirmed or approved for publishing by the owner on 22 Dec 2026
+#   cleared-31dec provided by the owner on 31 Dec 2026, approved by merging the change
 #   public-repo   personal project in a public GitHub repository
 #
 # Rules (checked by tools/check_facts.py in CI):
@@ -20,7 +21,7 @@
 
 meta:
   owner: Abhishek Junnarkar
-  updated: 2026-12-22
+  updated: 2026-12-31
   disclaimer: Views are my own and do not represent J.P. Morgan.
 
 facts:
@@ -64,9 +65,24 @@ facts:
   # --- Leadership --------------------------------------------------------
   - id: lead-since-2016
     kind: leadership
-    text: Has led engineering teams since 2016; now leads a team of 12–15 engineers and people across several groups at J.P. Morgan.
+    text: Has led engineering teams since 2016; now leads a team of 12–15 engineers at J.P. Morgan.
     sot: "3b"
     clearance: on-site
+  - id: coaching-hiring
+    kind: leadership
+    text: Coached about 50 people, interviewed candidates and supported colleagues towards promotion.
+    sot: owner, 31 Dec 2026
+    clearance: cleared-31dec
+  - id: migration-roadmap
+    kind: leadership
+    text: Proposed and documented the roadmap and strategy for the self-service database migration platform, and won architecture council approval for its design.
+    sot: owner, 31 Dec 2026
+    clearance: cleared-31dec
+  - id: capacity-forecasts
+    kind: leadership
+    text: Growth and capacity forecasts used in platform planning.
+    sot: owner, 31 Dec 2026
+    clearance: cleared-31dec
   - id: working-style
     kind: positioning
     text: Splits time roughly 60% on architecture and governance and 40% building in Python, from prototype to production.
@@ -119,7 +135,7 @@ facts:
     clearance: cleared-22dec
   - id: ai-portfolio-28
     kind: metric
-    text: Portfolio of 28 AI opportunities across 5 domains, spanning development, code review, testing and engineering operations; 4 in production.
+    text: Helped shape the AI strategy behind 28 opportunities across 5 domains, spanning development, code review, testing and engineering operations; 4 in production.
     sot: "4"
     clearance: cleared-15dec
   - id: cloudproxy-2106
