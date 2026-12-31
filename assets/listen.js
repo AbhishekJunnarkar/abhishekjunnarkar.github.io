@@ -36,7 +36,8 @@ function init(box) {
     [].forEach.call(parts, function (el) {
       if (el.closest(SKIP) || !visible(el)) return;
       for (var i = 0; i < out.length; i++) if (out[i].el.contains(el)) return; // already read via an ancestor
-      var text = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      var asked = el.matches('.st-hq') && el.querySelector('summary'); // read the question, not its hidden answer
+      var text = ((asked || el).textContent || '').replace(/\s+/g, ' ').trim();
       if (text.length < 2) return;
       if (/^H[1-4]$/.test(el.tagName) || el.tagName === 'SUMMARY') text = text.replace(/[.:;]?$/, '.');
       out.push({ el: el, text: text });

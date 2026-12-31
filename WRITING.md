@@ -174,12 +174,21 @@ Career facts that the site, the chat, the MCP server and the agents may use live
 
 `/mcp/index.json` is the content index the site's MCP server reads; it rebuilds itself on every push, so new stories and notes need no extra step. The Worker that serves the MCP endpoint and the anonymous page-view counter lives in `worker/`; setup and how the counter works are in `worker/README.md`. `worker_url` in `_config.yml` switches the MCP address and footer counters on.
 
+## Format for the Terraform and source control stories
+
+Every one of these has:
+
+- **Diagrams wherever a picture explains it better:** one for each main idea, as an inline `<figure class="sd-fig">` SVG, plus the pencil sketch.
+- **The Listen button**, which the layout adds by itself. Say in words whatever a diagram or table shows, because Listen skips both.
+- **Questions that open with +:** the hook questions as `q`/`a` pairs, and one between the main sections as `<details class="fm-q"><summary>Question</summary><div><p>Answer</p></div></details>`. The burning question stays closed until the end.
+
 ## Titles, story arc, sketches and video spaces
 
 - **Title formula:** lead with the keyword a reader would search for, then a curious question. `Keyword: Question that makes them need the answer?` Keep the original Medium title as `medium_title:`; the URL comes from the file name, so changing the title never breaks links.
 - **Story arc (front matter, rendered by the layout as plain prose; the words Hook, Plot and Climax never appear on the page):**
   - `hook:` make the reader information-hungry. A moment, a surprising number or a tension that raises questions in their mind.
   - `questions:` the questions the hook raises, shown as "Keep reading to find out".
+    A question can also open to a short answer when the reader presses **+**. Write it as a pair, `- q: "…"` and `a: "…"`. Listen reads the question and leaves the answer to the story.
   - `burning:` the single most interesting question from the hook. Do not answer it in the plot; keep raising its stakes.
   - `plot:` maximum value in minimum time. It answers the other hook questions and builds up the burning one. Read every line and ask whether it adds value to the reader; cut it if not. Read it aloud to check whether it is boring.
   - `climax:` shown at the END of the story, after the body: the burning question, answered in one memorable line (bold it).

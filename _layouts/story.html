@@ -19,7 +19,7 @@ layout: base
     {% if page.questions or page.burning %}
     <div class="st-curious">
       <p class="st-curious-h">Keep reading to find out</p>
-      <ul>{% for q in page.questions %}<li>{{ q }}</li>{% endfor %}{% if page.burning %}<li class="st-burn-q">{{ page.burning }}</li>{% endif %}</ul>
+      <ul>{% for q in page.questions %}{% if q.a %}<li class="st-hq"><details><summary>{{ q.q }}</summary><div class="ls-skip">{{ q.a | markdownify }}</div></details></li>{% else %}<li>{{ q }}</li>{% endif %}{% endfor %}{% if page.burning %}<li class="st-burn-q">{{ page.burning }}</li>{% endif %}</ul>
     </div>
     {% endif %}
     {% if page.plot %}<p class="st-beat">{{ page.plot | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>{% endif %}
