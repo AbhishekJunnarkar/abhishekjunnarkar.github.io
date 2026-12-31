@@ -2,7 +2,7 @@
 title: "Python Variables: Why Did Changing One List Change the Other?"
 subtitle: "Names, values and text, and the surprise that catches almost everyone once."
 date: 2026-12-24
-minutes: 4
+minutes: 5
 series: python-one-question-at-a-time
 tags: ["Python"]
 description: "What a Python variable really is, why two names can share one list, when to copy, and the handful of text tools worth knowing by heart."
@@ -42,11 +42,33 @@ True
 
 The word `is` asks whether two names point at the very same object. The double equals sign asks a softer question: do these two look the same? Use double equals for values, and keep `is` for checking against `None`.
 
+<div class="st-eg" markdown="1">
+
+Two parcels weigh two kilos each. Put them on a scale and they're equal, but they're still two parcels. That's double equals saying yes, and `is` saying no.
+
+```python
+first = ["2 kg"]
+second = ["2 kg"]
+print(first == second, first is second)
+```
+
+```text
+True False
+```
+
+</div>
+
 ## Some values can change, and some can't
 
 Python's values fall into two families. Numbers, text, booleans and tuples are fixed once made. Lists, dictionaries and sets can be changed in place.
 
 With a fixed value, sharing is harmless, because nobody can alter it. When you add one to a number, Python makes a new number and moves your label to it. The old one is untouched. With a changeable value, sharing matters, because a change through one label is visible through all of them.
+
+<div class="st-eg" markdown="1">
+
+Tell a friend that dinner is at eight, and then change your own plan to nine. Your friend still believes eight. A number works like that. Now share one shopping list on the fridge and cross off the milk. Everyone sees it gone. That's a list.
+
+</div>
 
 ## Three ways to copy
 
@@ -75,6 +97,25 @@ The shallow copy saw the airport arrive. The deep copy didn't.
 
 Text can't be changed in place, so every text method hands you a new piece of text. If you forget to keep the result, nothing happens. That's the most common beginner bug with text.
 
+<div class="st-eg" markdown="1">
+
+You ask for the city in capitals, and don't keep the answer. The city stays as it was. Keep it, and you have it.
+
+```python
+town = "pune"
+town.upper()
+print(town)
+town = town.upper()
+print(town)
+```
+
+```text
+pune
+PUNE
+```
+
+</div>
+
 Four tools cover most of the work. `strip` removes stray spaces from the ends. `split` breaks text into a list. `join` puts a list back together. And an f-string drops values into a sentence, with formatting after a colon.
 
 ```python
@@ -93,6 +134,12 @@ PX 104 401-XP
 ```
 
 Slicing follows one rule: the start is included and the end isn't. So the first two characters are positions zero and one. A negative number counts from the end.
+
+<div class="st-eg" markdown="1">
+
+Picture the gaps between the letters, not the letters. In "PUNE", gap zero is before the P and gap two is after the U. So a slice from zero to two gives "PU", and its length is simply two minus zero.
+
+</div>
 
 ## Types don't convert themselves
 

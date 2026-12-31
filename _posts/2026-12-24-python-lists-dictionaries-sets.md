@@ -2,7 +2,7 @@
 title: "Python Lists, Dictionaries and Sets: Which One Makes a Slow Program Fast?"
 subtitle: "Four containers, what each is quick at, and how to group, count and rank with them."
 date: 2026-12-24
-minutes: 5
+minutes: 6
 series: python-one-question-at-a-time
 tags: ["Python"]
 description: "When to use a list, tuple, dictionary or set, why lookups in a dictionary are so quick, and how to remove duplicates, group records and find a top five."
@@ -25,6 +25,12 @@ climax: >-
 A list is a row of pigeonholes. To find out whether a code is in it, Python starts at the first hole and looks in each one until it finds a match. If the code isn't there, it looks in all of them.
 
 A set works differently. It turns the code into a number, called a hash, and the number says roughly which hole to look in. So it goes almost straight there. It doesn't matter much whether the set holds ten codes or ten million.
+
+<div class="st-eg" markdown="1">
+
+Think of a hotel. With a list, you knock on every door until you find Meera. With a set, you ask at reception, and they send you straight to her room. A bigger hotel means more doors to knock on, but reception still answers in the same moment.
+
+</div>
 
 ```python
 import time
@@ -55,6 +61,21 @@ People describe this with a little notation. Looking through a list is "order n"
 For a hash to work, the value mustn't change after you store it. If it did, Python would look in the wrong hole. That's why text, numbers and tuples can be dictionary keys, and lists can't.
 
 It's also the best reason to use a tuple. A city and a date together make a fine key, as a tuple. As a list, Python refuses.
+
+<div class="st-eg" markdown="1">
+
+We want the number of parcels for Pune on Monday. The city alone isn't enough, and neither is the day. Together, as a tuple, they make one key.
+
+```python
+booked = {("Pune", "Monday"): 14, ("Pune", "Tuesday"): 9}
+print(booked["Pune", "Tuesday"])
+```
+
+```text
+9
+```
+
+</div>
 
 A set doesn't keep your items in order either. A dictionary does: it remembers the order in which you added the keys.
 
@@ -95,6 +116,21 @@ print({city: sum(amounts) for city, amounts in by_city.items()})
 
 If you'd rather use an ordinary dictionary, `get` returns a fallback when the key is missing, and doesn't raise an error. Square brackets raise a `KeyError`. Use brackets when the key must be there, and `get` when it might not be.
 
+<div class="st-eg" markdown="1">
+
+Ask for the phone number of a customer who never gave one. Square brackets stop the program. `get` calmly says "none", or whatever you told it to say.
+
+```python
+phones = {"Meera": "555-0100"}
+print(phones.get("Ravi", "no phone"))
+```
+
+```text
+no phone
+```
+
+</div>
+
 ## Job three: count and rank
 
 Counting is so common that Python has a dictionary built for it. `Counter` counts anything you give it, and `most_common` ranks the result.
@@ -113,6 +149,21 @@ print(top)
 ```
 
 The `key` in `sorted` is a small function that says what to compare. Here it picks the amount out of each pair. `sorted` gives you a new list. The `sort` method rearranges the list you have and returns `None`, which is why saving its result is such a common mistake.
+
+<div class="st-eg" markdown="1">
+
+You keep the result of `sort`, expecting a list, and you get nothing. A quick way to remember it: `sorted` hands you a new list, while `sort` tidies your own drawer and hands you nothing.
+
+```python
+drawer = [3, 1, 2]
+print(drawer.sort(), drawer)
+```
+
+```text
+None [1, 2, 3]
+```
+
+</div>
 
 ## Two slow habits to drop
 

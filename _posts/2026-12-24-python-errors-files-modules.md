@@ -2,7 +2,7 @@
 title: "Python Exceptions: Why Is the Quietest Error the Most Expensive One?"
 subtitle: "Errors, files, JSON with holes in it, and splitting code into modules."
 date: 2026-12-24
-minutes: 6
+minutes: 7
 series: python-one-question-at-a-time
 tags: ["Python"]
 description: "How to catch the right exception, clean up with a with block, read untrusted JSON safely, and organise code into modules and packages."
@@ -23,6 +23,35 @@ climax: >-
 ## Four words
 
 Python's error handling has four parts, and each has one job. `try` holds the line that might fail. `except` holds what to do if it does. `else` runs if nothing failed. `finally` runs whatever happened, and it's for cleaning up.
+
+<div class="st-eg" markdown="1">
+
+Think of baking bread. You try to bake it. Except, if it burns, you order a pizza. Else, if it didn't burn, you slice it. Finally, whatever happened, you turn off the oven.
+
+```python
+def bake(minutes):
+    try:
+        if minutes > 60:
+            raise ValueError("burnt")
+    except ValueError:
+        print("order a pizza")
+    else:
+        print("slice the bread")
+    finally:
+        print("oven off")
+
+bake(40)
+bake(90)
+```
+
+```text
+slice the bread
+oven off
+order a pizza
+oven off
+```
+
+</div>
 
 Keep the `try` small. If ten lines sit inside it, you can't tell which one failed. And name the error you expect. A bare `except` also catches your own typing mistakes, and even the keyboard shortcut you use to stop the program.
 
@@ -54,6 +83,12 @@ A good message says what was expected and what arrived. The words `raise … fro
 ## Clean up without remembering to
 
 A file that's opened must be closed, even if something fails halfway. The `with` statement does that for you. It works for anything with a beginning and an end: files, locks, database connections.
+
+<div class="st-eg" markdown="1">
+
+A hotel door that locks itself behind you is a `with` statement. You can walk out calmly, or run out because the fire alarm rang. Either way, the door is locked.
+
+</div>
 
 You can make your own. Everything before the `yield` is the set-up. Everything after it is the tidy-up, and the `finally` makes sure that it runs.
 
@@ -125,6 +160,24 @@ record 4: Weight must be a number, got 'heavy'
 ```
 
 Look at the line with `or`. A plain `get` with a fallback handles a missing address. It doesn't handle an address that's present but null, because the key exists. The `or` covers both.
+
+<div class="st-eg" markdown="1">
+
+There are two kinds of missing. The form has no address box at all, or the box is there and somebody left it empty. The fallback in `get` only covers the first kind.
+
+```python
+no_box = {}
+empty_box = {"to": None}
+print(no_box.get("to", {}), empty_box.get("to", {}))
+print(empty_box.get("to") or {})
+```
+
+```text
+{} None
+{}
+```
+
+</div>
 
 One bad record didn't stop the others, and none of them vanished. That's the difference between tolerant and silent.
 

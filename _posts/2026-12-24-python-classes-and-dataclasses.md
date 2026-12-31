@@ -2,7 +2,7 @@
 title: "Python Classes: When Does a Dictionary Deserve to Become a Class?"
 subtitle: "Objects, dataclasses, properties and why composition usually wins."
 date: 2026-12-24
-minutes: 6
+minutes: 7
 series: python-one-question-at-a-time
 tags: ["Python"]
 description: "What self means, what a dataclass writes for you, how to protect a rule, and when to choose composition over inheritance, using one small account."
@@ -23,6 +23,26 @@ climax: >-
 ## A class is a plan, an object is the thing
 
 A class describes what something knows and what it can do. An object is one real example of it. Two customers have two account objects, made from one account class.
+
+<div class="st-eg" markdown="1">
+
+A cake recipe is the class. The two cakes on the table are objects. Cut a slice from one, and the other is still whole, although both came from the same recipe.
+
+```python
+class Cake:
+    def __init__(self):
+        self.slices = 8
+
+mine, yours = Cake(), Cake()
+mine.slices -= 1
+print(mine.slices, yours.slices)
+```
+
+```text
+7 8
+```
+
+</div>
 
 Inside a method, `self` is simply the object you're talking to. When you write `account.spend(40)`, Python turns it into a call on the class, with the account passed as the first argument. That's the whole mystery. Coming from Java, where `this` is invisible, it looks odd for a day and then becomes a relief, because nothing is hidden.
 
@@ -52,6 +72,23 @@ True
 ```
 
 The word `frozen` means it can't be changed after it's made. That suits a transaction. History shouldn't be edited. A frozen dataclass can also be a dictionary key, provided its fields are fixed values too.
+
+<div class="st-eg" markdown="1">
+
+You record a payment of two hundred and fifty rupees, and later try to make it nine hundred. The frozen dataclass refuses, just as a printed receipt would.
+
+```python
+try:
+    t.amount = Decimal("900")
+except AttributeError as e:
+    print(type(e).__name__)
+```
+
+```text
+FrozenInstanceError
+```
+
+</div>
 
 Money is a `Decimal` here, built from text. An ordinary decimal number would drift by tiny amounts.
 
@@ -110,6 +147,12 @@ Python won't lock the list away. A leading underscore on a name is a polite noti
 Inheritance says one thing is a kind of another. It's tempting, because you get all the parent's behaviour free. You also get all its future changes, whether you want them or not.
 
 Composition says one thing has another. The account has a rule for its limit. Tomorrow you can hand it a different rule, without inventing a new kind of account.
+
+<div class="st-eg" markdown="1">
+
+Test it by reading the sentence aloud. "A savings account is an account" sounds right, so inheritance may fit. "An account is a daily limit" sounds silly. "An account has a daily limit" sounds right, so that's composition.
+
+</div>
 
 ```python
 @dataclass

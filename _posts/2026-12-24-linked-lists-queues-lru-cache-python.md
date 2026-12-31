@@ -2,7 +2,7 @@
 title: "Python Deque and Linked Lists: What Is a List Really Doing Behind Your Back?"
 subtitle: "Stacks, queues, chains of nodes, and a cache that forgets politely."
 date: 2026-12-24
-minutes: 7
+minutes: 8
 series: python-one-question-at-a-time
 tags: ["Python", "Algorithms"]
 description: "Why taking from the front of a list is slow, how linked lists work and how to reverse one, and how to build a small LRU cache in Python."
@@ -27,6 +27,21 @@ A Python list is a row of seats, side by side. Seat number five hundred is as ea
 The front is another story. Remove the first item, and everyone moves up. Insert one at the front, and everyone moves down. That's order n, each time.
 
 So a list makes a fine stack, where the last one in is the first one out. It makes a poor queue, where the first one in is the first one out. For a queue, use `deque`, which is quick at both ends.
+
+<div class="st-eg" markdown="1">
+
+Plates in a cupboard are a stack: you take the one you put there last. People at a bus stop are a queue: the first to arrive gets on first. Same three names, two different answers.
+
+```python
+line = ["Asha", "Ravi", "Meera"]
+print("stack gives", line[-1], "and queue gives", line[0])
+```
+
+```text
+stack gives Meera and queue gives Asha
+```
+
+</div>
 
 ```python
 import time
@@ -60,6 +75,12 @@ A deque has a weakness in return. Reaching into the middle by number is slow. Li
 ## A chain of nodes
 
 A linked list has no seats. Each item is a node that holds a value and knows who comes next. To insert something, you change who points at whom. Nobody shuffles. But to find the five-hundredth item, you start at the first and follow the chain.
+
+<div class="st-eg" markdown="1">
+
+It's a treasure hunt. Each clue tells you only where the next one is. Adding a clue in the middle is easy, because you rewrite one note. But if somebody asks for the seventh clue, you have to visit the first six.
+
+</div>
 
 ```python
 class Node:
@@ -105,6 +126,12 @@ print(show(reverse(stops)))
 
 Say the four lines aloud: remember what's next, turn the arrow, step the back foot forward, step the front foot forward. At the end, the front foot has walked off the chain, and the back foot stands on the new first node.
 
+<div class="st-eg" markdown="1">
+
+Do it on paper with three stops: Pune, Mumbai, Surat. After the first round, Pune points at nothing. After the second, Mumbai points at Pune. After the third, Surat points at Mumbai. Read it from Surat, and the chain has turned round.
+
+</div>
+
 There's another lovely trick with chains. To find out whether one loops back on itself, send two walkers, one twice as fast as the other. If there's a loop, the fast one catches the slow one. If there isn't, it reaches the end.
 
 ## A cache that forgets politely
@@ -112,6 +139,12 @@ There's another lovely trick with chains. To find out whether one loops back on 
 Now the everyday example. Looking up an address is slow, so we keep recent answers in a cache. The cache has room for only so many. When it's full, something has to go. A sensible choice is whatever hasn't been used for the longest time. That's called least recently used, or LRU.
 
 We need two things at once: to find an entry by name, and to know which is the oldest. A dictionary does the first. A chain does the second: whenever an entry is used, unhook it and move it to the fresh end. The dictionary holds the place in the chain, so nobody has to walk.
+
+<div class="st-eg" markdown="1">
+
+A desk has room for three books. You use one, and put it back on top of the pile. When a fourth arrives, the book at the bottom goes back to the shelf. It isn't the oldest book. It's the one you've ignored the longest.
+
+</div>
 
 Python's `OrderedDict` is precisely that pair.
 

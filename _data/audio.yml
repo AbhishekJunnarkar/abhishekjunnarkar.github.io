@@ -1,28 +1,33 @@
 # Written by tools/make_audio.py. secs = length, hash = text it was made from.
 ai-agent-tool-loop-in-python:
-  bytes: 1129200
-  hash: 2c3a5c3b665e
-  secs: 226
+  bytes: 1385160
+  cues: true
+  hash: 529a685b2cc5
+  secs: 277
 backtracking-in-python:
-  bytes: 1303194
-  hash: c012568008f8
-  secs: 261
+  bytes: 1568874
+  cues: true
+  hash: 93b16eee8b5a
+  secs: 314
 binary-search-and-heaps-python:
-  bytes: 1394636
-  hash: beec3854437b
-  secs: 279
+  bytes: 1705316
+  cues: true
+  hash: '312525736639'
+  secs: 341
 blockchain-or-database-ai-architect-agent:
   bytes: 3335877
   hash: bc222ccc313e
   secs: 667
 circuit-breaker-in-python:
-  bytes: 1187022
-  hash: 509790962a09
-  secs: 237
-dynamic-programming-in-python:
-  bytes: 1387797
-  hash: fea464bafc6f
+  bytes: 1386942
+  cues: true
+  hash: a61ec59049b6
   secs: 277
+dynamic-programming-in-python:
+  bytes: 1711797
+  cues: true
+  hash: '180892136862'
+  secs: 342
 first-agentic-example-langchain:
   bytes: 1729779
   hash: 9bc28bb4996f
@@ -32,9 +37,10 @@ hugging-face-pipeline:
   hash: 434f10d231cd
   secs: 271
 idempotent-consumer-in-python:
-  bytes: 1299949
-  hash: d8840518c2ae
-  secs: 260
+  bytes: 1575349
+  cues: true
+  hash: 8c424ef2807f
+  secs: 315
 java-1-4-exceptions-regex-nio:
   bytes: 1193846
   hash: 9f29b2df3179
@@ -124,13 +130,15 @@ java-garbage-collection-g1-zgc:
   hash: eec8bfd8edfc
   secs: 326
 linked-lists-queues-lru-cache-python:
-  bytes: 1301995
-  hash: 70c67aedf0a3
-  secs: 260
+  bytes: 1584835
+  cues: true
+  hash: dbdcb661cd68
+  secs: 317
 llm-evaluation-scorecard-in-python:
-  bytes: 1080466
-  hash: c4bbd29aa63e
-  secs: 216
+  bytes: 1318786
+  cues: true
+  hash: ccae62a36c7e
+  secs: 264
 maersk-blockchain-trust:
   bytes: 1495202
   hash: 9d52be2df500
@@ -140,62 +148,77 @@ multi-agent-content-workflow-crewai:
   hash: 5db1116aa23d
   secs: 341
 python-asyncio-threads-gil:
-  bytes: 1221584
-  hash: 6976a9e1194b
-  secs: 244
+  bytes: 1497944
+  cues: true
+  hash: ff4b2b880588
+  secs: 299
 python-classes-and-dataclasses:
-  bytes: 1160024
-  hash: 477776686f14
-  secs: 232
+  bytes: 1340624
+  cues: true
+  hash: 800a0382f09f
+  secs: 268
 python-decisions-and-loops:
-  bytes: 1106012
-  hash: 087cba695945
-  secs: 221
+  bytes: 1328612
+  cues: true
+  hash: 70f1c56700a9
+  secs: 266
 python-decorators-retry:
-  bytes: 1142511
-  hash: b889b0959b85
-  secs: 228
+  bytes: 1373511
+  cues: true
+  hash: 8e95c0117cef
+  secs: 275
 python-errors-files-modules:
-  bytes: 1174427
-  hash: 63c4468e0092
-  secs: 235
+  bytes: 1340027
+  cues: true
+  hash: 86824f54395e
+  secs: 268
 python-functions-and-scope:
-  bytes: 1092459
-  hash: 657723af83b8
-  secs: 218
+  bytes: 1346979
+  cues: true
+  hash: 2ac9e126b477
+  secs: 269
 python-generators-large-files:
-  bytes: 1115265
-  hash: 5038d6309add
-  secs: 223
+  bytes: 1383105
+  cues: true
+  hash: afcdb0596b68
+  secs: 276
 python-lists-dictionaries-sets:
-  bytes: 1156672
-  hash: 84d03b3c061d
-  secs: 231
+  bytes: 1382872
+  cues: true
+  hash: 6a6fd6771b33
+  secs: 276
 python-testing-and-types:
-  bytes: 1075908
-  hash: a4ccdf6885fe
-  secs: 215
+  bytes: 1332708
+  cues: true
+  hash: d3f59f8113a2
+  secs: 266
 python-variables-and-text:
-  bytes: 1173220
-  hash: 1f62516aeecf
-  secs: 235
+  bytes: 1404460
+  cues: true
+  hash: 45ad7a7b40b3
+  secs: 281
 rate-limiter-in-python:
-  bytes: 1210901
-  hash: 16047e64cabe
-  secs: 242
+  bytes: 1450901
+  cues: true
+  hash: c3ddf5c69411
+  secs: 290
 sorting-and-intervals-in-python:
-  bytes: 1209833
-  hash: 457ae5caf9ea
-  secs: 242
+  bytes: 1500113
+  cues: true
+  hash: f0e7b708f36f
+  secs: 300
 trees-and-graphs-in-python:
-  bytes: 1265998
-  hash: fb4ff2acbbec
-  secs: 253
+  bytes: 1567558
+  cues: true
+  hash: c622c7afda42
+  secs: 313
 two-pointers-sliding-window-python:
-  bytes: 1229394
-  hash: 07c13c741926
-  secs: 246
+  bytes: 1476474
+  cues: true
+  hash: dc70f3b2025b
+  secs: 295
 vector-search-in-python:
-  bytes: 1253267
-  hash: 897d38b39f23
-  secs: 251
+  bytes: 1501787
+  cues: true
+  hash: df8b5c2bebd2
+  secs: 300

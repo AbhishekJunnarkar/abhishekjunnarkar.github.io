@@ -2,7 +2,7 @@
 title: "Dynamic Programming in Python: How Do You Stop Solving the Same Problem Twice?"
 subtitle: "A frightening name for a simple habit, writing the answer down."
 date: 2026-12-24
-minutes: 6
+minutes: 7
 series: python-one-question-at-a-time
 tags: ["Python", "Algorithms"]
 description: "From a slow recursion to a memo to a table, using one small postage puzzle, and why the greedy answer can be wrong."
@@ -30,6 +30,12 @@ To be sure, we have to consider every possible last stamp.
 
 Suppose somebody hands you the best way to make fourteen. Look at its last stamp. If it was a ten, the rest is the best way to make four. If it was a seven, the rest is the best way to make seven. If it was a one, the rest is the best way to make thirteen.
 
+<div class="st-eg" markdown="1">
+
+Try it with eight rupees. If the last stamp was a one, seven were left, and seven needs one stamp. If it was a seven, one was left, and one needs one stamp. A ten doesn't fit. Both ways give one plus one, so eight rupees needs two stamps.
+
+</div>
+
 We don't know which it was, so try all three, and keep the smallest. The best for fourteen is one stamp, plus the best of those three smaller answers. And zero rupees needs zero stamps.
 
 That sentence is the solution. The code only writes it down.
@@ -56,6 +62,12 @@ print(calls, "calls for forty rupees")
 ```
 
 It's correct, and it's painfully slow. To make forty, it works out the answer for thirty, and for thirty-three, and each of those works out twenty-three again. The same small questions come back again and again.
+
+<div class="st-eg" markdown="1">
+
+Somebody asks you what seventeen times twenty-three is. You work it out on paper: three hundred and ninety-one. A minute later, they ask again. You wouldn't work it out twice. The slow version does, thousands of times.
+
+</div>
 
 ## Write it down
 
@@ -122,9 +134,43 @@ To read the choices, walk backwards. Look up the last stamp for fourteen, take i
 
 The starting value matters. One more than the amount works as "impossible", because no honest answer could need that many stamps.
 
+<div class="st-eg" markdown="1">
+
+Fill the table up to seven rupees by hand. Zero needs none. One to six need one, two, three, four, five and six stamps, because only ones fit. Then seven arrives, and a single stamp of seven beats seven ones. The table says one.
+
+```python
+print([len(best_stamps(a, [1, 7, 10])) for a in range(8)])
+```
+
+```text
+[0, 1, 2, 3, 4, 5, 6, 1]
+```
+
+</div>
+
 ## Three questions to begin with
 
 When you meet a new one, don't reach for a table. Answer these in plain words first.
+
+<div class="st-eg" markdown="1">
+
+Here are the three answers for a staircase, where you may climb one or two steps at a time. The smaller question: in how many ways can I reach this step? The choices: my last move was one step or two. The end: there's one way to stand at the bottom. Three steps can be climbed in three ways, and four steps in five.
+
+```python
+@cache
+def ways(steps):
+    if steps < 2:
+        return 1
+    return ways(steps - 1) + ways(steps - 2)
+
+print([ways(s) for s in range(1, 6)])
+```
+
+```text
+[1, 2, 3, 5, 8]
+```
+
+</div>
 
 - **What's the smaller question?** Here it's "the fewest stamps for this amount". Most of the difficulty is in finding this sentence.
 - **What are the choices at each step?** Here it's which stamp came last.

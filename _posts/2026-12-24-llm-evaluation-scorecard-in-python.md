@@ -2,7 +2,7 @@
 title: "LLM Evaluation in Python: How Do You Know the New Prompt Is Better?"
 subtitle: "A small scorecard with pass rates, cost, and one uncomfortable row."
 date: 2026-12-24
-minutes: 5
+minutes: 6
 series: python-one-question-at-a-time
 tags: ["Python", "Evaluation"]
 description: "Score a file of model answers by category, work out the cost per question, and compare two versions without fooling yourself."
@@ -23,6 +23,12 @@ climax: >-
 ## Judging a sentence
 
 You can't compare a written answer with the expected one letter by letter. "Three days" and "within 3 days" are both right. So choose the lightest check that catches the mistakes you care about.
+
+<div class="st-eg" markdown="1">
+
+Ask three people the way to the station. "Second left." "Take the second turning on the left." "Turn right." The first two use different words, and agree. The last two share a word, and disagree. So check the fact, not the wording.
+
+</div>
 
 - **A rule**, when the answer must contain a fact or mustn't make a promise. It's quick, free, and the same every time.
 - **A person**, when the judgement is subtle. It's slow, and you should keep a sample of it for ever.
@@ -66,6 +72,12 @@ def judge(row):
 
 The function returns what was wrong, not only whether it passed. When a score drops, the first question is always "which ones, and why?"
 
+<div class="st-eg" markdown="1">
+
+Two teachers mark the same exam. One writes "six out of ten". The other writes "six out of ten, you forgot the units in questions two and five". Only one of them has told you what to do tonight.
+
+</div>
+
 ## The cost of an answer
 
 Models charge by the token, which is a piece of a word. Reading is usually cheaper than writing, so the two are counted separately. The prices here are invented. Put your provider's real ones in one place, and expect them to change.
@@ -76,6 +88,20 @@ PRICE_IN, PRICE_OUT = 2.0, 10.0  # invented: per million tokens
 def cost(row):
     return (row["tokens_in"] * PRICE_IN + row["tokens_out"] * PRICE_OUT) / 1_000_000
 ```
+
+<div class="st-eg" markdown="1">
+
+One answer reads four hundred tokens and writes twenty. At our invented prices, the reading costs eight hundred millionths and the writing two hundred. So twenty written tokens cost a quarter as much as four hundred read ones.
+
+```python
+print(400 * PRICE_IN, 20 * PRICE_OUT)
+```
+
+```text
+800.0 200.0
+```
+
+</div>
 
 ## The scorecard
 
@@ -114,6 +140,21 @@ new: 75% overall, 0.002233 per question
 ```
 
 True and false add up as one and zero, so a sum over the passes is a count of them. That's a small Python habit worth keeping.
+
+<div class="st-eg" markdown="1">
+
+Four questions: right, wrong, right, right. Add them up and you get three. Divide by four, and you have seventy-five per cent.
+
+```python
+marks = [True, False, True, True]
+print(sum(marks), sum(marks) / len(marks))
+```
+
+```text
+3 0.75
+```
+
+</div>
 
 The new version passes more, and costs more than twice as much per question. Is it better? Look at the list of problems before you answer.
 

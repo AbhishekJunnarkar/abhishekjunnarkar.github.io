@@ -2,7 +2,7 @@
 title: "Python Asyncio: How Can One Thread Do a Hundred Things at Once?"
 subtitle: "Waiting well, the famous lock, and a hundred requests with only ten in flight."
 date: 2026-12-24
-minutes: 5
+minutes: 6
 series: python-one-question-at-a-time
 tags: ["Python"]
 description: "When to use asyncio, threads or processes, what the GIL does today, and how to send 100 requests with a limit of 10 so that one failure doesn’t stop the rest."
@@ -24,6 +24,12 @@ climax: >-
 
 Before choosing a tool, ask what your program spends its time on. If it's waiting for networks, disks and databases, the processor is idle, and one thread can look after many waits. If it's calculating, the processor is busy, and you need more processors.
 
+<div class="st-eg" markdown="1">
+
+Boiling an egg is waiting. Chopping onions is working. One cook can watch five pans, because pans don't need hands. The same cook can't chop five onions at once. For that, you need more cooks. Pans are asyncio or threads. Onions are processes.
+
+</div>
+
 - **Lots of waiting, and libraries that support it:** asyncio.
 - **Some waiting, with ordinary libraries:** threads.
 - **Heavy calculation:** separate processes, or a library that does the sums outside Python.
@@ -36,9 +42,37 @@ This is changing. Since version 3.13 there's a separate build of Python without 
 
 The lock doesn't make your code safe either. "Read the total, add one, write it back" is several steps, and another thread can slip in between them. Shared data that changes needs a lock of its own.
 
+<div class="st-eg" markdown="1">
+
+The total says ten. Two threads both read ten. Each adds one, and each writes eleven. Two parcels were counted, and the total grew by one. It's like two people editing the same shared note, and the second one saving over the first.
+
+</div>
+
 ## Two words: async and await
 
 A function marked `async` doesn't run when you call it. It gives you a coroutine, which is a plan that's ready to run. The word `await` means: this will take a while, so let somebody else have a turn until it's done.
+
+<div class="st-eg" markdown="1">
+
+Writing a recipe down doesn't cook dinner. Calling an async function gives you the recipe. Awaiting it does the cooking.
+
+```python
+import asyncio
+
+async def dinner():
+    return "dinner is ready"
+
+plan = dinner()
+print(type(plan).__name__)
+print(asyncio.run(plan))
+```
+
+```text
+coroutine
+dinner is ready
+```
+
+</div>
 
 Awaiting three things one after the other is still one at a time. To overlap them, you start them together.
 
@@ -72,6 +106,12 @@ The same work took a third of the time, on one thread.
 ## A hundred requests, ten at a time
 
 Starting a hundred requests at once might overwhelm the other side, or break its rules. A semaphore is a bowl with ten tokens in it. Each task takes a token before it starts and puts it back afterwards. When the bowl is empty, the next task waits.
+
+<div class="st-eg" markdown="1">
+
+A shop has ten baskets by the door. A hundred customers arrive. Ten take a basket and go in, and the rest wait. Each time somebody leaves and puts a basket back, the next person goes in. Nobody counts the customers. The baskets do the counting.
+
+</div>
 
 We also want one failure to stay one failure. So each task catches its own error, and returns it as part of the answer. A time limit makes sure that no single request can hold a token for ever.
 

@@ -2,7 +2,7 @@
 title: "Binary Search and Heaps: How Do You Find the Best Without Sorting Everything?"
 subtitle: "Halving, guessing well, and keeping only the few that matter."
 date: 2026-12-24
-minutes: 7
+minutes: 8
 series: python-one-question-at-a-time
 tags: ["Python", "Algorithms"]
 description: "Binary search with bisect and by hand, searching for an answer rather than an item, and using heapq to keep the top few of a very long list."
@@ -23,6 +23,12 @@ climax: >-
 ## Halving, carefully
 
 Look at the middle of a sorted list. If what you want is larger, the whole left half is out. If not, the right half is out. Do it again with what's left. A thousand items take about ten looks, and a million take about twenty.
+
+<div class="st-eg" markdown="1">
+
+Between one and a hundred, I'm thinking of thirty. Fifty? Lower. Twenty-five? Higher. Thirty-seven? Lower. Thirty-one? Lower. Twenty-eight? Higher. Twenty-nine? Higher. So it's thirty. Six questions, and a hundred numbers are down to one.
+
+</div>
 
 The mistakes are all at the edges. Does the right end count? Do you move to the middle, or one past it? I find it best to choose one version, understand it, and always write that one.
 
@@ -49,6 +55,12 @@ print([first_at_least(times, t) for t in (10, 11, 16)])
 
 If the middle item is too small, it can't be the answer, so step past it. Otherwise it might be the answer, so keep it. The area shrinks every time, so the loop always ends. And when nothing is large enough, you get the length of the list, which is a clear signal.
 
+<div class="st-eg" markdown="1">
+
+Look for the first time that's ten or later, in nine, ten, ten, twelve and fifteen. The middle is ten. It might be the answer, but there may be an earlier ten, so keep it and look left. That's why the function answers position one, and not position two.
+
+</div>
+
 In everyday code, use `bisect` from the standard library. `bisect_left` is exactly the function above. `bisect_right` gives the position after any equal items, so the difference between them counts how many there are.
 
 ```python
@@ -68,6 +80,12 @@ how many at ten: 2
 Here's the surprising part. You can search a range of possible answers, not only a list of items.
 
 A sorting belt must clear five sacks in eight hours. It works on one sack at a time, and a part hour counts as a whole one. What's the slowest speed, in parcels an hour, that finishes in time?
+
+<div class="st-eg" markdown="1">
+
+You're choosing how fast to cycle to the station. At eight kilometres an hour you miss the train. At twenty you make it. You don't try every speed. Try fourteen: made it. Try eleven: missed. Now you know it's between eleven and fourteen.
+
+</div>
 
 A formula would be awkward. But checking one speed is easy: add up the hours. If a speed is fast enough, every higher speed is too. So the possible speeds run from "too slow" to "fast enough", and we can halve them.
 
@@ -124,6 +142,20 @@ print(top(weights, 3), heapq.nlargest(3, weights))
 ```
 
 It feels backwards at first: to keep the largest, you use a heap that shows you the smallest. But the smallest of your winners is exactly the one you'd replace. `nlargest` does all this for you, and accepts a `key`.
+
+<div class="st-eg" markdown="1">
+
+A podium has three places. The heights are eighteen, twenty-seven and thirty-one. A thirteen arrives. It only has to look at the lowest step, eighteen, and it goes home. A twenty arrives, and the eighteen steps down. Nobody ever needs to ask the winner.
+
+```python
+print(top([18, 27, 31, 13, 20], 3))
+```
+
+```text
+[31, 27, 20]
+```
+
+</div>
 
 ## A heap as a to-do list
 

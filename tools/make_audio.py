@@ -13,10 +13,13 @@ runs on this machine. Nothing is sent anywhere and nothing is billed.
     python3 tools/make_audio.py --site _site --check      # which MP3s are out of date
 
 Writes assets/audio/<slug>.mp3 and records length, size and a text hash in
-_data/audio.yml. A piece whose text hasn't changed is skipped.
+_data/audio.yml. A piece whose text hasn't changed is skipped. It also writes
+assets/audio/<slug>.json, which lets the story page highlight each sentence as
+it is spoken: one list per paragraph, of [start in seconds, last character].
 """
 import argparse
 import hashlib
+import json
 import pathlib
 import re
 import subprocess
@@ -67,6 +70,29 @@ def page_for(site, slug):
     sys.exit(f"No built page for {slug} in {site}")
 
 
+def spoken(text, java):
+    text = re.sub(r"(\d)…(\d)", r"\1 to \2", text)
+    for pattern, words in (JAVA_WORDS if java else []) + CODE_WORDS:
+        text = re.sub(pattern, words, text)
+    for a, b in SAY:
+        text = text.replace(a, b)
+    text = re.sub(r"[\U0001F000-\U0001FFFF\u2600-\u27BF\uFE0F]", "", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    if re.search(r"\w", text) and not re.search(r"[.!?:;][\"'”’)]*$", text):
+        text += "."
+    return text
+
+
+def sentences(text):
+    """Where each spoken stretch ends. Very short sentences join the next one."""
+    ends, start = [], 0
+    for m in re.finditer(r"[.!?…][\"'”’)]*\s+(?=[^a-z\s])", text):
+        if m.end() - start >= 40 and len(text) - m.end() >= 25:
+            ends.append(m.end())
+            start = m.end()
+    return ends + [len(text)]
+
+
 def paragraphs(page):
     soup = BeautifulSoup(page.read_text(encoding="utf-8"), "html.parser")
     for el in soup.select(SKIP):
@@ -81,35 +107,46 @@ def paragraphs(page):
         text = re.sub(r"\s+", " ", el.get_text()).strip()
         if len(text) < 2 or "friend link" in text.lower():
             continue
-        text = re.sub(r"(\d)…(\d)", r"\1 to \2", text)
-        for pattern, spoken in (JAVA_WORDS if page.parent.name.startswith("java-") else []) + CODE_WORDS:
-            text = re.sub(pattern, spoken, text)
-        for a, b in SAY:
-            text = text.replace(a, b)
-        text = re.sub(r"[\U0001F000-\U0001FFFF\u2600-\u27BF\uFE0F]", "", text)
-        text = re.sub(r"\s+", " ", text).strip()
-        if not re.search(r"\w", text):
+        java, start, bits = page.parent.name.startswith("java-"), 0, []
+        whole = spoken(text, java)
+        if not re.search(r"\w", whole):
             continue
-        if not re.search(r"[.!?:;][\"'”’)]*$", text):
-            text += "."
-        out.append((el.name in ("h1", "h2", "h3", "h4", "summary"), text))
+        for end in sentences(text):
+            bits.append((spoken(text[start:end], java), end))
+            start = end
+        if "st-eg" in (el.parent.get("class") or []) and el.find_previous_sibling() is None:
+            whole = "Example. " + whole  # the box says so on the page
+            bits[0] = ("An example. " + bits[0][0], bits[0][1])
+        out.append((el.name in ("h1", "h2", "h3", "h4", "summary"), whole, bits))
     return out
 
 
 def digest(parts):
-    return hashlib.sha256("\n".join(t for _, t in parts).encode()).hexdigest()[:12]
+    return hashlib.sha256("\n".join(p[1] for p in parts).encode()).hexdigest()[:12]
 
 
 def speak(kokoro, parts, target, title):
     import numpy as np
     import soundfile as sf
 
-    pieces, rate = [], 24000
-    for heading, text in parts:
-        audio, rate = kokoro.create(text, voice=VOICE, speed=1.0, lang="en-gb")
+    pieces, rate, cues, at = [], 24000, [], 0
+
+    def add(audio):
+        nonlocal at
+        pieces.append(audio)
+        at += len(audio)
+
+    for heading, _, bits in parts:
         if heading:
-            pieces.append(np.zeros(int(rate * 0.35), dtype=np.float32))
-        pieces += [audio, np.zeros(int(rate * (0.55 if heading else 0.4)), dtype=np.float32)]
+            add(np.zeros(int(rate * 0.35), dtype=np.float32))
+        cues.append([])
+        for i, (text, end) in enumerate(bits):
+            if i:
+                add(np.zeros(int(rate * 0.25), dtype=np.float32))
+            cues[-1].append([round(at / rate, 2), end])
+            audio, rate = kokoro.create(text, voice=VOICE, speed=1.0, lang="en-gb")
+            add(audio)
+        add(np.zeros(int(rate * (0.55 if heading else 0.4)), dtype=np.float32))
     whole = np.concatenate(pieces)
     with tempfile.NamedTemporaryFile(suffix=".wav") as wav:
         sf.write(wav.name, whole, rate)
@@ -118,6 +155,7 @@ def speak(kokoro, parts, target, title):
              "-metadata", f"title={title}", "-metadata", "artist=Abhishek Junnarkar", str(target)],
             check=True,
         )
+    target.with_suffix(".json").write_text(json.dumps(cues, separators=(",", ":")))
     return round(len(whole) / rate)
 
 
@@ -142,10 +180,10 @@ def main():
     for slug in args.slugs:
         parts = paragraphs(page_for(args.site, slug))
         if args.text:
-            print(f"== {slug}", *(t for _, t in parts), sep="\n")
+            print(f"== {slug}", *(p[1] for p in parts), sep="\n")
             continue
         mark, target = digest(parts), OUT / f"{slug}.mp3"
-        if target.exists() and data.get(slug, {}).get("hash") == mark:
+        if target.exists() and data.get(slug, {}).get("cues") and data.get(slug, {}).get("hash") == mark:
             print(f"{slug}: unchanged")
             continue
         if kokoro is None:
@@ -160,7 +198,7 @@ def main():
         OUT.mkdir(parents=True, exist_ok=True)
         secs = speak(kokoro, parts, target, parts[0][1])
         data = (yaml.safe_load(DATA.read_text()) if DATA.exists() else None) or {}  # another run may have written
-        data[slug] = {"secs": secs, "bytes": target.stat().st_size, "hash": mark}
+        data[slug] = {"secs": secs, "bytes": target.stat().st_size, "hash": mark, "cues": True}
         DATA.write_text(HEADER + yaml.safe_dump(data, sort_keys=True))
         print(f"{slug}: {secs // 60} min {secs % 60} s", flush=True)
 

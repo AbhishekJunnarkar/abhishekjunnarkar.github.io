@@ -4,10 +4,12 @@
   is sent anywhere; voice and speed choices stay in this browser only.
   Optional: id (unique per page), read (selector to read instead of the
   story article), fresh (re-read on each start), static (don't dock),
-  label (region name). Needs assets/listen.css and assets/listen.js.
+  label (region name). A page whose recording has timings (cues in
+  _data/audio.yml) plays that recording and highlights each sentence. Needs assets/listen.css and assets/listen.js.
 {%- endcomment -%}
+{%- assign lsrec = nil -%}{%- unless include.read -%}{%- assign lsrec = site.data.audio[page.slug] -%}{%- endunless -%}
 {%- assign lsid = include.id | default: 'ls' -%}
-<div class="ls{% if include.static %} ls-static{% endif %}" id="{{ lsid }}" role="region" aria-label="{{ include.label | default: 'Listen to this page' }}"{% if include.read %} data-read="{{ include.read }}"{% endif %}{% if include.fresh %} data-fresh{% endif %} hidden>
+<div class="ls{% if include.static %} ls-static{% endif %}" id="{{ lsid }}" role="region" aria-label="{{ include.label | default: 'Listen to this page' }}"{% if include.read %} data-read="{{ include.read }}"{% endif %}{% if include.fresh %} data-fresh{% endif %}{% if lsrec.cues %} data-rec="{{ '/assets/audio/' | append: page.slug | append: '.mp3' | relative_url }}?v={{ lsrec.hash }}" data-cues="{{ '/assets/audio/' | append: page.slug | append: '.json' | relative_url }}?v={{ lsrec.hash }}" data-secs="{{ lsrec.secs }}"{% endif %} hidden>
   <button type="button" class="ls-play" aria-pressed="false"><svg class="ls-i-play" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg><svg class="ls-i-pause" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 4h4v16H7zM13 4h4v16h-4z" fill="currentColor"/></svg><span class="ls-label">Listen</span></button>
   <button type="button" class="ls-stop" aria-label="Stop and go back to the start" hidden><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5" fill="currentColor"/></svg></button>
   <div class="ls-bar" role="slider" tabindex="0" aria-label="Position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><u></u></div>
