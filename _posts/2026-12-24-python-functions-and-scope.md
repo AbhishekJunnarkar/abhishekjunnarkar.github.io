@@ -2,7 +2,7 @@
 title: "Python Functions: Why Does an Empty List Remember Yesterday?"
 subtitle: "Arguments, defaults, scope and closures, and the famous trap in the middle."
 date: 2026-12-24
-minutes: 5
+minutes: 6
 series: python-one-question-at-a-time
 tags: ["Python"]
 description: "Positional and keyword arguments, star arguments, the mutable default trap, how Python looks up names, and what a closure keeps."
@@ -23,6 +23,12 @@ climax: >-
 ## The function that remembers
 
 Python creates a default value once, at the moment it reads the `def` line. It doesn't create it again for each call. If the default is a list, every call that doesn't bring its own list shares that one.
+
+<div class="st-eg" markdown="1">
+
+Imagine an office with one notepad on the counter, for visitors who didn't bring their own. The first visitor writes on it. The second finds the first one's notes. The default list is that notepad. Bringing your own list means bringing your own paper.
+
+</div>
 
 ```python
 def load(parcel, van=[]):
@@ -78,6 +84,23 @@ print(price(3, express=True, discount=9))
 
 A star can also gather. One star collects any extra positional arguments into a tuple. Two stars collect any extra named ones into a dictionary. You'll meet both when one function wraps another and has to pass everything along.
 
+<div class="st-eg" markdown="1">
+
+Pass three weights, and one name with a value. The star packs the weights into a tuple. The double star packs the name into a dictionary.
+
+```python
+def pack(*weights, **labels):
+    return weights, labels
+
+print(pack(2, 5, 9, city="Pune"))
+```
+
+```text
+((2, 5, 9), {'city': 'Pune'})
+```
+
+</div>
+
 ```python
 def log_call(name, *args, **kwargs):
     return f"{name} got {args} and {kwargs}"
@@ -92,6 +115,26 @@ price got (3,) and {'express': True}
 ## Where Python looks for a name
 
 When Python meets a name, it searches outwards: first inside the function, then in any function around it, then in the file, and finally among the built-in names. People shorten this to L, E, G, B: local, enclosing, global, built-in.
+
+<div class="st-eg" markdown="1">
+
+You've lost your keys. You check your pockets, then the room, then the house, and at last you ask the neighbour. You stop at the first set you find. Python does the same with a name, from the function outwards.
+
+```python
+city = "Pune"
+
+def where():
+    city = "Surat"
+    return city
+
+print(where(), city)
+```
+
+```text
+Surat Pune
+```
+
+</div>
 
 There's a catch. If you assign to a name anywhere inside a function, Python treats that name as local throughout the function. So reading a file-level counter and then adding to it fails, with an error saying the local variable has no value yet.
 
@@ -132,6 +175,21 @@ print(monsoon(500))
 ```
 
 The outer function finished long ago, yet `monsoon` still knows its eight per cent. This small idea is what makes decorators possible.
+
+<div class="st-eg" markdown="1">
+
+Make two of them: eight per cent for the monsoon and three for the summer. Each keeps its own number, like two travellers who packed separate bags. On five hundred rupees, one says five hundred and forty, and the other says five hundred and fifteen.
+
+```python
+summer = fuel_surcharge(3)
+print(monsoon(500), summer(500))
+```
+
+```text
+540.0 515.0
+```
+
+</div>
 
 Closures have a trap of their own. They remember the name, not the value it had at the time. If you build functions in a loop, they all see the last value.
 

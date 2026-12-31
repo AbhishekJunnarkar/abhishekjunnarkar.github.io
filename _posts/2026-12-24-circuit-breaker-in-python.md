@@ -2,7 +2,7 @@
 title: "Circuit Breaker in Python: How Does Code Learn to Stop Calling?"
 subtitle: "Three states, one timer, and the courage to fail quickly."
 date: 2026-12-24
-minutes: 6
+minutes: 7
 series: python-one-question-at-a-time
 tags: ["Python", "Resilience"]
 description: "Build a circuit breaker with closed, open and half-open states, see every change of state in a test, and learn where it belongs beside retries."
@@ -27,6 +27,12 @@ climax: >-
 - **Half-open:** enough time has passed. One trial call may go through. If it works, we close. If it fails, we open again and wait longer.
 
 Refusing at once sounds harsh. But a caller who hears "no" in a millisecond can do something useful: show yesterday's data, use a simpler method, or say sorry. A caller left waiting can do nothing, and holds up everyone behind them.
+
+<div class="st-eg" markdown="1">
+
+Your favourite restaurant is closed for repairs. A sign on the door sends you elsewhere in a second. Without the sign, you'd sit at a table for half an hour, waiting for a menu. The sign is the kinder answer.
+
+</div>
 
 ## The switch
 
@@ -76,6 +82,29 @@ class CircuitBreaker:
 Notice that the breaker doesn't swallow the error. It takes a note and lets the error continue. The caller still needs to know.
 
 Notice too that one success resets the count. We're looking for failures in a row, not failures over all time. Otherwise a healthy service with a rare hiccup would trip the switch by Friday.
+
+<div class="st-eg" markdown="1">
+
+The switch opens at three failures. Fail, fail, work, fail, fail: still closed, because there were never three in a row. Fail, fail, fail: open.
+
+```python
+def longest_row(results):
+    row = longest = 0
+    for ok in results:
+        row = 0 if ok else row + 1
+        longest = max(longest, row)
+    return longest
+
+print(longest_row([False, False, True, False, False]))
+print(longest_row([False, False, False]))
+```
+
+```text
+2
+3
+```
+
+</div>
 
 ## Walk through every change
 
@@ -130,6 +159,12 @@ Follow the story. Two failures open the switch. The third call is refused, even 
 ## Retries, timeouts and the breaker
 
 These three work as a team. The timeout decides how long one call may take. The retry handles a brief stumble. The breaker handles a real fall. Without a breaker, retries make a bad day worse, because every caller asks three times as often.
+
+<div class="st-eg" markdown="1">
+
+You phone a shop. The timeout is how long you let it ring. The retry is calling again after a minute. The breaker is deciding, after three tries, that they must be closed, and leaving them alone until after lunch.
+
+</div>
 
 So the breaker should be able to stop the retries. When it says the circuit is open, don't try again. There's a fuller design view in my field note on [circuit breakers](/field-manual/circuit-breakers/).
 

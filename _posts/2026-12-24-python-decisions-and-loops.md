@@ -2,7 +2,7 @@
 title: "Python Loops: Why Do Fluent Programmers Rarely Count?"
 subtitle: "Decisions, loops and comprehensions, without the index gymnastics."
 date: 2026-12-24
-minutes: 5
+minutes: 6
 series: python-one-question-at-a-time
 tags: ["Python"]
 description: "Truthiness, the one-line if, enumerate, zip, comprehensions and the for-else nobody remembers, explained through one morning of parcels."
@@ -26,6 +26,12 @@ An `if` doesn't need a comparison. Python asks each value a simple question: are
 
 That gives you clean checks. "If parcels" means "if there are any parcels". But it has a trap. If zero is a real answer, such as a weight or a discount, then a plain check treats it as missing. In that case, compare with `None`.
 
+<div class="st-eg" markdown="1">
+
+A shop offers three customers a discount: ten per cent, zero per cent, and not decided yet. A plain check sees two customers without a discount. Only a comparison with `None` sees that one of them was given a real answer, and the answer was zero.
+
+</div>
+
 ```python
 def describe(discount):
     if discount is None:
@@ -42,6 +48,20 @@ empty is False and a space is True
 ```
 
 The words `and` and `or` don't return true or false, by the way. They return one of the values. So `name or "Guest"` gives you the name if there is one, and "Guest" if there isn't.
+
+<div class="st-eg" markdown="1">
+
+Read `or` as "otherwise". Meera, otherwise Guest, gives Meera. Empty text, otherwise Guest, gives Guest.
+
+```python
+print("Meera" or "Guest", "" or "Guest")
+```
+
+```text
+Meera Guest
+```
+
+</div>
 
 ## Ask for the thing, not its number
 
@@ -71,6 +91,20 @@ PX-103 large
 Notice the one-line `if`. Read it aloud and it makes sense: large, if the weight is over ten, else small. Use it to choose between two values. When there are three or more outcomes, go back to the ordinary form.
 
 One warning about `zip`: it stops at the shorter list, and says nothing. If the lists must be the same length, pass `strict=True` and Python will complain instead.
+
+<div class="st-eg" markdown="1">
+
+Think of a real zip with three teeth on one side and two on the other. It closes twice, and the third tooth is left out. Nobody hears a sound.
+
+```python
+print(list(zip(["PX-1", "PX-2", "PX-3"], [2.5, 0.4])))
+```
+
+```text
+[('PX-1', 2.5), ('PX-2', 0.4)]
+```
+
+</div>
 
 ## Building a list as you go
 
@@ -109,6 +143,12 @@ nothing too heavy today
 ```
 
 For a plain yes or no, `any` and `all` are shorter still. They stop as soon as they know the answer.
+
+<div class="st-eg" markdown="1">
+
+Weights of two, twelve and five kilos. Is any over ten? Yes, and Python stops at the twelve without looking at the five. Are all over ten? No, and it stops at the very first one.
+
+</div>
 
 ## The trap: changing a list while walking it
 

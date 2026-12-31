@@ -2,7 +2,7 @@
 title: "Backtracking in Python: How Do You Try Everything Without Losing Your Mind?"
 subtitle: "Choose, explore, undo, and the art of giving up early."
 date: 2026-12-24
-minutes: 6
+minutes: 7
 series: python-one-question-at-a-time
 tags: ["Python", "Algorithms"]
 description: "How recursion explores choices, the choose, explore and undo pattern, and how pruning turns an impossible search into a quick one."
@@ -26,11 +26,36 @@ Recursion is less strange than it looks. A function solves a small piece of the 
 
 Two things are needed. There must be a case so simple that no further call is made. And every call must move towards it. Miss either one, and Python stops you with a `RecursionError`.
 
+<div class="st-eg" markdown="1">
+
+Count down from three. The function says three, and asks a copy to count down from two. That copy asks another for one, and that one asks for zero. Zero is so simple that nobody else is asked. Without it, we'd still be counting.
+
+```python
+def countdown(n):
+    if n == 0:
+        return ["go"]
+    return [n] + countdown(n - 1)
+
+print(countdown(3))
+```
+
+```text
+[3, 2, 1, 'go']
+```
+
+</div>
+
 ## Choose, explore, undo
 
 Take three parcels, and list every possible load. For each parcel, there are two choices: take it or leave it. So the choices form a tree that splits in two at every level.
 
 We keep one list, called `load`, and share it across all the calls. Before going deeper, add the parcel. After coming back, take it off again. That last step is the undo, and it puts the world back as it was before we tried.
+
+<div class="st-eg" markdown="1">
+
+You're trying on clothes with one mirror. Put on the red hat, look, take it off. Put on the blue hat, look, take it off. If you forget to take off the red one, you're not trying the blue hat. You're trying two hats.
+
+</div>
 
 ```python
 def every_load(parcels):
@@ -59,11 +84,36 @@ Three parcels give eight loads, and each further parcel doubles the number.
 
 Look at the `copy`. There's only one list, and we keep changing it. If we stored the list itself, every entry in the answer would be that same list, and it ends up empty. This is the most common mistake in the whole pattern.
 
+<div class="st-eg" markdown="1">
+
+Take a photo of the whiteboard before you wipe it. If you only write down "see whiteboard" three times, you'll have three notes and one empty board.
+
+```python
+board, notes, photos = [], [], []
+board.append("A")
+notes.append(board)
+photos.append(board.copy())
+board.pop()
+print(notes, photos)
+```
+
+```text
+[[]] [['A']]
+```
+
+</div>
+
 ## The van and the bridge
 
 Now find every load that weighs exactly forty kilos. We could make all the loads and weigh each one. But we can do better, by noticing trouble early.
 
 Sort the parcels first. Then walk through them, adding the next one only if it still fits. As they're sorted, once one is too heavy, all the later ones are too. So we stop looking along that path altogether. Giving up on a branch like this is called pruning.
+
+<div class="st-eg" markdown="1">
+
+The van has room for ten kilos, and the parcels weigh four, seven, nine and twelve. Load the four. Six kilos are left. Seven is already too heavy, so nine and twelve are too. One look at the seven saved us two others, and everything we might have tried after them.
+
+</div>
 
 ```python
 def exact_loads(weights, target):

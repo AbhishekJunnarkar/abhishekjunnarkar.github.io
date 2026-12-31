@@ -2,7 +2,7 @@
 title: "AI Agent Tool Loop in Python: What Really Happens When a Model “Uses” a Tool?"
 subtitle: "The whole agent in forty lines, with a pretend model, a real loop and a firm limit."
 date: 2026-12-24
-minutes: 5
+minutes: 6
 series: python-one-question-at-a-time
 tags: ["Python", "Agentic AI"]
 description: "Build the loop behind every AI agent by hand, with tool calls, error handling and a turn limit, using a stand-in model so that it runs free."
@@ -26,6 +26,12 @@ You send the model two things: the messages so far, and a list of tools with a n
 
 That request is only data. Your program reads it, runs the function, and adds the result to the conversation. Then it asks the model again. The model now sees the result, and either answers or asks for something else.
 
+<div class="st-eg" markdown="1">
+
+A guest in a hotel room fills in a breakfast card and hangs it on the door. The card doesn't cook anything. Somebody in the kitchen reads it, and may well say "we have no mangoes today". The card is what the model writes. The kitchen is your program.
+
+</div>
+
 That's the entire trick. Ask, run, add, ask again.
 
 ## The tools
@@ -42,6 +48,20 @@ def find_parcel(code):
 
 TOOLS = {"find_parcel": find_parcel}
 ```
+
+<div class="st-eg" markdown="1">
+
+Look up a name that's on the list, and you get the function. Look up one that isn't, and you get nothing, so there's nothing to run.
+
+```python
+print("find_parcel" in TOOLS, "delete_everything" in TOOLS)
+```
+
+```text
+True False
+```
+
+</div>
 
 ## The loop
 
@@ -71,6 +91,12 @@ def run_agent(model, question, max_turns=4):
 ```
 
 A tool's failure doesn't crash the loop. It becomes a message. The model reads "no parcel with that code", and can ask the customer to check the number. That's a much better conversation than a stack trace.
+
+<div class="st-eg" markdown="1">
+
+Compare two replies from a shop assistant. "Error." Or: "We don't have size nine, only eight and ten." After the first, you leave. After the second, you try on the ten. A model is in the same position. It can only recover from what it's told.
+
+</div>
 
 Keep those messages short and plain, because the model will read them, and it may repeat them. Never send back passwords, internal addresses or a full error trace.
 
@@ -120,6 +146,12 @@ I couldn't finish this. Passing it to a person.
 ```
 
 The `for` loop is the brake. A loop that said "while the model wants more" would have no brake at all, and each turn costs money. In a real system, I'd limit the time and the spending as well as the turns.
+
+<div class="st-eg" markdown="1">
+
+You give a friend four guesses in a game, not "guess until you're right". After the fourth, the round ends, and somebody reads out the answer. The number may be four or ten. What matters is that there is one.
+
+</div>
 
 ## What a framework adds
 

@@ -2,7 +2,7 @@
 title: "Idempotent Consumer in Python: What If the Same Message Arrives Twice?"
 subtitle: "Duplicates, poisoned messages, and why replaying a day should change nothing."
 date: 2026-12-24
-minutes: 6
+minutes: 7
 series: python-one-question-at-a-time
 tags: ["Python", "Architecture"]
 description: "Why queues deliver a message more than once, how to ignore repeats safely, and how to set aside a bad message without stopping the line."
@@ -32,7 +32,32 @@ The spotting is our job.
 
 An action is idempotent if doing it again changes nothing. Setting a light to "on" is idempotent. Pressing a switch isn't. "Set the address to Market Road" is safe to repeat. "Add 250" isn't.
 
+<div class="st-eg" markdown="1">
+
+Press the lift button five times, and one lift comes. That's idempotent. Put a coin in a drinks machine five times, and you've paid five times. That isn't.
+
+```python
+light = "off"
+parcels = 0
+for _ in range(3):
+    light = "on"
+    parcels += 1
+print(light, parcels)
+```
+
+```text
+on 3
+```
+
+</div>
+
 When the action isn't naturally safe, give each message an id, and remember the ids you've handled. The id must come from the sender, and stay the same when the message is sent again. If you make up a new id on arrival, every repeat looks new.
+
+<div class="st-eg" markdown="1">
+
+A guest list at a door works the same way. Meera's ticket is number seventeen. The guard ticks seventeen, and she goes in. If ticket seventeen turns up again, the guard sees the tick. It wouldn't work if the guard gave each arriving guest a new number.
+
+</div>
 
 ## The consumer
 
@@ -80,6 +105,12 @@ class Consumer:
 The amounts are whole numbers of paise in a real system. Here they're whole rupees.
 
 Look at how the failures are sorted. A lost connection may get better, so we try again. A negative amount won't improve, however often we ask, so it's set aside straight away.
+
+<div class="st-eg" markdown="1">
+
+A letter comes back. If the postman says "nobody was home", try again tomorrow. If the postman says "there's no such street", trying tomorrow won't help. Before you write a retry, ask which postman you're listening to.
+
+</div>
 
 ## One day, played twice
 
@@ -134,6 +165,12 @@ Better still, let the database refuse the repeat for you. Give the message id a 
 ## Order is a separate promise
 
 Ignoring repeats doesn't put messages in order. "Parcel delivered" can arrive before "parcel sent". Many systems keep order only within a group, such as one customer or one parcel. If order matters to you, put a version number in each message, and ignore anything older than what you already have.
+
+<div class="st-eg" markdown="1">
+
+Version three says "delivered". Then version two arrives late, and says "on its way". If you simply store the latest arrival, the delivered parcel is back on the road. Compare the versions, two is older than three, and the late message is ignored.
+
+</div>
 
 ## Explain it in your own words
 

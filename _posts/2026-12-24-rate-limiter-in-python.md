@@ -2,7 +2,7 @@
 title: "Rate Limiter in Python: How Do You Say “Slow Down” Fairly?"
 subtitle: "A small machine that allows so many calls a minute, and forgets the rest."
 date: 2026-12-24
-minutes: 6
+minutes: 7
 series: python-one-question-at-a-time
 tags: ["Python", "Architecture"]
 description: "Build a sliding window rate limiter with a deque, test it with a pretend clock, and compare it with a fixed window and a token bucket."
@@ -26,9 +26,21 @@ The simplest limiter counts calls in each clock minute, and starts again from ze
 
 The repair is to stop caring about the clock's minutes. Ask a different question each time: how many calls were there in the last sixty seconds, counting back from now?
 
+<div class="st-eg" markdown="1">
+
+The limit is five. Calls came at ten, twenty, thirty, forty and fifty seconds past nine. A sixth arrives at sixty-five seconds. Look back one minute, to five seconds past. All five are still in view, so the answer is no. At seventy seconds, the first one drops out of view, and there's room again.
+
+</div>
+
 ## A window that slides
 
 We keep the time of each accepted call, in order, oldest first. When a new call arrives, we throw away every time that's more than a minute old. Then we count what's left. If there's room, we write this call down and say yes. If not, we say no.
+
+<div class="st-eg" markdown="1">
+
+Think of a small car park with five places, where each car leaves exactly an hour after it came in. The first in is always the first out. So the guard only ever looks at the car nearest the exit.
+
+</div>
 
 A `deque` suits this well. It adds to one end and removes from the other in a single quick step, where a list would have to shuffle everything along.
 
@@ -95,6 +107,12 @@ There's a slow leak as well. A caller who never returns keeps an entry in the di
 ## The other popular design
 
 A token bucket keeps two numbers for each caller, however busy they are. Picture a bucket that holds five tokens and refills at a steady drip. Each call takes a token. If the bucket is empty, the answer is no.
+
+<div class="st-eg" markdown="1">
+
+You get two free coffees on a card, and the card earns one more every two hours. Drink both at once if you like. Then you wait. Stay away for a week, and you still have two, because the card never holds more than two. That limit is the size of the bucket.
+
+</div>
 
 ```python
 class TokenBucket:

@@ -2,7 +2,7 @@
 title: "Two Pointers and Sliding Window: How Do You Stop Checking Everything Twice?"
 subtitle: "Three small tricks that turn a loop inside a loop into a single walk."
 date: 2026-12-24
-minutes: 6
+minutes: 7
 series: python-one-question-at-a-time
 tags: ["Python", "Algorithms"]
 description: "Two pointers on sorted data, a sliding window over a run of items, and running totals, each explained with a small Python example you can trace by hand."
@@ -48,6 +48,20 @@ print(pair_for([22, 5, 31], 40))
 (9, 31)
 None
 ```
+
+<div class="st-eg" markdown="1">
+
+Walk through it with a target of twenty. The weights are three, eight, twelve and fifteen. Three and fifteen make eighteen: too little, so drop the three. Eight and fifteen make twenty-three: too much, so drop the fifteen. Eight and twelve make twenty. Three looks, and there were six possible pairs.
+
+```python
+print(pair_for([3, 8, 12, 15], 20))
+```
+
+```text
+(8, 12)
+```
+
+</div>
 
 The walk itself is order n. The sort before it is order n log n, and that's the larger part. If you need the original positions, or can't sort, there's another way: walk once with a dictionary, and for each parcel ask whether you've already seen its partner. That uses more memory, and no sorting.
 
@@ -95,6 +109,20 @@ print(longest_run([10, 20, 15, 5, 30, 5, 5, 5], 50))
 
 It looks like a loop inside a loop, but count the moves. Each parcel enters the window once, and leaves at most once. That's two moves per parcel, so the work is still order n.
 
+<div class="st-eg" markdown="1">
+
+The limit is ten kilos, and the parcels weigh four, five, three and two. Four fits. Four and five make nine, which fits. Add the three and it's twelve, too heavy, so the four leaves and it's eight. Add the two and it's ten. The best run is three parcels long: five, three and two.
+
+```python
+print(longest_run([4, 5, 3, 2], 10))
+```
+
+```text
+3
+```
+
+</div>
+
 There's a condition hiding here. Dropping a parcel must make the total smaller. If some weights could be negative, shrinking might not help, and the window would lose its way.
 
 ## Running totals
@@ -102,6 +130,12 @@ There's a condition hiding here. Dropping a parcel must make the total smaller. 
 The last puzzle has many questions about the same data. How many parcels came between Tuesday and Thursday? Between Monday and Friday? Adding up each time repeats the same work.
 
 So add up once, and keep the total after every day. The answer to any question is then one subtraction: the total at the end, minus the total before the start.
+
+<div class="st-eg" markdown="1">
+
+Your car already does this. The meter reads twelve thousand when you leave home and twelve thousand three hundred when you arrive. You drove three hundred kilometres. Nobody added up the streets.
+
+</div>
 
 ```python
 from itertools import accumulate

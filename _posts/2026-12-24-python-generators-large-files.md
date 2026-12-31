@@ -2,7 +2,7 @@
 title: "Python Generators: How Do You Read a File Bigger Than Your Memory?"
 subtitle: "Iterators, yield and the quiet art of doing one thing at a time."
 date: 2026-12-24
-minutes: 5
+minutes: 6
 series: python-one-question-at-a-time
 tags: ["Python"]
 description: "How iteration really works, what yield does, and how to count errors by type and hour in a log file of any size while holding one line in memory."
@@ -25,6 +25,12 @@ climax: >-
 When you loop over something, Python has a short conversation with it. First it asks for an iterator, which is like a bookmark. Then it keeps saying "next, please" until the bookmark says there's nothing left. A list, a file, a dictionary and a range all understand that conversation.
 
 You can hold the conversation yourself.
+
+<div class="st-eg" markdown="1">
+
+A ticket machine at a clinic works this way. You press the button and get number one. Press again, number two. The machine doesn't print the whole day's tickets in the morning. It only remembers which number comes next.
+
+</div>
 
 ```python
 bookmark = iter(["PX-1", "PX-2"])
@@ -63,11 +69,40 @@ PX-1
 
 Calling the function didn't run it. It ran only when the first item was wanted. This is called being lazy, and here it's a compliment.
 
+<div class="st-eg" markdown="1">
+
+Here are three waiting numbers, one press at a time. Notice that the function remembers where it was between two presses.
+
+```python
+def tickets():
+    n = 1
+    while True:
+        yield n
+        n += 1
+
+machine = tickets()
+print(next(machine), next(machine), next(machine))
+```
+
+```text
+1 2 3
+```
+
+It says "while true", and yet it never runs away. It moves only when somebody presses.
+
+</div>
+
 ## Counting errors without holding the file
 
 A file in Python is already an iterator over its lines. So we can build a small assembly line. One step reads lines. The next turns each line into its parts, and skips anything that doesn't fit. The last one counts.
 
 Each step takes one item, passes it on, and forgets it. Only the counts stay in memory.
+
+<div class="st-eg" markdown="1">
+
+Three people wash dishes in a row. One washes, one dries, one puts away. Nobody waits for the whole pile to be washed first. There's never more than one plate in each pair of hands, whether the pile holds ten plates or ten thousand.
+
+</div>
 
 ```python
 import io
@@ -127,6 +162,12 @@ The same answer, with less than a thousandth of the memory for the container.
 ## Batches
 
 Databases and web services prefer a hundred records at a time to one at a time. The itertools module has `batched` for that, from Python 3.12 onwards. It's lazy too, so it fits on the same assembly line.
+
+<div class="st-eg" markdown="1">
+
+You have two hundred and fifty eggs, and each box holds a hundred. You fill two boxes, and the third holds fifty. The last batch is allowed to be short, and your code should expect it.
+
+</div>
 
 ```python
 from itertools import batched, islice
