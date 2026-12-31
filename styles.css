@@ -92,11 +92,11 @@ h1 .sx{display:inline-block}
 .hk:focus-visible,.hk-nav button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 @media (prefers-reduced-motion:reduce){.hk,.hk-dot i{transition:none}}
 
-.stats{position:absolute;z-index:2;left:calc(77*var(--u));bottom:calc(79*var(--u));display:flex;align-items:flex-end;gap:calc(28*var(--u))}
-.stat{display:flex;align-items:flex-end;gap:calc(18*var(--u))}
-.num{font-size:calc(92*var(--u));font-weight:200;line-height:.86;color:var(--ink);white-space:nowrap}
+.stats{position:absolute;z-index:2;left:calc(77*var(--u));bottom:calc(79*var(--u));display:flex;align-items:flex-end;gap:calc(22*var(--u))}
+.stat{display:flex;align-items:flex-end;gap:calc(14*var(--u))}
+.num{font-size:calc(66*var(--u));font-weight:200;line-height:.86;color:var(--ink);white-space:nowrap}
 .lbl{font-size:calc(19*var(--u));font-weight:400;letter-spacing:-0.02em;line-height:calc(23.5*var(--u));color:#39455F;white-space:nowrap}
-.slash{width:calc(23*var(--u));height:calc(75*var(--u));align-self:center;
+.slash{width:calc(18*var(--u));height:calc(58*var(--u));align-self:center;
   background:linear-gradient(to top left,transparent calc(50% - .85*var(--u)),#A7B4C6 calc(50% - .85*var(--u)),
     #A7B4C6 calc(50% + .85*var(--u)),transparent calc(50% + .85*var(--u)))}
 
@@ -184,9 +184,9 @@ html.pre .slash{scale:1 0}
   .panel{width:100%;height:auto;align-self:stretch}
   .hooks{--h:var(--t);gap:calc(12*var(--t));padding:calc(20*var(--t)) calc(22*var(--t)) calc(8*var(--t))}
   .hk-q{font-size:calc(22*var(--t))}
-  .stats{gap:calc(18*var(--u));flex-wrap:nowrap}
+  .stats{gap:calc(10*var(--u));flex-wrap:nowrap}
   .stat{flex-direction:column;align-items:flex-start;gap:calc(8*var(--t))}
-  .num{font-size:calc(64*var(--u))}
+  .num{font-size:calc(50*var(--u))}
   .lbl{font-size:calc(15*var(--t));line-height:calc(19*var(--t))}
   .meet{width:100%}
   .meet .knob{left:auto;right:calc(18*var(--u))}
@@ -222,6 +222,7 @@ main{position:relative;z-index:1}
 .work-cards .card:first-child .card-text{align-self:center}
 .work-cards .card:first-child h3{font-size:26px}
 .work-cards .card:first-child p{font-size:16px}
+.work-cards .card:last-child:nth-child(even){grid-column:1/-1}
 .card-diagram{display:block;width:100%;padding:14px 12px 10px;border:1px solid var(--line);border-radius:16px;
   background:rgba(255,255,255,.55);font:inherit;color:var(--ink);cursor:zoom-in;transition:border-color .2s,background .2s}
 .card-diagram:hover{border-color:var(--accent);background:#fff}
@@ -255,10 +256,8 @@ main{position:relative;z-index:1}
 @media (max-width:640px){.work-cards .card,.work-cards .card:first-child{grid-template-columns:minmax(0,1fr);gap:20px;padding:22px}
   .card-diagram{max-width:340px;margin:0 auto}}
 
-/* Learning on both sides of Selected Work: certifications left, IIT programmes right.
-   Below 1400px the two lists sit side by side above the cards; on phones they stack. */
-.work-flow{--gap:44px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap) 20px}
-.work-flow .work-cards{grid-column:1/-1}
+/* Certifications and IIT programmes, side by side under the personal projects */
+.learn-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
 .learn{position:relative;padding:22px;border-radius:24px;background:var(--glass);border:1px solid var(--glass-border);
   box-shadow:0 0 0 1px rgba(120,145,180,.12)}
 .learn h3{margin-bottom:14px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
@@ -269,48 +268,24 @@ main{position:relative;z-index:1}
 .learn-iit li{background:#DCE8F6;border-color:#A9C2E0}
 .learn em{font-style:normal;white-space:nowrap;font-weight:600;color:var(--ink)}
 .learn .learn-degree{background:transparent;border-style:dashed}
-/* Arrow from each list down into the work */
-.learn::before{content:"";position:absolute;left:50%;top:100%;width:2px;height:calc(var(--gap) - 12px);margin-left:-1px;
-  background:repeating-linear-gradient(180deg,var(--accent) 0 6px,transparent 6px 11px)}
-.learn::after{content:"";position:absolute;left:50%;top:calc(100% + var(--gap) - 13px);margin-left:-5px;
-  border:5px solid transparent;border-top:8px solid var(--accent);border-bottom:0}
-@media (max-width:640px){
-  .work-flow{--gap:20px;grid-template-columns:minmax(0,1fr)}
-  .learn{padding:18px}
-  .learn-iit ul{grid-template-columns:minmax(0,1fr)}
-  .learn-certs::before,.learn-certs::after{display:none}
-  .learn-iit{margin-bottom:24px}
-  .learn-iit::before{height:32px}
-  .learn-iit::after{top:calc(100% + 31px)}
-}
-@media (min-width:1400px){
-  #work{max-width:1640px;padding-left:24px;padding-right:24px}
-  .work-flow{grid-template-columns:184px minmax(0,1fr) 184px;gap:0 34px}
-  .work-flow .work-cards{grid-column:2;grid-row:1}
-  .learn-certs{grid-column:1;grid-row:1}
-  .learn-iit{grid-column:3;grid-row:1}
-  .learn{padding:0;border:0;border-radius:0;background:none;box-shadow:none}
-  .learn-in{position:sticky;top:20px}
-  .learn ul{grid-template-columns:minmax(0,1fr)}
-  /* The line that carries learning alongside the work, full height */
-  .learn::before{left:auto;top:0;right:-18px;width:2px;height:100%;margin:0;background:#A9C2E0}
-  .learn-iit::before{right:auto;left:-18px}
-  .learn::after{display:none}
-  /* Each item feeds that line */
-  .learn li::before{content:"";position:absolute;top:50%;left:100%;width:12px;height:2px;margin-top:-1px;background:var(--accent)}
-  .learn li::after{content:"";position:absolute;top:50%;left:calc(100% + 9px);margin-top:-5px;
-    border:5px solid transparent;border-left:8px solid var(--accent);border-right:0}
-  .learn-iit li::before{left:auto;right:100%}
-  .learn-iit li::after{left:auto;right:calc(100% + 9px);border:5px solid transparent;border-right:8px solid var(--accent);border-left:0}
-}
-@media (min-width:1400px) and (max-width:1599px){
-  .work-cards .card{grid-template-columns:minmax(0,1fr) 226px;gap:16px;padding:20px}
-  .work-cards .card p{font-size:14px}
-  .work-cards .card:first-child p{font-size:16px}
-}
-@media (min-width:1600px){.work-flow{grid-template-columns:220px minmax(0,1fr) 220px;gap:0 40px}
-  .learn::before{right:-21px}.learn-iit::before{left:-21px}
-  .learn li::before{width:15px}.learn-certs li::after{left:calc(100% + 12px)}.learn-iit li::after{right:calc(100% + 12px)}}
+@media (max-width:900px){.learn-row{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.learn{padding:18px}.learn ul{grid-template-columns:minmax(0,1fr)}}
+
+/* How I Lead: four short columns, no boxes, so the work cards stay the loudest thing */
+.lead{padding-bottom:0}
+.lead-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.lead-item{padding-top:18px;border-top:2px solid var(--accent)}
+.lead-item h3{margin-bottom:10px;font-size:20px;font-weight:500;letter-spacing:-0.02em}
+.lead-item p{font-size:15px;line-height:1.65;color:var(--muted2)}
+.lead-item b{font-weight:600;color:var(--ink)}
+@media (max-width:1000px){.lead-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.lead-grid{grid-template-columns:minmax(0,1fr);gap:26px}}
+
+/* Personal projects: three across, diagram under the text */
+.personal-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.personal-cards .card{display:flex;flex-direction:column;gap:20px;padding:24px}
+.personal-cards .card-diagram{margin-top:auto}
+@media (max-width:1000px){.personal-cards{grid-template-columns:minmax(0,1fr)}.personal-cards .card-diagram{max-width:340px}}
 
 .timeline{position:relative;margin-left:8px;padding-left:28px;border-left:1.5px solid var(--line)}
 .timeline-item{position:relative;margin-bottom:24px}
