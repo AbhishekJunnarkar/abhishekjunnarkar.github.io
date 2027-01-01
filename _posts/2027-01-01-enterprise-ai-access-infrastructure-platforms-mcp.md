@@ -2,7 +2,7 @@
 title: "Enterprise AI Access Solution for Infrastructure Platforms"
 subtitle: "A Model Context Protocol (MCP) server that gives AI assistants governed, read-only access to Terraform Enterprise."
 date: 2027-01-01
-minutes: 9
+minutes: 10
 series: system-design
 topic: Builder's Toolkit
 tags: ["MCP", "Enterprise architecture", "AI governance", "Terraform", "Agentic AI"]
@@ -138,8 +138,23 @@ Every request carries an engineer’s identity, so traffic can be studied user b
 - **Bursts:** sudden jumps in traffic, and whether they pass or keep going.
 - **Organic or automated traffic:** people ask, pause and follow up. A script or a looping agent calls at a steady pace, repeats itself and doesn’t stop for the night.
 - **Anomalies:** behaviour that doesn’t match a user’s own history.
+- **Response codes:** 2XX means the request worked. A rise in 403 means someone is being refused access, and 429 means the rate limit is holding a client back.
 
 A high count isn’t proof of an attack. It could be an AI client stuck in a retry loop, or an unregistered automation. The first step is to find out which.
+
+### What it looks like on a dashboard
+
+This is one day of made-up traffic from 60 users, with the charts I’d want on the first screen.
+
+{% include sample-mcp-dashboard.html %}
+
+Three users stand out in this sample, each for a different reason:
+
+- **user-08 is loud.** At 14:05 it jumps to about 50 requests a minute and stays there for 45 minutes. The rate limit refuses 814 of them. It keeps asking about the same workspace, so it looks like a client stuck in a retry loop.
+- **user-17 is quiet.** It sends three requests a minute, well under the limit, so a rate limit alert would never fire. But it arrives at 02:00 from a new client, tries 91 different workspaces and is refused 173 times. I’d investigate this one first.
+- **user-31 never sleeps.** It calls every ten minutes, day and night, so it’s a script. It may be harmless, but it needs a known owner.
+
+Request volume would have pointed me at user-08. The bigger risk is user-17, and it only shows up when reach, refusals and time of day are read together.
 
 ### How I’d identify an attacker
 
