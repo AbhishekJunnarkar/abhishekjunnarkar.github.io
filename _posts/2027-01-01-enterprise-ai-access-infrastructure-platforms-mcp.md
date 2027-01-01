@@ -2,30 +2,31 @@
 title: "Enterprise AI Access Solution for Infrastructure Platforms"
 subtitle: "A Model Context Protocol (MCP) server that gives AI assistants governed, read-only access to Terraform Enterprise."
 date: 2027-01-01
+minutes: 7
 series: system-design
 topic: Builder's Toolkit
 tags: ["MCP", "Enterprise architecture", "AI governance", "Terraform", "Agentic AI"]
 description: "An enterprise architecture case study: governed, read-only AI access to Terraform Enterprise through an MCP server. Business problem, decisions, governance, operating model and outcome."
 full_text: true
 hook: >-
-  Every large enterprise now faces the same architecture decision. AI assistants have arrived on engineers’ desktops, and the platforms that run the business hold the answers those engineers need. Connect the two without a design, and you’ve given a probabilistic system a route into critical infrastructure. Refuse, and the knowledge stays locked behind tickets. I led the work on a third option.
+  Engineers already use AI assistants every day, and it’s natural to want to ask them about the platforms underneath, such as Terraform. The risk is an assistant that can also change live infrastructure. I led the design and build of a server that answers engineers’ questions and can’t make changes.
 questions:
   - q: "Where should control sit when many AI clients need one platform?"
     a: "In a single access layer in front of the platform. Identity, entitlements, redaction, limits and audit are then designed once and apply to every client."
-  - q: "Why is an open protocol an enterprise decision and not only a technical one?"
+  - q: "Why does an open protocol matter to the enterprise?"
     a: "Because it separates the platform from the choice of AI vendor. Clients can change without a new integration each time."
   - q: "How should an enterprise measure adoption of an AI service?"
-    a: "By completed work. Request volume is inflated by AI clients that re-read the tool list, so successful tool calls are the honest measure."
+    a: "By completed work. Request volume is inflated by AI clients that re-read the tool list, so successful tool calls are a better measure."
 burning: "How much authority should an enterprise give an AI system in its first release?"
 plot: >-
   This is the architecture behind the solution on my home page. It became my division’s first Model Context Protocol server released to customers. I’ll take it in the order I’d present it to an architecture board: the business problem, the decisions and what each one cost, governance, the operating model and the outcome.
 climax: >-
-  **Enough to inform a decision, and not enough to make one.** Most of the value was in diagnosis: what happened, why, and what’s out of date. That needed access, not authority. Starting a run or applying a change carries far more risk and needs an approval flow around it, so both were ruled out of the first version. Authority can then be extended one step at a time, on evidence, with a person accountable for each approval. I’d apply the same sequence to any AI system that sits near something critical.
+  **Read access only.** Most of the value was in diagnosis: what happened, why, and what’s out of date. Read access is enough for that. Starting a run or applying a change is much riskier and needs an approval flow, so we ruled both out of the first version. Write access can be added later, one action at a time, with a person approving each one. I’d follow the same order for any AI system connected to a critical platform.
 ---
 
 ## The business problem
 
-Terraform Enterprise is the shared platform through which a large regulated bank provisions its infrastructure. It handles 80,000 to 100,000 runs a day. At that scale, small delays in understanding become an enterprise cost.
+Terraform Enterprise is the shared platform through which a large regulated bank provisions its infrastructure. It handles 80,000 to 100,000 runs a day. At that scale, even small delays add up.
 
 Engineers lost time on questions the platform could already answer:
 
@@ -35,7 +36,7 @@ Engineers lost time on questions the platform could already answer:
 
 Many of these became tickets, so a specialist platform team spent time relaying information.
 
-AI assistants offered a way to remove that step, with two constraints that no productivity gain could outweigh. Terraform logs can contain secrets. And an assistant with write access could change live infrastructure.
+AI assistants could remove that step, but there were two risks. Terraform logs can contain secrets, and an assistant with write access could change live infrastructure.
 
 ## The solution: one governed access layer
 
@@ -54,29 +55,29 @@ The solution is a central, read-only server, written in Python, that speaks the 
 <path class="sd-e" d="M480,191 H568" marker-end="url(#em-a)"/><text x="525" y="181" class="sd-el" text-anchor="middle">read only</text>
 </svg><figcaption>One governed access layer, reused by every AI client in the organisation.</figcaption></figure>
 
-It exposes **24 read-only tools and 32 shared prompts**. The tools cover workspaces, runs, plan and apply logs, policy checks, projects and the private module registry. The prompts capture how an experienced engineer would approach a common task, so good practice is shared along with the access.
+It exposes **24 read-only tools and 32 shared prompts**. The tools cover workspaces, runs, plan and apply logs, policy checks, projects and the private module registry. The prompts capture how an experienced engineer would approach a common task.
 
-The server is listed in an MCP registry, which acts as a directory. GitHub Copilot, IntelliJ, VS Code, Claude CLI, Agent Studio, Agent SDKs and custom agentic systems can discover its tools and call them straight away. That’s the strategic point: **the enterprise integrates the platform once, and each new AI client arrives as a consumer and not as a project.**
+The server is listed in an MCP registry, which acts as a directory. GitHub Copilot, IntelliJ, VS Code, Claude CLI, Agent Studio, Agent SDKs and custom agentic systems can discover its tools and call them straight away. For the enterprise, this means that **the platform is integrated once, and a new AI client can use it without another integration project.**
 
 <details class="fm-q"><summary>Terraform Enterprise already has an API. What does MCP add?</summary><div><p>An API serves programs whose authors have read its documentation. An AI client needs capabilities described clearly enough for a model to choose between them, and prompts that show how to combine them. MCP provides both in one standard form for every client.</p></div></details>
 
 ## The architecture decisions, and what each one cost
 
-Five decisions shaped the solution. Each has a price, and I’d expect an architecture board to ask about it.
+Five decisions shaped the solution: an open protocol, a central service, read-only access first, the engineer’s own identity on every call, and two active regions. Each one has a downside, and I’d expect an architecture board to ask about it.
 
 | Decision | Why I favour it | What it costs |
 |---|---|---|
 | Open protocol over a plugin for each tool | One integration serves every client, with no tie to one AI vendor | A standard that’s still moving |
 | Central service over local copies | One place for identity, audit and upgrades | A service to run and keep available |
-| Read-only first | Value early, at a risk that can be verified | Engineers still make the change themselves |
+| Read-only first | Useful early, with lower risk | Engineers still make the change themselves |
 | The engineer’s identity over a shared account | Existing entitlements hold, and every call is traceable | More work in authentication |
-| Two active regions over a standby | Recovery is proven every day | Higher running cost |
+| Two active regions over a standby | Both regions are in use every day | Higher running cost |
 
-The first two decide where control lives. An open protocol keeps the choice of AI client open. A central service means that a control is changed once, and not on every laptop.
+The first two are about control. With an open protocol, the organisation isn’t tied to one AI client. With a central service, a control can be updated in one place instead of on every laptop.
 
-The third and fourth decide how much risk the enterprise takes on. None of the tools can write, so that assurance doesn’t depend on how a model behaves. Because each request carries a person’s own identity, the access rights the organisation has already approved stay in force.
+The third and fourth limit the risk. None of the tools can write, whatever the model does. Each request carries the engineer’s own identity, so the access rights the organisation has already approved still apply.
 
-The fifth is about resilience, and I return to it below.
+The fifth is about resilience, which I cover below.
 
 ## Governance by design
 
@@ -102,11 +103,11 @@ Each control answers a question that a risk function will ask.
 - **Could it expose a secret?** Secrets are redacted before any output reaches the model.
 - **Can we account for it afterwards?** Every request is audited.
 
-I took the solution through AI governance, safety and security reviews, and it was approved for production. The lesson I’d pass on is to treat those reviewers as users of the architecture. A control they can verify is worth more than an assurance they have to accept. I’ve written more on this in [governing what has no precedent](/stories/architecture-governance-without-precedent/).
+I took the solution through AI governance, safety and security reviews, and it was approved for production. My advice is to give reviewers controls they can check for themselves, such as a tool list with no write actions in it. I’ve written more on this in [governing what has no precedent](/stories/architecture-governance-without-precedent/).
 
 ## The operating model
 
-An AI service needs an operating model as much as it needs a design. This one rests on four parts.
+Running the service comes down to four things.
 
 **Resilience.** The server runs in containers on AWS, active-active across two regions.
 
@@ -116,15 +117,15 @@ An AI service needs an operating model as much as it needs a design. This one re
 <g class="sd-n sd-edge"><rect x="380" y="14" width="330" height="62" rx="12"/><text x="545" y="40" class="sd-t">AWS region A, serving</text><text x="545" y="59" class="sd-s">load balancers, MCP server on ECS Fargate</text></g>
 <g class="sd-n sd-edge"><rect x="380" y="114" width="330" height="62" rx="12"/><text x="545" y="140" class="sd-t">AWS region B, serving</text><text x="545" y="159" class="sd-s">load balancers, MCP server on ECS Fargate</text></g>
 <path class="sd-e" d="M130,95 H174" marker-end="url(#er-a)"/><path class="sd-e" d="M300,95 H340 V45 H378" marker-end="url(#er-a)"/><path class="sd-e" d="M340,95 V145 H378" marker-end="url(#er-a)"/>
-</svg><figcaption>Active-active: both regions carry live traffic, so there’s no untested spare.</figcaption></figure>
+</svg><figcaption>Both regions carry live traffic all the time.</figcaption></figure>
 
-A standby region costs less, but it only proves itself during a failover, which is the worst moment for a surprise.
+A standby region costs less, but you only find out whether it works when you need it.
 
 **Repeatable delivery.** The infrastructure is code: 21 layered Terraform workspaces, delivered through one pipeline.
 
 **Managed change.** The protocol is young and its software kit moves quickly. Before a major upgrade was released, the new version was checked against a recorded baseline of the old one.
 
-**Honest measurement.** Dashboards in Splunk, Grafana and Datadog support operations. For adoption, the measure is successful tool calls. AI clients re-read the list of tools again and again, so total requests can rise while nobody is helped.
+**Measuring use.** Dashboards in Splunk, Grafana and Datadog support operations. For adoption, the measure is successful tool calls. AI clients re-read the list of tools again and again, so the total number of requests overstates real use.
 
 <details class="fm-q"><summary>What would have to be true before adding write actions?</summary><div><p>I’d want explicit human approval on each action, the same identity and audit model as today, and evaluations that show how reliably assistants choose the right tool. Then I’d start with the action that’s easiest to reverse.</p></div></details>
 
@@ -134,7 +135,7 @@ The solution was piloted with about 50 engineers across 5 teams, and it’s now 
 
 - **Faster diagnosis:** engineers find out why a run failed in seconds, without a platform ticket.
 - **Self-service insight:** they can see policy failures, drift, idle cost and outdated versions for themselves.
-- **A reusable pattern:** it was the division’s first MCP server released to customers, so the decisions and controls behind it are there for the next platform to build on.
+- **A reusable pattern:** it was the division’s first MCP server released to customers, so its decisions and controls can be reused for other platforms.
 
 ## My role
 
@@ -148,6 +149,4 @@ The engineering detail, with the trade-offs and design review questions, is in t
 
 ## Where this applies next
 
-The pattern isn’t specific to Terraform. Any platform that holds answers people need, and that would be dangerous to change by accident, has the same shape: an open protocol at the front, the person’s own identity throughout, controls in one place, and evidence before authority.
-
-That last step deserves the most thought, because it’s where ambition and risk meet.
+The same approach would work for other platforms that hold useful information but are risky to change. Use an open protocol, keep the person’s own identity on every request, and put the controls in one place. The question I’d settle first is how much access to give.
