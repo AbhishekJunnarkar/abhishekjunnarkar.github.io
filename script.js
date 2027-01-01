@@ -132,6 +132,21 @@ fetch("stories/latest.json")
   dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
 })();
 
+// "Meet Abhishek": open the spoken introduction (without dialog support, the link goes to About)
+(function () {
+  const dialog = document.getElementById("intro-dialog");
+  const link = document.querySelector("[data-intro]");
+  if (!dialog || !link || !dialog.showModal) return;
+  link.addEventListener("click", e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    dialog.showModal();
+  });
+  dialog.querySelector(".diagram-close").addEventListener("click", () => dialog.close());
+  dialog.querySelector(".intro-foot a").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
+})();
+
 // Hero story hooks: rotate every 8 seconds, with dots and a pause button.
 // Pauses under the pointer or keyboard focus; never auto-rotates for reduced motion.
 (function () {
