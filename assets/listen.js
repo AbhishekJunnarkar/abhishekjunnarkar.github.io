@@ -43,7 +43,7 @@ function init(box) {
       if (el.closest(SKIP) || (!whole && !visible(el))) return;
       for (var i = 0; i < out.length; i++) if (out[i].el.contains(el)) return; // already read via an ancestor
       var asked = el.matches('.st-hq') && el.querySelector('summary'); // read the question, not its hidden answer
-      var text = ((asked || el).textContent || '').replace(/\s+/g, ' ').trim();
+      var text = ((asked || el).textContent || '').replace(/figures shown as \*{3}/i, 'Some figures').replace(/\*{3}/g, 'an undisclosed number of').replace(/\s+/g, ' ').trim(); // *** = a figure left out on purpose
       if (text.length < 2 || (whole && (/friend link/i.test(text) || !/[\p{L}\p{N}]/u.test(text)))) return;
       if (whole) { out.push({ el: asked || el, text: text }); return; }
       if (/^H[1-4]$/.test(el.tagName) || el.tagName === 'SUMMARY') text = text.replace(/[.:;]?$/, '.');
