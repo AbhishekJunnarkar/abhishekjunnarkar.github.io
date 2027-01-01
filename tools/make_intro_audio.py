@@ -20,7 +20,7 @@ import make_audio
 VOICE, SPEED = "bm_george", 0.97
 # How to say what the model gets wrong, in its own phonetic spelling.
 SAY = {"Abhishek Junnarkar": "ˈʌbɪʃˌɛk dʒˈʊnəkˌɑː", "J.P. Morgan": "dʒˌeɪpˈiː mˈɔːɡən",
-       "AWS": "ˌeɪdˌʌbəljuːˈɛs"}
+       "AWS": "ˌeɪdˌʌbəljuːˈɛs", "EKS": "ˌiːkˌeɪˈɛs", "ECS": "ˌiːsˌiːˈɛs"}
 PAGE = make_audio.ROOT / "index.html"
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
