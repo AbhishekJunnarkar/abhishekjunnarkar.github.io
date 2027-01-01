@@ -137,7 +137,7 @@ Every request carries an engineer’s identity, so traffic can be studied user b
 - **Organic or automated traffic:** people ask, pause and follow up. A script or a looping agent calls at a steady pace, repeats itself and doesn’t stop for the night.
 - **Anomalies:** behaviour that doesn’t match a user’s own history.
 
-A high count isn’t proof of an attack. It’s often an AI client stuck in a retry loop, or an internal automation that nobody told us about. The first step is to find out which.
+A high count isn’t proof of an attack. It could be an AI client stuck in a retry loop, or an unregistered automation. The first step is to find out which.
 
 ### How I’d identify an attacker
 
