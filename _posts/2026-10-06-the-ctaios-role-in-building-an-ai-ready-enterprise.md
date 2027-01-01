@@ -71,7 +71,7 @@ The corollary is uncomfortable and I’d defend it strongly: **a pilot that cann
 
 ## From my own work
 
-In my current role I look after a portfolio of 28 AI opportunities across five domains, spanning development, code review, testing and engineering operations. Four are in production. The questions below are the ones I use to decide what moves next.
+In my current role I look after a portfolio of \*\*\* AI opportunities across several domains, spanning development, code review, testing and engineering operations. Some are in production. The questions below are the ones I use to decide what moves next.
 
 ## A practical framework: the readiness questions
 

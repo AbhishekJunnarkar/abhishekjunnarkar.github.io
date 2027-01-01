@@ -71,7 +71,7 @@ The moment reliability has an explicit number, three things change. It can be fu
 
 ## From my own work
 
-The service I know best is the MCP server I designed for an infrastructure platform that handles 80,000–100,000 Terraform runs a day. It runs active-active across two AWS regions, with rate limiting and circuit breakers in front of the platform. Those targets were chosen and written down, which is the habit this article argues for. The details are in my field notes on [MCP server design](/field-manual/mcp-server-design/) and [circuit breakers](/field-manual/circuit-breakers/).
+The service I know best is the MCP server I designed for an infrastructure platform that handles \*\*\* Terraform runs a day. It runs active-active across two cloud regions, with rate limiting and circuit breakers in front of the platform. Those targets were chosen and written down, which is the habit this article argues for. The details are in my field notes on [MCP server design](/field-manual/mcp-server-design/) and [circuit breakers](/field-manual/circuit-breakers/).
 
 ## A practical framework: five resilience questions per service
 

@@ -7,7 +7,7 @@ tags: ["TOGAF", "Enterprise architecture", "Architecture", "Agile", "DevOps", "A
 description: "An enterprise architect's view on combining TOGAF with Agile, DevOps and AI: minimum viable architecture, ADM sprints, policy as code, and architecture that AI agents can follow."
 full_text: true
 hook: >-
-  The Terraform platform I work alongside handles between 80,000 and 100,000 runs a day. No architecture review could look at a meaningful share of them, and across the industry AI agents are beginning to propose changes too. Yet that platform sits inside a regulated bank, where every one of those changes has to respect the architecture. Somewhere between reviewing everything and reviewing nothing there’s a right amount, and it isn’t the same for every decision.
+  The Terraform platform I work alongside handles a very large number of runs a day. No architecture review could look at a meaningful share of them, and across the industry AI agents are beginning to propose changes too. Yet that platform sits inside a regulated bank, where every one of those changes has to respect the architecture. Somewhere between reviewing everything and reviewing nothing there’s a right amount, and it isn’t the same for every decision.
 questions:
   - q: "How does the ADM fit with two-week sprints?"
     a: "The Open Group’s own guidance is to set direction in a short opening sprint, then take a thin slice through the phases in each one that follows, planning only the next in detail."
@@ -92,7 +92,7 @@ At high volume, architecture has to be present in the delivery path itself. I di
 
 **Rules that need context** stay with people. Whether two domains should share a data store is a question about organisation and risk, and it deserves a proper conversation. Automating the first group is what makes time for the second.
 
-There’s a third option that I value even more, which is to make the right design the easiest one to use. On [the migration platform](/field-manual/cdc-database-migration/), reusable Terraform golden paths and an orchestrated workflow carried the architecture inside them. Teams chose the path because it was quicker, with provisioning time down by 85%, and conformance came with it. In TOGAF terms, much of Phase G had been moved to the start.
+There’s a third option that I value even more, which is to make the right design the easiest one to use. On [the migration platform](/field-manual/cdc-database-migration/), reusable Terraform golden paths and an orchestrated workflow carried the architecture inside them. Teams chose the path because it was quicker, with provisioning time down by \*\*\*%, and conformance came with it. In TOGAF terms, much of Phase G had been moved to the start.
 
 <details class="fm-q"><summary>How do I keep automated policy trusted?</summary><div><p>By treating it as a product. New policies run in advisory mode first, each one has an owner and a stated reason, and there’s a clear route to a time-bound exception. I also review which policies block most often. A frequent failure may point to a gap in the guidance and not in the teams.</p></div></details>
 

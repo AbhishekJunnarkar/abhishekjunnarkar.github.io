@@ -103,7 +103,7 @@ Toward the generic end, I look for a standard to adopt or a product to buy. Towa
 
 ## Two examples from my own work
 
-**Golden paths on a migration platform.** The ABB was, in effect, a compliant and repeatable migration environment. The SBBs were reusable Terraform templates and an orchestrated workflow. Application teams asked for the capability, received it through [the platform](/field-manual/cdc-database-migration/), and provisioning time fell by 85%. The platform team owned the route and the support that came with it.
+**Golden paths on a migration platform.** The ABB was, in effect, a compliant and repeatable migration environment. The SBBs were reusable Terraform templates and an orchestrated workflow. Application teams asked for the capability, received it through [the platform](/field-manual/cdc-database-migration/), and provisioning time fell by \*\*\*%. The platform team owned the route and the support that came with it.
 
 **One service for many assistants.** Engineers use several AI coding tools. A plugin for each would have meant several SBBs with no common ABB behind them. The [MCP server](/field-manual/mcp-server-design/) took the opposite approach: one governed interface, based on an open standard, that any compatible assistant can use. Identity, redaction, limits and audit are implemented once. If a team adopts a different assistant tomorrow, the interface doesn’t move.
 

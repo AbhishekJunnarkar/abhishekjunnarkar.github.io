@@ -7,7 +7,7 @@ tags: ["TOGAF", "Enterprise architecture", "Architecture", "Governance", "AI gov
 description: "An enterprise architect's view of TOGAF governance: decision rights, architecture contracts, the six conformance levels, time-bound dispensations and decision records, applied to an MCP server."
 full_text: true
 hook: >-
-  Architecture governance works best when there’s something to compare against: a standard, a reference architecture, a similar system approved last year. Now take a service that lets AI assistants question a platform handling 80,000 to 100,000 Terraform runs a day. It was the first of its kind that my division released to customers, built on a protocol that was still changing. There was no earlier example to point to. It still had to be governed, and it still had to ship.
+  Architecture governance works best when there’s something to compare against: a standard, a reference architecture, a similar system approved last year. Now take a service that lets AI assistants question a platform handling a very large number of Terraform runs a day. It was the first of its kind that my division released to customers, built on a protocol that was still changing. There was no earlier example to point to. It still had to be governed, and it still had to ship.
 questions:
   - q: "Which decisions belong with an architecture board?"
     a: "Those that are costly to reverse and that reach beyond one team. Published standards and local judgement can carry the rest, which keeps the board’s attention for the choices that need it."

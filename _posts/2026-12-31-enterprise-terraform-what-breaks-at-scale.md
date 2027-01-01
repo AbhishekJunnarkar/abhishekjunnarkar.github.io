@@ -257,9 +257,9 @@ I’d start with one question: **are you allowed to let someone else run it?** I
 
 I work on AI for Terraform Enterprise at a bank, next to a platform that handles tens of thousands of runs a day. Two things from that work shaped this story.
 
-**We layered our own service.** The [MCP server my team built](/field-manual/mcp-server-design/) is deployed as seven layers for each region and environment: identity, certificates, network, compute, security groups, DNS and so on. That makes 21 workspaces in all, delivered through one pipeline. It’s more files than a single state would need. It also means that a routine change to the service doesn’t go near the network.
+**We layered our own service.** The [MCP server my team built](/field-manual/mcp-server-design/) is deployed in separate layers for each region and environment, such as identity, network and compute. That makes \*\*\* workspaces in all, delivered through one pipeline. It’s more files than a single state would need. It also means that a routine change to the service doesn’t go near the network.
 
-**Support is a design problem.** Engineers used to raise a ticket to learn why a run had failed. In our pilot, about 50 engineers across 5 teams could ask an AI assistant and get the answer in seconds. The platform hadn’t changed. The waiting had.
+**Support is a design problem.** Engineers used to raise a ticket to learn why a run had failed. In our pilot, \*\*\* engineers across several teams could ask an AI assistant and get the answer in seconds. The platform hadn’t changed. The waiting had.
 
 If volume is your problem, and not only size, the companion story on [Terraform at AI speed](/stories/terraform-at-ai-speed-when-agents-multiply-runs/) picks up there.
 

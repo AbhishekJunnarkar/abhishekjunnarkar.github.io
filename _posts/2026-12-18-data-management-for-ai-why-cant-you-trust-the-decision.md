@@ -63,7 +63,7 @@ In a cross-engine migration, types never map one to one. A date stored as text i
 
 ## Every new database is a new promise to keep
 
-Moving 50-plus applications to RDS, Aurora and S3 taught me that every store is a choice with a running cost. A relational engine keeps money and records consistent. Object storage keeps history cheaply. Then AI arrives and asks for more: a vector index for search by meaning, a feature store so training and live scoring see the same inputs. Each is the right tool for its job. Each also adds skills, copies, access rules and backups to manage. The question isn’t “which database is best?” It’s “how many promises can we afford to keep?”
+Moving \*\*\* applications to RDS, Aurora and S3 taught me that every store is a choice with a running cost. A relational engine keeps money and records consistent. Object storage keeps history cheaply. Then AI arrives and asks for more: a vector index for search by meaning, a feature store so training and live scoring see the same inputs. Each is the right tool for its job. Each also adds skills, copies, access rules and backups to manage. The question isn’t “which database is best?” It’s “how many promises can we afford to keep?”
 
 ## A live path that decides, and a learning path that improves
 
@@ -75,7 +75,7 @@ As more teams build pipelines and models, two ideas compete. A data fabric conne
 
 ## Autonomy is earned in steps
 
-AI assistants and agents raise the stakes, because they don’t just read, they act. The MCP server I built started deliberately small: read-only agent permissions, sign-in scoped to each user’s own entitlements, secrets redacted, every call audited, with rate limits and circuit breakers in front of a platform that runs 80,000 to 100,000 Terraform runs a day. In my own side project, AUTO-S, agents can draft infrastructure changes but a human approves before anything deploys. Autonomy is something a system earns in steps, each backed by measured results and a tested way back. And when you fund the foundations, rank work by deadline and dependency before visibility, and show a measurable result within about 90 days so support doesn’t fade.
+AI assistants and agents raise the stakes, because they don’t just read, they act. The MCP server I built started deliberately small: read-only agent permissions, sign-in scoped to each user’s own entitlements, secrets redacted, every call audited, with rate limits and circuit breakers in front of a platform that runs \*\*\* Terraform runs a day. In my own side project, AUTO-S, agents can draft infrastructure changes but a human approves before anything deploys. Autonomy is something a system earns in steps, each backed by measured results and a tested way back. And when you fund the foundations, rank work by deadline and dependency before visibility, and show a measurable result within about 90 days so support doesn’t fade.
 
 So the model was never the hard part. Which leaves the question this story started with.
 

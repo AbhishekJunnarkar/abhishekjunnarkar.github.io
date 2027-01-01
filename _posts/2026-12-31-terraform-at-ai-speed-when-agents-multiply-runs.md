@@ -157,7 +157,7 @@ HashiCorp’s guidance, [as reported by InfoQ](https://infoq.com/news/2026/09/hc
 
 ## What I’ve learned beside a busy platform
 
-In my current role I work next to a Terraform platform that handles tens of thousands of runs a day. My team built an [MCP server that lets AI assistants ask it questions](/field-manual/mcp-server-design/), such as why a run failed.
+In my current role I work next to a Terraform platform that handles \*\*\* runs a day. My team built an [MCP server that lets AI assistants ask it questions](/field-manual/mcp-server-design/), such as why a run failed.
 
 Two choices from that work apply here. We made it read-only, so an assistant can explain a run but can’t start one. And we put rate limits and [circuit breakers](/field-manual/circuit-breakers/) between the assistants and the platform, because AI clients loop and retry in a way that people don’t. The new convenience must never slow down the thing everyone depends on.
 
