@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261222e">
+<link rel="stylesheet" href="styles.css?v=20270101a">
 <link rel="stylesheet" href="assets/listen.css?v=20261221a">
 <link rel="alternate" type="application/atom+xml" title="Stories by Abhishek Junnarkar" href="/feed.xml">
 <script>
@@ -93,7 +93,7 @@
           <span class="slash" aria-hidden="true"></span>
           <div class="stat"><span class="num">10.3K+</span><span class="lbl">Attendances at<br>my AI talks</span></div>
         </div>
-        <a class="meet l b r" style="--x:59;--y:66" href="#about"><span class="thumb"><img alt="" src="images/profile.png"></span><b>Meet Abhishek</b><i class="knob"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="m6.6 3.6 6 5.4-6 5.4" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+        <a class="meet l b r" style="--x:59;--y:66" href="#about" data-intro aria-haspopup="dialog"><span class="thumb"><img alt="" src="images/profile.png"></span><b>Meet Abhishek</b><small>2-minute introduction</small><i class="knob"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="m6.6 3.6 6 5.4-6 5.4" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
       </div>
     </div>
   </div>
@@ -658,13 +658,40 @@
   <p class="diagram-note"></p>
 </dialog>
 
+<dialog class="diagram-dialog intro-dialog" id="intro-dialog" aria-labelledby="intro-title">
+  <div class="diagram-head">
+    <div class="intro-who"><img alt="" src="images/profile.png" width="64" height="64"><div><h2 id="intro-title">Meet Abhishek</h2><p>A two-minute introduction</p></div></div>
+    <button type="button" class="diagram-close" aria-label="Close introduction">×</button>
+  </div>
+<div class="ls ls-static" id="ls-intro" role="region" aria-label="Listen to the introduction" data-read="#intro-text" data-title="Meet Abhishek" data-rec="/assets/audio/introduction.mp3?v=8ef5447b9255" data-cues="/assets/audio/introduction.json?v=8ef5447b9255" data-secs="127" hidden>
+  <button type="button" class="ls-play" aria-pressed="false"><svg class="ls-i-play" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg><svg class="ls-i-pause" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 4h4v16H7zM13 4h4v16h-4z" fill="currentColor"/></svg><span class="ls-label">Listen</span></button>
+  <button type="button" class="ls-stop" aria-label="Stop and go back to the start" hidden><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5" fill="currentColor"/></svg></button>
+  <div class="ls-bar" role="slider" tabindex="0" aria-label="Position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><u></u></div>
+  <span class="ls-time" aria-live="off"></span>
+  <label class="ls-sr" for="ls-intro-rate">Speed</label>
+  <select id="ls-intro-rate" class="ls-rate"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select>
+  <label class="ls-sr" for="ls-intro-voice">Voice</label>
+  <select id="ls-intro-voice" class="ls-voice"></select>
+</div>
+  <div id="intro-text" class="intro-text">
+    <p>Hello, I’m Abhishek Junnarkar. I’m a Senior Vice President and Enterprise AI Architect at J.P. Morgan. My job is to take an AI strategy and turn it into platforms that a regulated business can trust and use.</p>
+    <p>I’ve worked in technology for more than twenty years, starting as a Java engineer. I spent ten of those years at Cognizant and Zensar, working for banks and insurers such as KBC and XL Catlin. That’s where I learned to explain a design to a client and back it up with evidence.</p>
+    <p>I joined J.P. Morgan in 2021 to work on cloud modernisation. My team built a self-service platform for moving databases to AWS, and it went from no users to production within a year. I also worked on standard Terraform templates, which cut provisioning time by eighty-five per cent.</p>
+    <p>More recently, my focus has been AI. Engineers wanted to ask their AI assistants why a Terraform run had failed. But the platform that holds the answer also controls live infrastructure. So I led a small team to design and build an MCP server, a safe way for an assistant to read from that platform. It can explain a problem, but it can’t change anything. I took the design through architecture and security approval, and it’s now in production.</p>
+    <p>About sixty per cent of my time goes on architecture and governance, and the rest on building in Python. I like to stay with a design until it’s live, because that’s when you find out whether it was right.</p>
+    <p>I also speak about AI, and my talks in 2026 had more than ten thousand attendances. Outside work, I run marathons. They’ve taught me that steady effort beats a fast start, and large programmes are much the same.</p>
+    <p>If you’re working on similar problems, I’d love to hear from you.</p>
+  </div>
+  <p class="intro-foot">The recording is a computer voice reading my words. <a href="#about">More about me</a></p>
+</dialog>
+
 <footer>
   <p>© 2026 Abhishek Junnarkar · Enterprise AI Architect · <a href="mcp/">MCP</a> · <a href="live/">Live</a><span data-count-wrap hidden> · <span data-count="site">0</span> page views since <span data-count="since">launch</span></span></p>
 </footer>
 
-<script src="script.js?v=20261222c"></script>
+<script src="script.js?v=20270101a"></script>
 <script src="assets/visits.js" defer></script>
-<script src="assets/listen.js?v=20261221a" defer></script>
+<script src="assets/listen.js?v=20270101a" defer></script>
 <script>
 (function(){
   var d=document.documentElement; if(!d.classList.contains('pre')) return;

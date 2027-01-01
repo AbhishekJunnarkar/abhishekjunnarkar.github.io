@@ -123,7 +123,7 @@ function init(box) {
       audio.addEventListener('pause', function () { if (state === 'playing' && useRec() && !audio.ended) { state = 'paused'; setUi(); progress(); } });
       audio.addEventListener('play', function () { if (state === 'paused' && useRec()) { state = 'playing'; setUi(); } });
       if ('mediaSession' in navigator && window.MediaMetadata) audio.addEventListener('playing', function () {
-        navigator.mediaSession.metadata = new MediaMetadata({ title: own[0].text, artist: 'Abhishek Junnarkar', artwork: [{ src: '/images/profile.png' }] });
+        navigator.mediaSession.metadata = new MediaMetadata({ title: box.getAttribute('data-title') || own[0].text, artist: 'Abhishek Junnarkar', artwork: [{ src: '/images/profile.png' }] });
       });
       loadVoices();
       var from = /^#listen=(\d+)$/.exec(location.hash); // handed over by the catalogue's player
@@ -158,7 +158,9 @@ function init(box) {
     var range = rangeOf(el, cue.from, cue.to);
     if (canMark && range) CSS.highlights.set('ls-say', new Highlight(range));
     var r = (range || el).getBoundingClientRect(), h = window.innerHeight || 800, seen = r.top >= 70 && r.bottom <= h - 100;
+    if (dlg) { var d = dlg.getBoundingClientRect(); seen = r.top >= d.top + 170 && r.bottom <= d.bottom - 20; } // a dialog scrolls itself, not the page
     if (seen) following = true;
+    else if (following && dlg) dlg.scrollBy({ top: r.top - d.top - 180, behavior: reduce ? 'auto' : 'smooth' });
     else if (following) window.scrollTo({ top: window.scrollY + r.top - h * 0.35, behavior: reduce ? 'auto' : 'smooth' });
   }
   function unmark() { said = null; if (canMark) CSS.highlights.delete('ls-say'); }
