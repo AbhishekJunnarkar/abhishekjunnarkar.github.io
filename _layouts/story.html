@@ -13,6 +13,8 @@ layout: base
     <ul class="st-tags">{% for t in page.tags %}<li><a href="{{ '/stories/' | relative_url }}?tag={{ t | downcase | uri_escape }}">{{ t }}</a></li>{% endfor %}</ul>
   </header>
 
+  {% if page.video.first %}{% include story-video.html %}{% endif %}
+
   {% if page.hook %}
   <section class="st-arc">
     <p class="st-beat st-beat-h">{{ page.hook | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
@@ -26,7 +28,7 @@ layout: base
   </section>
   {% endif %}
 
-  {% if page.video.src %}{% include story-video.html %}{% else %}{% unless page.sketch == false %}
+  {% if page.video.src %}{% unless page.video.first %}{% include story-video.html %}{% endunless %}{% else %}{% unless page.sketch == false %}
   <figure class="sk-fig">
     {% capture sk %}sketches/{{ page.slug }}.svg{% endcapture %}{% include {{ sk }} %}
     <figcaption>Pencil sketch of the idea</figcaption>
