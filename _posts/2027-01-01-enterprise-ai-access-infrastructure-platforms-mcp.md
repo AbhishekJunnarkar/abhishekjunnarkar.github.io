@@ -179,6 +179,8 @@ The solution was piloted with \*\*\* engineers across several teams, and it’s 
 
 **Technology:** Python, MCP, Terraform Enterprise, cloud containers, load balancing, DNS routing and observability dashboards.
 
+The engineering detail, with the trade-offs and design review questions, is in the [Field Manual](/field-manual/mcp-server-design/).
+
 ## Where this applies next
 
 Build and deployment pipelines are a natural next step. An engineer could ask why a build check failed and get the reason, without opening the link and searching the log.
