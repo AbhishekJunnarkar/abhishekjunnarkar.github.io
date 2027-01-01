@@ -2,7 +2,7 @@
 title: "Enterprise AI Access Solution for Infrastructure Platforms"
 subtitle: "A Model Context Protocol (MCP) server that gives AI assistants governed, read-only access to Terraform Enterprise."
 date: 2027-01-01
-minutes: 7
+minutes: 9
 series: system-design
 topic: Builder's Toolkit
 tags: ["MCP", "Enterprise architecture", "AI governance", "Terraform", "Agentic AI"]
@@ -26,7 +26,7 @@ climax: >-
 
 ## The business problem
 
-Large banks want their engineers to use AI safely and at scale. Much of the value comes from connecting AI assistants to the platforms that run the business. Those platforms also hold sensitive data and control live systems. Without a shared approach, each team has to work out identity, data protection and audit for itself.
+Large banks want their engineers to use AI safely and at scale. Much of the value comes from connecting AI assistants to the platforms that run the business. Those platforms also hold sensitive data and control live systems. The Model Context Protocol (MCP) is the open standard for making these connections, but it doesn’t make them safe on its own. [Guidance from the US National Security Agency](https://www.nsa.gov/Portals/75/documents/Cybersecurity/CSI_MCP_SECURITY.pdf) says that MCP security depends heavily on how carefully each server is built. Without a shared approach, each team has to work out identity, data protection and audit for itself.
 
 Terraform Enterprise was a good place to solve this. It’s a shared platform for provisioning infrastructure, and it handles 80,000 to 100,000 runs a day. Engineers often needed the platform team to explain a failed run or a policy check, or to find drift, idle workspaces and outdated versions. Many of those questions became tickets, which slowed engineers down and put a heavy load on the Terraform site reliability engineering (SRE) team.
 
@@ -38,7 +38,7 @@ The architecture had three requirements:
 
 ## The solution: one governed access layer
 
-The solution is a central, read-only server, written in Python, that speaks the **Model Context Protocol (MCP)**, an open standard through which AI applications discover tools and call them. Engineers ask in plain language, from the tools they already use, and see only what their own access allows.
+The solution is a central, read-only server, written in Python, that speaks **MCP**, so AI applications can discover its tools and call them. Engineers ask in plain language, from the tools they already use, and see only what their own access allows.
 
 <figure class="sd-fig"><svg class="sd-svg" viewBox="0 0 720 300" role="img" aria-label="Three groups of AI clients, coding assistants, command line and studio tools, and custom agents, find the server through an MCP registry and then call it. The server offers 24 read-only tools and 32 prompts, and reads from Terraform Enterprise." xmlns="http://www.w3.org/2000/svg"><defs><marker id="em-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="sd-ah"/></marker></defs>
 <g class="sd-n sd-client"><rect x="10" y="96" width="210" height="54" rx="12"/><text x="115" y="119" class="sd-t">Coding assistants</text><text x="115" y="137" class="sd-s">Copilot, IntelliJ, VS Code</text></g>
@@ -123,9 +123,43 @@ A standby region costs less, but you only find out whether it works when you nee
 
 **Managed change.** The protocol is young and its software kit moves quickly. Before a major upgrade was released, the new version was checked against a recorded baseline of the old one.
 
-**Measuring use.** Dashboards in Splunk, Grafana and Datadog support operations. For adoption, the measure is successful tool calls. AI clients re-read the list of tools again and again, so the total number of requests overstates real use.
+**Measuring use.** Dashboards in Splunk, Grafana and Datadog support operations. For adoption, the measure is successful tool calls. AI clients re-read the list of tools again and again, so the total number of requests overstates real use. I cover what we measure to protect the platform in the next section.
 
 <details class="fm-q"><summary>What would have to be true before adding write actions?</summary><div><p>I’d want explicit human approval on each action, the same identity and audit model as today, and evaluations that show how reliably assistants choose the right tool. Then I’d start with the action that’s easiest to reverse.</p></div></details>
+
+## Measuring use and spotting misuse
+
+Every request carries an engineer’s identity, so traffic can be studied user by user. These are the main things we check:
+
+- **Request rate:** how many requests each user sends per second.
+- **Heaviest users:** who sends the most traffic, and whether their work explains it.
+- **Bursts:** sudden jumps in traffic, and whether they pass or keep going.
+- **Organic or automated traffic:** people ask, pause and follow up. A script or a looping agent calls at a steady pace, repeats itself and doesn’t stop for the night.
+- **Anomalies:** behaviour that doesn’t match a user’s own history.
+
+A high count isn’t proof of an attack. It’s often an AI client stuck in a retry loop, or an internal automation that nobody told us about. The first step is to find out which.
+
+### How I’d identify an attacker
+
+A stolen account arrives with a valid sign-in. So does a Trojan horse, which here means a trusted AI client, extension or package that hides harmful behaviour. An assistant can also be hijacked by instructions hidden in the text it reads. In all three cases the sign-in looks normal, so I’d look at the behaviour that follows:
+
+- The user reads across many workspaces they have never opened before.
+- Access refusals rise, as if someone is testing what they can reach.
+- A new client or location appears, and the pattern of calls changes with it.
+- Calls run in a fixed order at machine speed, with no question from a person behind them.
+- Requests focus on logs and settings where secrets might be found.
+
+One of these signals has an innocent explanation most of the time. Several together need a person to investigate.
+
+### How I’d stop them
+
+1. **Slow it down.** Rate limits hold back one user’s traffic without affecting everyone else.
+2. **Check the person.** Ask for a fresh sign-in, and contact the engineer another way.
+3. **Cut it off.** End the sessions, revoke the tokens and block the client.
+4. **Trace it.** Use the audit trail to see what was read, and replace any secret that may have been exposed.
+5. **Close the gap.** Remove the harmful client or package, and add the pattern to the alerts.
+
+Read-only access limits the harm throughout. An attacker might read what that engineer can read, but has no tool for changing infrastructure.
 
 ## The outcome
 
