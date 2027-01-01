@@ -110,7 +110,7 @@
   layers:
     - name: Interfaces for AI clients
       note: Letting assistants use what you have built
-      stories: [enterprise-ai-access-infrastructure-platforms-mcp, design-an-mcp-endpoint-for-a-website]
+      stories: [mcp-best-practices-production-checklist, enterprise-ai-access-infrastructure-platforms-mcp, design-an-mcp-endpoint-for-a-website]
     - name: Data and telemetry
       note: Measuring honestly, at a known cost
       stories: [design-a-live-page-view-counter]
