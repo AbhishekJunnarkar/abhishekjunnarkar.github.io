@@ -16,9 +16,9 @@
   layout: cards
   series: [agentic-systems]
   art: loop
-  items: [ai-agent-guardrails-what-stops-an-agent, mcp-architecture-decisions, rag-vs-agents-with-tools, task-decomposition-reliable-agentic-systems, mcp-server-design, evolution-of-agentic-ai, multi-agent-content-workflow-crewai, learning-and-adaptation-in-ai-agents, hidden-machinery-behind-agentic-ai, first-agentic-example-langchain, langchain-zero-shot-react-agent-types]
-  arts: {ai-agent-guardrails-what-stops-an-agent: gate, mcp-architecture-decisions: fork, rag-vs-agents-with-tools: loop, task-decomposition-reliable-agentic-systems: tree, mcp-server-design: sync, evolution-of-agentic-ai: count, multi-agent-content-workflow-crewai: seats, learning-and-adaptation-in-ai-agents: trace, hidden-machinery-behind-agentic-ai: chunk, first-agentic-example-langchain: face, langchain-zero-shot-react-agent-types: fork}
-  short: {mcp-server-design: "MCP server for IaC"}
+  items: [enterprise-mcp-server-read-only-terraform, ai-agent-guardrails-what-stops-an-agent, mcp-architecture-decisions, rag-vs-agents-with-tools, task-decomposition-reliable-agentic-systems, mcp-server-design, evolution-of-agentic-ai, multi-agent-content-workflow-crewai, learning-and-adaptation-in-ai-agents, hidden-machinery-behind-agentic-ai, first-agentic-example-langchain, langchain-zero-shot-react-agent-types]
+  arts: {enterprise-mcp-server-read-only-terraform: sync, ai-agent-guardrails-what-stops-an-agent: gate, mcp-architecture-decisions: fork, rag-vs-agents-with-tools: loop, task-decomposition-reliable-agentic-systems: tree, mcp-server-design: tree, evolution-of-agentic-ai: count, multi-agent-content-workflow-crewai: seats, learning-and-adaptation-in-ai-agents: trace, hidden-machinery-behind-agentic-ai: chunk, first-agentic-example-langchain: face, langchain-zero-shot-react-agent-types: fork}
+  short: {enterprise-mcp-server-read-only-terraform: "Enterprise MCP server", mcp-server-design: "MCP server for IaC"}
 
 - id: systems
   name: "System design and platforms"

@@ -5,7 +5,7 @@ description: "Requirements, scale, design and bottlenecks of a read-only MCP ser
 shelf: design-reviews
 mode: practice
 updated: 2026-12-17
-related_stories: [mcp-architecture-decisions, rag-vs-agents-with-tools, hidden-machinery-behind-agentic-ai]
+related_stories: [enterprise-mcp-server-read-only-terraform, mcp-architecture-decisions, rag-vs-agents-with-tools, hidden-machinery-behind-agentic-ai]
 ---
 
 ## Concept {#concept}
