@@ -28,7 +28,7 @@ climax: >-
 
 Large banks want their engineers to use AI safely and at scale. Much of the value comes from connecting AI assistants to the platforms that run the business. Those platforms also hold sensitive data and control live systems. Without a shared approach, each team has to work out identity, data protection and audit for itself.
 
-Terraform Enterprise was a good place to solve this. It’s a shared platform for provisioning infrastructure, and it handles 80,000 to 100,000 runs a day. Engineers often needed the platform team to explain a failed run or a policy check, or to find drift, idle workspaces and outdated versions. Many of those questions became tickets, which slowed engineers down and took up specialists’ time.
+Terraform Enterprise was a good place to solve this. It’s a shared platform for provisioning infrastructure, and it handles 80,000 to 100,000 runs a day. Engineers often needed the platform team to explain a failed run or a policy check, or to find drift, idle workspaces and outdated versions. Many of those questions became tickets, which slowed engineers down and put a heavy load on the Terraform site reliability engineering (SRE) team.
 
 The architecture had three requirements:
 
