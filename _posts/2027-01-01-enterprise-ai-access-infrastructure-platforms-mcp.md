@@ -28,13 +28,13 @@ climax: >-
 
 Large banks want their engineers to use AI safely and at scale. Much of the value comes from connecting AI assistants to the platforms that run the business. Those platforms also hold sensitive data and control live systems. Without a shared approach, each team has to work out identity, data protection and audit for itself.
 
-Terraform Enterprise was a good place to solve this. It’s the shared platform through which the bank provisions its infrastructure, and it handles 80,000 to 100,000 runs a day. Engineers often needed the platform team to explain a failed run or a policy check, or to find drift, idle workspaces and outdated versions. Many of those questions became tickets, which slowed engineers down and took up specialists’ time.
+Terraform Enterprise was a good place to solve this. It’s a shared platform for provisioning infrastructure, and it handles 80,000 to 100,000 runs a day. Engineers often needed the platform team to explain a failed run or a policy check, or to find drift, idle workspaces and outdated versions. Many of those questions became tickets, which slowed engineers down and took up specialists’ time.
 
 The architecture had three requirements:
 
 - **Safe access:** Terraform logs can contain secrets, and write access could change live infrastructure, so both had to be dealt with in the design.
 - **Approval:** security and AI governance reviewers had to be able to check the controls and approve them for production.
-- **Reuse:** the approach had to work for other platforms, and for AI clients the bank might adopt later.
+- **Reuse:** other platform teams had a similar problem. When an automated build check failed, the pipeline stopped, and someone had to open a link and read through the error by hand. Teams running build and deployment pipelines were asking for the same capability, so the approach had to work beyond Terraform. It also had to work for AI clients the bank might adopt later.
 
 ## The solution: one governed access layer
 
@@ -146,5 +146,7 @@ The solution was piloted with about 50 engineers across 5 teams, and it’s now 
 The engineering detail, with the trade-offs and design review questions, is in the [Field Manual](/field-manual/mcp-server-design/).
 
 ## Where this applies next
+
+Build and deployment pipelines are a natural next step. An engineer could ask why a build check failed and get the reason, without opening the link and searching the log.
 
 The same approach would work for other platforms that hold useful information but are risky to change. Use an open protocol, keep the person’s own identity on every request, and put the controls in one place. The question I’d settle first is how much access to give.
