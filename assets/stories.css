@@ -452,6 +452,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #2f5f
 .sk-svg .sk-h{font-weight:700}.sk-svg .sk-n{fill:#6b7280}
 .sk-fig figcaption,.vs figcaption{text-align:center;font-size:.8rem;color:#7a8190;margin-top:8px}
 
+/* The sketch as a video */
+.sv-video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#fffdf7;border-radius:12px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 8px 24px rgba(30,40,60,.06)}
+.sv figcaption small{display:block;font-size:.72rem;margin-top:3px}.sv figcaption a{color:inherit}
+.sv-script{margin-top:10px;font-size:.92rem;line-height:1.6;color:#3a4150}.sv-script summary{cursor:pointer;text-align:center;font-size:.85rem;color:#4A78B0}
+
 /* Video coming soon */
 .vs{max-width:820px;margin:0 auto 34px;padding:0 20px}
 .vs-screen{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 30% 20%,#2b3550 0%,#121725 60%,#0b0e17 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;box-shadow:0 12px 32px rgba(10,14,25,.25)}

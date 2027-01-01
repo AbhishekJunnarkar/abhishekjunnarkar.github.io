@@ -1,0 +1,21 @@
+{%- comment -%}
+  The pencil sketch as a stickman video, in the sketch's place on the page.
+  Front matter: video.src, poster (the finished sketch), length, label,
+  credit (HTML) and transcript (a list of paragraphs).
+{%- endcomment -%}
+<figure class="sk-fig sv">
+  <video class="sv-video" controls playsinline preload="none" width="1920" height="1080" poster="{{ page.video.poster | relative_url }}" aria-label="{{ page.video.label | escape }}">
+    <source src="{{ page.video.src | relative_url }}" type="video/mp4">
+    <a href="{{ page.video.src | relative_url }}">Download the video</a>
+  </video>
+  <figcaption>The pencil sketch as a stickman video ({{ page.video.length }}){% if page.video.credit %}<small>{{ page.video.credit }}</small>{% endif %}</figcaption>
+  {% if page.video.transcript %}<details class="sv-script"><summary>Read the video’s words</summary>{% for p in page.video.transcript %}<p>{{ p }}</p>{% endfor %}</details>{% endif %}
+</figure>
+<script>
+  // The video and the Listen player never talk over each other.
+  (function () {
+    var v = document.querySelector('.sv-video');
+    v.addEventListener('play', function () { var b = document.querySelector('.ls-play[aria-pressed="true"]'); if (b) b.click(); });
+    document.addEventListener('click', function (e) { if (e.isTrusted && e.target.closest('.ls-play')) v.pause(); });
+  })();
+</script>
