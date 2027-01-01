@@ -71,7 +71,7 @@ The second is that credibility comes from proximity to the work. A leader who ha
 
 ## From my own work
 
-One commitment I have been able to act on directly is learning in the open. I launched a weekly AI forum inside my firm, and in 2026 ran \*\*\* sessions for engineers, teaching RAG, agent architectures and MCP. People can tolerate an unclear destination far better when they are being equipped for it.
+One commitment I have been able to act on directly is learning in the open. I launched a weekly AI forum inside my firm, and in 2026 ran 18 sessions across six forums, with more than 10,300 engineer attendances, teaching RAG, agent architectures and MCP. People can tolerate an unclear destination far better when they are being equipped for it.
 
 ## A practical framework: five commitments worth making
 

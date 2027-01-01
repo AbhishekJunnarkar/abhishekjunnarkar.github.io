@@ -84,11 +84,11 @@ I lead the team that designed and built this server in my current role at J.P. M
 
 ### Scale
 
-The server was piloted with \*\*\* engineers across several teams. Request volume is a poor guide to use here, because AI clients re-read the tool list again and again. So plan capacity for all the traffic, but count endpoint hits, discovery calls and successful tool calls separately, and judge adoption by the last one.
+The server was **piloted with about 50 engineers across 5 teams**. Request volume is a poor guide to use here, because AI clients re-read the tool list again and again. So plan capacity for all the traffic, but count endpoint hits, discovery calls and successful tool calls separately, and judge adoption by the last one.
 
 ### Design
 
-- **Capabilities:** \*\*\* read-only tools and a set of shared prompts covering workspaces, runs, plan and apply logs, policy checks, projects and the private module registry.
+- **Capabilities:** 24 read-only tools and 32 shared prompts covering workspaces, runs, plan and apply logs, policy checks, projects and the private module registry.
 - **Runtime:** containers behind load balancers, **active-active across two cloud regions**, with DNS routing in front.
 - **Infrastructure as code:** layered Terraform workspaces per region and environment, \*\*\* workspaces in all, delivered through one CI/CD pipeline.
 - **Controls:** per-user sign-in scoped to entitlements, no write access, secret redaction, full audit trail, rate limiting and circuit breakers.
@@ -110,7 +110,7 @@ The outcome that matters: engineers now diagnose failed runs, explain policy fai
 
 **A remote shared server, not a local one on every laptop.** A local server needs no infrastructure, but every engineer runs a different version and controls live on machines you don't manage. A central server gives one place for identity, redaction, rate limits, audit and upgrades.
 
-**Tools and prompts both matter.** Tools give the model reach; prompts encode how an expert would use it. A long tool list is hard for a model to choose from, so clear names, tight descriptions and shared prompts for common workflows make tool selection more reliable.
+**Tools and prompts both matter.** Tools give the model reach; prompts encode how an expert would use it. Twenty-four tools is a lot for a model to choose from, so clear names, tight descriptions and shared prompts for common workflows make tool selection more reliable.
 
 **Active-active over active-passive.** A standby region is cheaper but only proves itself during a failover, which is when you least want surprises. Serving from both regions all the time keeps both honest.
 

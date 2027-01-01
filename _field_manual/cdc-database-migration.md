@@ -85,9 +85,9 @@ The parts I designed or led:
 - **Full-load and CDC migration patterns**, so teams followed one tested route rather than inventing their own.
 - **Terraform automation for DMS**, so replication infrastructure was created the same way every time.
 - **An orchestrated workflow** in AWS Step Functions with custom Lambda functions, covering the steps people tend to skip under pressure: pre-migration analysis, verification of the source and target databases, and provisioning of privileged access before a migration starts.
-- **IOPS benchmarking and workload profiling**, which **improved migration efficiency by \*\*\*%**. Sizing from measurement, not from guesswork, was the single most useful habit.
+- **IOPS benchmarking and workload profiling**, which **improved migration efficiency by 30%**. Sizing from measurement, not from guesswork, was the single most useful habit.
 
-Around it, the operating model changed too: from programme-led delivery to a self-service internal developer platform, with reusable Terraform golden paths that **cut provisioning time by \*\*\*%**.
+Around it, the operating model changed too: from programme-led delivery to a self-service internal developer platform, with reusable Terraform golden paths that **cut provisioning time by 85%**.
 
 ## Trade-offs I'd defend {#tradeoffs}
 

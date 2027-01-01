@@ -42,12 +42,12 @@ The architecture had three requirements:
 
 The solution is a central, read-only server, written in Python, that speaks **MCP**, so AI applications can discover its tools and call them. Engineers ask in plain language, from the tools they already use, and see only what their own access allows.
 
-<figure class="sd-fig"><svg class="sd-svg" viewBox="0 0 720 300" role="img" aria-label="Three groups of AI clients, coding assistants, command line tools and custom agents, find the server through an MCP registry and then call it. The server offers read-only tools and shared prompts, and reads from Terraform Enterprise." xmlns="http://www.w3.org/2000/svg"><defs><marker id="em-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="sd-ah"/></marker></defs>
+<figure class="sd-fig"><svg class="sd-svg" viewBox="0 0 720 300" role="img" aria-label="Three groups of AI clients, coding assistants, command line tools and custom agents, find the server through an MCP registry and then call it. The server offers 24 read-only tools and 32 prompts, and reads from Terraform Enterprise." xmlns="http://www.w3.org/2000/svg"><defs><marker id="em-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="sd-ah"/></marker></defs>
 <g class="sd-n sd-client"><rect x="10" y="96" width="210" height="54" rx="12"/><text x="115" y="119" class="sd-t">Coding assistants</text><text x="115" y="137" class="sd-s">in the code editor</text></g>
 <g class="sd-n sd-client"><rect x="10" y="164" width="210" height="54" rx="12"/><text x="115" y="187" class="sd-t">Command line tools</text><text x="115" y="205" class="sd-s">in the terminal</text></g>
 <g class="sd-n sd-client"><rect x="10" y="232" width="210" height="54" rx="12"/><text x="115" y="255" class="sd-t">Custom agents</text><text x="115" y="273" class="sd-s">built in-house</text></g>
 <g class="sd-n sd-store"><rect x="290" y="14" width="190" height="54" rx="12"/><text x="385" y="37" class="sd-t">MCP registry</text><text x="385" y="55" class="sd-s">which servers exist?</text></g>
-<g class="sd-n sd-edge"><rect x="290" y="156" width="190" height="70" rx="12"/><text x="385" y="186" class="sd-t">MCP server</text><text x="385" y="205" class="sd-s">*** tools, *** prompts</text></g>
+<g class="sd-n sd-edge"><rect x="290" y="156" width="190" height="70" rx="12"/><text x="385" y="186" class="sd-t">MCP server</text><text x="385" y="205" class="sd-s">24 tools, 32 prompts</text></g>
 <g class="sd-n sd-ext"><rect x="570" y="156" width="140" height="70" rx="12"/><text x="640" y="186" class="sd-t">Terraform</text><text x="640" y="204" class="sd-t">Enterprise</text></g>
 <path class="sd-e sd-dash" d="M115,96 V41 H288" marker-end="url(#em-a)"/><text x="126" y="33" class="sd-el">1 discover</text>
 <path class="sd-e" d="M220,123 H252 V191 H288" marker-end="url(#em-a)"/><path class="sd-e" d="M220,191 H288" marker-end="url(#em-a)"/><path class="sd-e" d="M220,259 H252 V191"/>
@@ -55,7 +55,7 @@ The solution is a central, read-only server, written in Python, that speaks **MC
 <path class="sd-e" d="M480,191 H568" marker-end="url(#em-a)"/><text x="525" y="181" class="sd-el" text-anchor="middle">read only</text>
 </svg><figcaption>One governed access layer, reused by every AI client in the organisation.</figcaption></figure>
 
-It exposes \*\*\* read-only tools and a set of shared prompts. The tools cover workspaces, runs, plan and apply logs, policy checks, projects and the private module registry. The prompts capture how an experienced engineer would approach a common task.
+It exposes **24 read-only tools and 32 shared prompts**. The tools cover workspaces, runs, plan and apply logs, policy checks, projects and the private module registry. The prompts capture how an experienced engineer would approach a common task.
 
 The server is listed in an MCP registry, which acts as a directory. Coding assistants, command line tools and custom agentic systems can discover its tools and call them straight away. For the enterprise, this means that **the platform is integrated once, and a new AI client can use it without another integration project.**
 
@@ -165,7 +165,7 @@ Read-only access limits the harm throughout. An attacker might read what that en
 
 ## The outcome
 
-The solution was piloted with \*\*\* engineers across several teams, and it’s now in production.
+The solution was piloted with about 50 engineers across 5 teams, and it’s now in production.
 
 - **Faster diagnosis:** engineers find out why a run failed in seconds, without a platform ticket.
 - **Self-service insight:** they can see policy failures, drift, idle cost and outdated versions for themselves.

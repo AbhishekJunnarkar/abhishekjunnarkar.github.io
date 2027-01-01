@@ -68,7 +68,7 @@ A breaker never works alone. It sits with **timeouts** (so a slow call becomes a
 
 ## Where I used it {#practice}
 
-In my current role at J.P. Morgan I designed and built an MCP server that puts Terraform Enterprise in front of AI assistants: \*\*\* read-only tools and a set of shared prompts that engineers use from their AI assistants. It lets them diagnose a failed run, understand a policy failure or find drift in seconds, without raising a ticket.
+In my current role at J.P. Morgan I designed and built an MCP server that puts Terraform Enterprise in front of AI assistants: 24 read-only tools and 32 shared prompts that engineers use from their AI assistants. It lets them diagnose a failed run, understand a policy failure or find drift in seconds, without raising a ticket.
 
 The platform behind it handles \*\*\* Terraform runs a day. That changes the question. The server is a convenience, but the platform is critical, so the first design rule was that the convenience must never become a new way to hurt the critical thing.
 

@@ -92,7 +92,7 @@ At high volume, architecture has to be present in the delivery path itself. I di
 
 **Rules that need context** stay with people. Whether two domains should share a data store is a question about organisation and risk, and it deserves a proper conversation. Automating the first group is what makes time for the second.
 
-There’s a third option that I value even more, which is to make the right design the easiest one to use. On [the migration platform](/field-manual/cdc-database-migration/), reusable Terraform golden paths and an orchestrated workflow carried the architecture inside them. Teams chose the path because it was quicker, with provisioning time down by \*\*\*%, and conformance came with it. In TOGAF terms, much of Phase G had been moved to the start.
+There’s a third option that I value even more, which is to make the right design the easiest one to use. On [the migration platform](/field-manual/cdc-database-migration/), reusable Terraform golden paths and an orchestrated workflow carried the architecture inside them. Teams chose the path because it was quicker, with provisioning time down by 85%, and conformance came with it. In TOGAF terms, much of Phase G had been moved to the start.
 
 <details class="fm-q"><summary>How do I keep automated policy trusted?</summary><div><p>By treating it as a product. New policies run in advisory mode first, each one has an owner and a stated reason, and there’s a clear route to a time-bound exception. I also review which policies block most often. A frequent failure may point to a gap in the guidance and not in the teams.</p></div></details>
 
