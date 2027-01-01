@@ -195,7 +195,7 @@ Every one of these has:
   - The story body is the long plot, so it must not give away the burning answer early.
 - **Pencil sketch:** every story shows `_includes/sketches/<slug>.svg` under the header. Add a sketch for each new story, or set `sketch: false`.
 - **Video space:** `video: soon` shows a 16:9 "Video explanation, coming soon" player. Replace it with the real video when it exists.
-- **Sketch as a video:** a `video:` block with `src`, `poster`, `length`, `label`, `credit` and `transcript` puts a video in the pencil sketch's place (see the Enterprise AI Access story). Keep the MP4 in `assets/video/`, burn the captions in, and use the finished sketch as the poster.
+- **Sketch as a video:** a `video:` block with `src`, `poster`, `length`, `label`, `credit` and `transcript` puts a video in the pencil sketch's place (see the Enterprise AI Access story). Keep the MP4 in `assets/video/`, burn the captions in, and use the finished sketch as the poster. If the video tells more than the sketch does, set `caption` too. `first: true` moves it above the hook, straight under the title.
 
 ## The Python series
 

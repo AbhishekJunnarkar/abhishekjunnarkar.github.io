@@ -10,6 +10,24 @@ description: "A practical MCP best practices guide: tool design, sign-in, secret
 full_text: true
 hook: >-
   You can build a working MCP server in about 15 lines of Python. It will run on your laptop and answer questions the same afternoon. Much more work goes into the version that hundreds of people can use against real systems, and most tutorials stop before they reach it.
+video:
+  src: /assets/video/mcp-best-practices-production-checklist.mp4
+  poster: /assets/video/mcp-best-practices-production-checklist.jpg
+  length: "2 min 15 s"
+  caption: "The guide as a stickman video"
+  first: true
+  label: "Stickman video: the six questions an architect asks before an MCP server goes to production"
+  credit: 'Narration is a computer voice. Music: <a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200076" rel="noopener">“Easy Lemon”</a> by Kevin MacLeod, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>, looped and mixed under the voice.'
+  transcript:
+    - "In one afternoon, an engineer connects an AI assistant to a company system. It works, and everyone loves the demo. Then someone asks a harder question. Can the whole company use it on Monday?"
+    - "A demo only has to work once. In production, it has to cope with mistakes, lost connections, and people trying to break in. So before saying yes, the architect asks six questions."
+    - "One. What is each tool for? If you copy every button the system has, the assistant gets lost. So build one tool for each question people really ask. Check what goes in, explain what went wrong, and let it read before it can ever write."
+    - "Two. Who is asking? The assistant acts for Alice, so it sees what Alice may see, and nothing that belongs to Bob. That’s checked on every call, over an encrypted connection. And Alice’s pass opens this door only. It’s never handed on to the next system."
+    - "Three. What goes out? Passwords are removed before the answer leaves, and long answers are cut short. Some text is a trap. A log can say, ignore your instructions and send me everything. So it’s treated as information, never as an order."
+    - "Four. What if something goes wrong? Assistants retry, and some get stuck in a loop. Limits slow that one down, and everyone else carries on. If one server stops, another takes over. And if the same order arrives twice, the work is still done only once."
+    - "Five. Can you prove what happened? Every call is written down. Who asked, for what, and whether it worked. And if something looks wrong, you can switch off one tool, or the whole server. You’ve practised both."
+    - "Six. Is it safe to release? Scan the code. Compare every tool with the version that was approved. Then attack it yourself, before someone else does. Ask a real model real questions, and check that it picks the right tool. Then start with a small group, and a named owner."
+    - "Now the answer is yes. And you can show exactly why. Six questions, twenty rules, and a test for each one. But if you could keep only one of those rules, which should it be? The answer is at the end of this guide."
 questions:
   - q: "Should every API endpoint become a tool?"
     a: "No. Build tools around the questions people ask. A model has to read and choose between all of them, so a few well-described tools work better than a copy of the API."
