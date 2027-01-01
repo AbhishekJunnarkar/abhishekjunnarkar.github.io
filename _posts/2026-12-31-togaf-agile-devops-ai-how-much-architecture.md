@@ -7,7 +7,7 @@ tags: ["TOGAF", "Enterprise architecture", "Architecture", "Agile", "DevOps", "A
 description: "An enterprise architect's view on combining TOGAF with Agile, DevOps and AI: minimum viable architecture, ADM sprints, policy as code, and architecture that AI agents can follow."
 full_text: true
 hook: >-
-  The Terraform platform I work alongside handles between 80,000 and 100,000 runs a day. No architecture review could look at a meaningful share of them, and across the industry AI agents are beginning to propose changes too. Yet that platform sits inside a regulated bank, where every one of those changes has to respect the architecture. Somewhere between reviewing everything and reviewing nothing there’s a right amount, and it isn’t the same for every decision.
+  The Terraform platform I work alongside handles a very large number of runs a day. No architecture review could look at a meaningful share of them, and across the industry AI agents are beginning to propose changes too. Yet that platform sits inside a regulated bank, where every one of those changes has to respect the architecture. Somewhere between reviewing everything and reviewing nothing there’s a right amount, and it isn’t the same for every decision.
 questions:
   - q: "How does the ADM fit with two-week sprints?"
     a: "The Open Group’s own guidance is to set direction in a short opening sprint, then take a thin slice through the phases in each one that follows, planning only the next in detail."

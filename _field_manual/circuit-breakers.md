@@ -68,13 +68,13 @@ A breaker never works alone. It sits with **timeouts** (so a slow call becomes a
 
 ## Where I used it {#practice}
 
-In my current role at J.P. Morgan I designed and built an MCP server that puts Terraform Enterprise in front of AI assistants: 24 read-only tools and 32 shared prompts that engineers use from GitHub Copilot, VS Code, IntelliJ and internal AI development tools. It lets them diagnose a failed run, understand a policy failure or find drift in seconds, without raising a ticket.
+In my current role at J.P. Morgan I designed and built an MCP server that puts Terraform Enterprise in front of AI assistants: 24 read-only tools and 32 shared prompts that engineers use from their AI assistants. It lets them diagnose a failed run, understand a policy failure or find drift in seconds, without raising a ticket.
 
-The platform behind it runs **80,000 to 100,000 Terraform runs a day**. That changes the question. The server is a convenience, but the platform is critical, so the first design rule was that the convenience must never become a new way to hurt the critical thing.
+The platform behind it handles \*\*\* Terraform runs a day. That changes the question. The server is a convenience, but the platform is critical, so the first design rule was that the convenience must never become a new way to hurt the critical thing.
 
 AI clients are an unusual kind of caller. They are tireless, they loop, and when something fails they tend to try again. They also re-read the list of available tools again and again, so requests run far ahead of real tool use. Traffic of that shape, pointed at a busy platform API, is exactly what rate limiting and circuit breakers are for, so both sit between the server and the platform as part of the core controls, next to per-user sign-in, read-only access, secret redaction and a full audit trail.
 
-The rest of the resilience story supports them: the service runs active-active across two AWS regions, it was stress tested before rollout, and its health is visible on dashboards in Splunk, Grafana and Datadog.
+The rest of the resilience story supports them: the service runs active-active across two cloud regions, it was stress tested before rollout, and its health is visible on dashboards.
 
 ## Trade-offs I'd defend {#tradeoffs}
 
