@@ -10,6 +10,22 @@ description: "An enterprise architecture case study: governed, read-only AI acce
 full_text: true
 hook: >-
   Engineers already use AI assistants every day, and it’s natural to want to ask them about the platforms underneath, such as Terraform. The risk is an assistant that can also change live infrastructure. I led the design and build of a server that answers engineers’ questions and can’t make changes.
+video:
+  src: /assets/video/enterprise-ai-access-infrastructure-platforms-mcp.mp4
+  poster: /assets/video/enterprise-ai-access-infrastructure-platforms-mcp.jpg
+  length: "2 min 16 s"
+  label: "Stickman video: an engineer asks an AI assistant why a run failed, and the assistant can read the platform but can't change it"
+  credit: 'Narration is a computer voice. Music: <a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200076" rel="noopener">“Easy Lemon”</a> by Kevin MacLeod, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>, looped and mixed under the voice.'
+  transcript:
+    - "An engineer’s Terraform run has just failed, and they don’t know why. The reason is in the log, somewhere among thousands of lines."
+    - "So they raise a ticket with the platform team, and wait. Other engineers have questions too. Which policy blocked me? Which workspaces are out of date? It slows the engineers down, and it takes up the platform team’s time."
+    - "The engineer already uses an AI assistant. So why not just ask that? Because the platform doesn’t only hold answers. It also controls live infrastructure, and its logs can contain secrets. An assistant with full access could read a secret, or change something by mistake."
+    - "So this design puts a pane of glass between the assistant and the platform. The assistant can see through it, but it can’t reach the controls on the other side."
+    - "The glass is a server that speaks MCP, the Model Context Protocol. It has twenty-four tools, and all of them are read-only. It also has thirty-two shared prompts. They show the assistant how an experienced engineer would approach a common task."
+    - "Let’s follow one question. Why did my last run fail? First, sign-in. The assistant asks as the engineer, not through a shared account. Next, entitlements. It sees only what that engineer is already allowed to see. Then, limits. If an assistant gets stuck and keeps asking, it’s slowed down. The platform sends back the log. On the way out, any secrets are removed. And every request is written down, so there’s a record of who asked for what."
+    - "Seconds later, the engineer knows what went wrong. There’s no ticket, and no waiting. The fix is still theirs to make, because the assistant can’t change anything."
+    - "It started as a pilot, with about fifty engineers in five teams. Now it’s in production. The same pattern can work for other platforms too, such as build and deployment pipelines."
+    - "That leaves one question. How much authority should an AI system have in its first release? That’s what the rest of this story is about."
 questions:
   - q: "Where should control sit when many AI clients need one platform?"
     a: "In a single access layer in front of the platform. Identity, entitlements, redaction, limits and audit are then designed once and apply to every client."

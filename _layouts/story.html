@@ -26,12 +26,12 @@ layout: base
   </section>
   {% endif %}
 
-  {% unless page.sketch == false %}
+  {% if page.video.src %}{% include story-video.html %}{% else %}{% unless page.sketch == false %}
   <figure class="sk-fig">
     {% capture sk %}sketches/{{ page.slug }}.svg{% endcapture %}{% include {{ sk }} %}
     <figcaption>Pencil sketch of the idea</figcaption>
   </figure>
-  {% endunless %}
+  {% endunless %}{% endif %}
 
   {% if page.video == "soon" %}{% include video-soon.html %}{% endif %}
 
