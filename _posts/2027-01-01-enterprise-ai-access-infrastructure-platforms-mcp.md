@@ -26,17 +26,15 @@ climax: >-
 
 ## The business problem
 
-Terraform Enterprise is the shared platform through which a large regulated bank provisions its infrastructure. It handles 80,000 to 100,000 runs a day. At that scale, even small delays add up.
+Large banks want their engineers to use AI safely and at scale. Much of the value comes from connecting AI assistants to the platforms that run the business. Those platforms also hold sensitive data and control live systems. Without a shared approach, each team has to work out identity, data protection and audit for itself.
 
-Engineers lost time on questions the platform could already answer:
+Terraform Enterprise was a good place to solve this. It’s the shared platform through which the bank provisions its infrastructure, and it handles 80,000 to 100,000 runs a day. Engineers often needed the platform team to explain a failed run or a policy check, or to find drift, idle workspaces and outdated versions. Many of those questions became tickets, which slowed engineers down and took up specialists’ time.
 
-- **Delivery:** why a run failed, and why a policy check blocked it.
-- **Risk:** where live infrastructure has drifted away from the approved code.
-- **Cost and currency:** which workspaces sit idle, and which run outdated versions.
+The architecture had three requirements:
 
-Many of these became tickets, so a specialist platform team spent time relaying information.
-
-AI assistants could remove that step, but there were two risks. Terraform logs can contain secrets, and an assistant with write access could change live infrastructure.
+- **Safe access:** Terraform logs can contain secrets, and write access could change live infrastructure, so both had to be dealt with in the design.
+- **Approval:** security and AI governance reviewers had to be able to check the controls and approve them for production.
+- **Reuse:** the approach had to work for other platforms, and for AI clients the bank might adopt later.
 
 ## The solution: one governed access layer
 
