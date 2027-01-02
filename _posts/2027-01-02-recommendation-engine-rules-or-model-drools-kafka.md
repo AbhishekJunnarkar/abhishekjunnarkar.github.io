@@ -121,6 +121,39 @@ The rules are the part the bank cares about. Kafka and the database are only how
 
 It works the same way on the other side. The Kafka reader turns a message into a plain payment and hands it to the rules. The daily job and the replay test use the same way in. The rules can’t tell which one called them.
 
+Here is Ravi’s rule as plain Java. In the full design, Drools would hold the condition, but the shape is the same.
+
+```java
+import java.time.LocalDate;
+import java.util.List;
+
+interface Suggestions {                       // the port
+    void save(String id, String customer, String offer);
+}
+
+class DrivingRule {
+    private final Suggestions suggestions;
+
+    DrivingRule(Suggestions suggestions) {
+        this.suggestions = suggestions;
+    }
+
+    void check(String customer, List<LocalDate> lessons,
+               LocalDate testFee, LocalDate today) {
+        LocalDate threeWeeksAgo = today.minusWeeks(3);
+        boolean enough = lessons.size() >= 6;
+        boolean stopped = lessons.stream()
+                .noneMatch(day -> day.isAfter(threeWeeksAgo));
+        if (enough && stopped && testFee != null) {
+            String id = customer + "-driving-" + testFee;
+            suggestions.save(id, customer, "car insurance");
+        }
+    }
+}
+```
+
+Nothing in `DrivingRule` mentions Kafka or a database. A test can pass in a few dates and a one-line `Suggestions` that prints what it’s given. In production, the adapter behind that interface writes to the database and the outbox.
+
 That makes three things easier here. A product owner’s examples can run as tests in seconds. A replay can use a test copy in place of the real database, so it can’t contact anybody. And if ADR 1 is ever reversed, the nightly job becomes one more adapter and the rules stay as they are.
 
 The price is extra interfaces and code that copies data from one shape to another. For a function that does one small thing, I wouldn’t bother.
@@ -186,7 +219,9 @@ A message saying “suggest car insurance to Ravi” isn’t permission to conta
 
 The second and third checks look at the database now, not at what was true when the message was written. Ravi may have bought insurance this morning or opted out last night.
 
-Here is the core of it in Python. `act_on` makes the decision and knows nothing about Kafka. `handler` is the adapter that unpacks the messages. The event has the same shape as the one Lambda sends, cut down to the parts we need. I’ve left out the step that skips other teams’ suggestions.
+The rules are in Java because Drools runs there. The function is in Python, which usually starts faster on Lambda and needs less code for a job this small. Kafka lets the two sides differ, as long as they agree on the message format.
+
+Here is the core of the function. `act_on` makes the decision and knows nothing about Kafka. `handler` is the adapter that unpacks the messages. The event has the same shape as the one Lambda sends, cut down to the parts we need. I’ve left out the step that skips other teams’ suggestions.
 
 ```python
 import base64, json
@@ -263,6 +298,18 @@ Any design for payment events has to answer four questions. They’re the first 
 I’d watch three numbers from the first day: how far behind each reader is, how many messages are in the dead letter topic, and the time from a completed pattern to a sent suggestion.
 
 Four apps reading one topic also means four teams relying on one message format. A contract test, with a tool such as [Spring Cloud Contract](https://docs.spring.io/spring-cloud-contract/reference/getting-started/introducing-spring-cloud-contract.html), fails the engine’s build if a change would break one of them.
+
+## More questions about the design
+
+<details class="fm-q"><summary>What if two rules disagree?</summary><div><p>Drools puts every rule that matches on an agenda, and one with a higher salience runs first. I’d use that sparingly, because long chains of priorities are hard to follow. It’s better to write conditions that don’t overlap.</p></div></details>
+
+<details class="fm-q"><summary>How do you change a rule safely?</summary><div><p>Give each rule a version. Run the old and new versions over the same recorded cases, go through the differences with the business, and keep a way back to the old one.</p></div></details>
+
+<details class="fm-q"><summary>What if only half of a batch gets sent?</summary><div><p>Record the result for each customer. Retry only the failures, with a limit, and set the rest aside for somebody to check. The ID on each suggestion stops a retry from sending it twice.</p></div></details>
+
+<details class="fm-q"><summary>What if a customer withdraws consent?</summary><div><p>Check consent just before each send. A suggestion may have been waiting in Kafka since the customer changed their mind. Switching notifications off should be as easy as switching them on.</p></div></details>
+
+<details class="fm-q"><summary>Why Kafka and not a queue such as SQS?</summary><div><p>A queue hands each message to one worker, which deletes it when the job is done. Kafka keeps messages for a set time, so several teams can read the same ones, and read them again. With one reader and no need to replay, I’d choose the queue.</p></div></details>
 
 ## What a bank can work out and shouldn’t use
 
