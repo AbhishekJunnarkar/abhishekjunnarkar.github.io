@@ -3,7 +3,7 @@ title: "Recommendation Engine with Kafka: What Can Driving Lessons Tell a Bank?"
 subtitle: "Ten everyday spending patterns, and the architecture that turns payment events into suggestions: assumptions, design patterns and decision records included."
 date: 2027-01-02
 series: system-design
-tags: ["System design", "Architecture", "Kafka", "Serverless", "Drools"]
+tags: ["System design", "Architecture", "Kafka", "Hexagonal architecture", "Serverless", "Drools"]
 description: "A Kafka recommendation engine design for a bank: payment events, rules, an outbox and serverless consumers, with ten use cases, assumptions, design patterns and ADRs."
 full_text: true
 hook: >-
@@ -41,9 +41,9 @@ Each of these is a guess. Ravi’s lessons may have stopped because he passed, b
 
 ## Where this comes from
 
-At Cognizant I worked on a recommendation engine for a banking client. Business rules in Drools made the decisions, and the results went to downstream systems through Apache Kafka. It went into production and was enhanced over two years.
+At Cognizant I worked on a recommendation engine for a banking client. Business rules in Drools made the decisions, and the results went to downstream systems through Apache Kafka. It had a hexagonal architecture, which kept the business logic apart from the technology around it. It went into production and was enhanced over two years.
 
-What follows isn’t that system. The ten patterns, the rules and the serverless design are invented for this article, to show how I’d approach the problem.
+The general approach here draws on that work. The ten patterns, the rules in them, the numbers, the code and the decision records are my own, made up for this article. I’ve left out the client’s details.
 
 ## What I’d assume, and check first
 
@@ -81,7 +81,7 @@ The size matters for an honest reason. At 23 a second, speed is no argument for 
 <g class="sd-n sd-ext"><rect x="194" y="212" width="146" height="58" rx="12"/><text x="267" y="237" class="sd-t">Home</text><text x="267" y="254" class="sd-s">serverless app</text></g>
 <g class="sd-n sd-ext"><rect x="380" y="212" width="146" height="58" rx="12"/><text x="453" y="237" class="sd-t">Travel</text><text x="453" y="254" class="sd-s">serverless app</text></g>
 <g class="sd-n sd-ext"><rect x="566" y="212" width="146" height="58" rx="12"/><text x="639" y="237" class="sd-t">Savings</text><text x="639" y="254" class="sd-s">serverless app</text></g>
-</svg><figcaption>Two Kafka topics with a database between them. An invented design, not a client’s system.</figcaption></figure>
+</svg><figcaption>Two Kafka topics with a database between them, drawn for this article.</figcaption></figure>
 
 The payment systems publish each payment to a Kafka topic and carry on. They don’t wait for anything downstream.
 
@@ -97,12 +97,43 @@ So the engine writes the suggestion and the outgoing message in one database tra
 
 The apps are serverless functions, one for each product area. On AWS, [Lambda reads the Kafka topic itself](https://docs.aws.amazon.com/lambda/latest/dg/with-kafka.html) and calls the function with a batch of messages. The car team’s function picks up Ravi’s suggestion. The home, travel and savings functions read the same topic in their own [consumer groups](https://kafka.apache.org/44/design/design/) and skip it, because it isn’t for them.
 
+## Keeping the rules away from Kafka
+
+The rules are the part the bank cares about. Kafka and the database are only how facts get in and results get out. If the two are mixed, nobody can test a rule without starting a broker.
+
+<figure class="sd-fig"><svg class="sd-svg" viewBox="0 0 720 246" role="img" aria-label="The rules sit in a hexagon in the middle. On the left, a Kafka reader, a daily job and a replay test call the rules. On the right, the rules use a database, a consent check or a test copy with no outbox. Every connection goes through an adapter." xmlns="http://www.w3.org/2000/svg"><defs><marker id="hx-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="sd-ah"/></marker></defs>
+<g class="sd-n sd-guard"><polygon points="292,24 428,24 486,123 428,222 292,222 234,123" fill="#fff5e4" stroke="#d99a3a" stroke-width="1.5"/><text x="360" y="112" class="sd-t">The rules</text><text x="360" y="131" class="sd-s">find patterns, decide,</text><text x="360" y="147" class="sd-s">give reasons</text></g>
+<g class="sd-n sd-client"><rect x="8" y="8" width="150" height="58" rx="12"/><text x="83" y="33" class="sd-t">Kafka reader</text><text x="83" y="50" class="sd-s">new payments</text></g>
+<g class="sd-n sd-client"><rect x="8" y="94" width="150" height="58" rx="12"/><text x="83" y="119" class="sd-t">Daily job</text><text x="83" y="136" class="sd-s">dates now due</text></g>
+<g class="sd-n sd-client"><rect x="8" y="180" width="150" height="58" rx="12"/><text x="83" y="205" class="sd-t">Replay test</text><text x="83" y="222" class="sd-s">old payments</text></g>
+<g class="sd-n sd-store"><rect x="562" y="8" width="150" height="58" rx="12"/><text x="637" y="33" class="sd-t">Database</text><text x="637" y="50" class="sd-s">history, suggestions</text></g>
+<g class="sd-n sd-store"><rect x="562" y="94" width="150" height="58" rx="12"/><text x="637" y="119" class="sd-t">Consent check</text><text x="637" y="136" class="sd-s">asks who allows it</text></g>
+<g class="sd-n sd-store"><rect x="562" y="180" width="150" height="58" rx="12"/><text x="637" y="205" class="sd-t">Test copy</text><text x="637" y="222" class="sd-s">no outbox</text></g>
+<path class="sd-e" d="M158,37 H282" marker-end="url(#hx-a)"/>
+<path class="sd-e" d="M158,123 H232" marker-end="url(#hx-a)"/>
+<path class="sd-e" d="M158,209 H282" marker-end="url(#hx-a)"/>
+<path class="sd-e" d="M438,37 H560" marker-end="url(#hx-a)"/>
+<path class="sd-e" d="M486,123 H560" marker-end="url(#hx-a)"/>
+<path class="sd-e" d="M438,209 H560" marker-end="url(#hx-a)"/>
+</svg><figcaption>The rules in the middle, with an adapter for each thing outside. Arrows show who calls whom.</figcaption></figure>
+
+[Hexagonal architecture](https://alistair.cockburn.us/hexagonal-architecture), also called ports and adapters, draws a line between them. The rules sit inside. They say what they need through a port, which is an interface they own, such as “save this suggestion”. An adapter outside does the work with a real database.
+
+It works the same way on the other side. The Kafka reader turns a message into a plain payment and hands it to the rules. The daily job and the replay test use the same way in. The rules can’t tell which one called them.
+
+That makes three things easier here. A product owner’s examples can run as tests in seconds. A replay can use a test copy in place of the real database, so it can’t contact anybody. And if ADR 1 is ever reversed, the nightly job becomes one more adapter and the rules stay as they are.
+
+The price is extra interfaces and code that copies data from one shape to another. For a function that does one small thing, I wouldn’t bother.
+
+<details class="fm-q"><summary>Is this the same as onion architecture?</summary><div><p>Nearly. In both, the business logic is at the centre and dependencies point inwards. Alistair Cockburn’s hexagonal article from 2005 is about the edge: how the outside connects through ports and adapters. <a href="https://jeffreypalermo.com/2008/07/the-onion-architecture-part-1/">Jeffrey Palermo’s onion architecture</a>, from 2008, also describes layers inside the core, with the domain model in the middle. Many teams use the two names for the same thing, so I’d ask what they mean by it.</p></div></details>
+
 ## The design patterns, and why each is there
 
 I wouldn’t add a pattern to a diagram unless I could name the problem it solves. These are the ones this design needs:
 
 | Pattern | The problem it solves here |
 |---|---|
+| Hexagonal architecture | The rules can be tested and changed without Kafka or a database. |
 | Publish and subscribe | A new product app can join without a change to the engine. |
 | Transactional outbox | A saved suggestion can’t go missing before it is published. |
 | Change data capture | The outbox reaches Kafka without the engine polling or waiting. |
@@ -155,7 +186,7 @@ A message saying “suggest car insurance to Ravi” isn’t permission to conta
 
 The second and third checks look at the database now, not at what was true when the message was written. Ravi may have bought insurance this morning or opted out last night.
 
-Here is the core of it in Python. The event has the same shape as the one Lambda sends, cut down to the parts we need. I’ve left out the step that skips other teams’ suggestions.
+Here is the core of it in Python. `act_on` makes the decision and knows nothing about Kafka. `handler` is the adapter that unpacks the messages. The event has the same shape as the one Lambda sends, cut down to the parts we need. I’ve left out the step that skips other teams’ suggestions.
 
 ```python
 import base64, json
@@ -215,7 +246,7 @@ failed: KeyError
 
 Only one message goes out. The last line tells Lambda which record failed, so [it can retry that one](https://docs.aws.amazon.com/lambda/latest/dg/kafka-retry-configurations.html) and not the other four.
 
-The sets in this example stand in for database tables. A real function can’t keep its list of handled IDs in memory, because the next batch may run in a different copy of it.
+The sets in this example stand in for database tables, which would sit behind ports of their own. A real function can’t keep its list of handled IDs in memory, because the next batch may run in a different copy of it.
 
 ## Order, repeats, replay and recovery
 
