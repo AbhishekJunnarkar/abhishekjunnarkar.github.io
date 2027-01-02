@@ -43,7 +43,7 @@ Each of these is a guess. Ravi’s lessons may have stopped because he passed, b
 
 At Cognizant I worked on a recommendation engine for a banking client. Business rules in Drools made the decisions, and the results went to downstream systems through Apache Kafka. It had a hexagonal architecture, which kept the business logic apart from the technology around it. It went into production and was enhanced over two years.
 
-What follows isn’t that system. The ten patterns, the rules and the serverless design are invented for this article, to show how I’d approach the problem. I’ve kept the hexagonal idea, because I’d choose it again.
+The general approach here draws on that work. The ten patterns, the rules in them, the numbers, the code and the decision records are my own, made up for this article. I’ve left out the client’s details.
 
 ## What I’d assume, and check first
 
@@ -81,7 +81,7 @@ The size matters for an honest reason. At 23 a second, speed is no argument for 
 <g class="sd-n sd-ext"><rect x="194" y="212" width="146" height="58" rx="12"/><text x="267" y="237" class="sd-t">Home</text><text x="267" y="254" class="sd-s">serverless app</text></g>
 <g class="sd-n sd-ext"><rect x="380" y="212" width="146" height="58" rx="12"/><text x="453" y="237" class="sd-t">Travel</text><text x="453" y="254" class="sd-s">serverless app</text></g>
 <g class="sd-n sd-ext"><rect x="566" y="212" width="146" height="58" rx="12"/><text x="639" y="237" class="sd-t">Savings</text><text x="639" y="254" class="sd-s">serverless app</text></g>
-</svg><figcaption>Two Kafka topics with a database between them. An invented design, not a client’s system.</figcaption></figure>
+</svg><figcaption>Two Kafka topics with a database between them, drawn for this article.</figcaption></figure>
 
 The payment systems publish each payment to a Kafka topic and carry on. They don’t wait for anything downstream.
 
