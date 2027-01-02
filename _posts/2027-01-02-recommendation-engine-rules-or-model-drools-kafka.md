@@ -1,10 +1,10 @@
 ---
 title: "Recommendation Engine with Kafka: What Can Driving Lessons Tell a Bank?"
-subtitle: "Ten everyday spending patterns, the suggestion behind each one, and a design where a change in the database starts the right serverless app."
+subtitle: "Ten everyday spending patterns, and the architecture that turns payment events into suggestions: assumptions, design patterns and decision records included."
 date: 2027-01-02
 series: system-design
 tags: ["System design", "Architecture", "Kafka", "Serverless", "Drools"]
-description: "A recommendation engine design for a bank: rules read spending patterns, a database change goes through Kafka, and serverless apps suggest the right product. With ten use cases."
+description: "A Kafka recommendation engine design for a bank: payment events, rules, an outbox and serverless consumers, with ten use cases, assumptions, design patterns and ADRs."
 full_text: true
 hook: >-
   Ravi pays for a driving lesson every Saturday. In March he pays for a driving test, and then the lessons stop. Nobody at his bank has spoken to him, but his account suggests that he may soon need a car, and insurance before he drives it. A useful suggestion would reach him within the month. Six months later, it’s an advert for something he already has.
@@ -17,7 +17,7 @@ questions:
     a: "Each suggestion has its own ID. The app records the IDs it has handled and ignores a repeat."
 burning: "If you could launch only one of the ten, which would it be?"
 plot: >-
-  We’ll start with ten patterns like Ravi’s. Then we’ll follow his suggestion from the payment to the app that acts on it, and see what has to be checked before he hears anything.
+  We’ll start with ten patterns like Ravi’s. Then we’ll design the system behind his suggestion: what it assumes, how payments travel through Kafka, which decisions shaped it and what happens when something breaks.
 climax: >-
   **Travel insurance.** The booking is a clear sign, and the customer needs cover by a known date. If the guess is wrong, the cost is one message they didn’t need. It’s also easy to measure, because you know within weeks whether people bought it. Ravi’s driving lessons would come next. The baby shop would come last, and only for customers who had told the bank themselves.
 ---
@@ -45,50 +45,97 @@ At Cognizant I worked on a recommendation engine for a banking client. Business 
 
 What follows isn’t that system. The ten patterns, the rules and the serverless design are invented for this article, to show how I’d approach the problem.
 
-## From a payment to a suggestion
+## What I’d assume, and check first
 
-<figure class="sd-fig"><svg class="sd-svg" viewBox="0 0 720 200" role="img" aria-label="Payments go to the rules, which save suggestions in a database. A change reader sends each new suggestion to a Kafka topic. Four serverless apps, for car, home, travel and savings, read the topic." xmlns="http://www.w3.org/2000/svg"><defs><marker id="re-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="sd-ah"/></marker></defs>
-<g class="sd-n sd-client"><rect x="8" y="8" width="128" height="58" rx="12"/><text x="72" y="33" class="sd-t">Payments</text><text x="72" y="50" class="sd-s">card and account</text></g>
-<g class="sd-n sd-guard"><rect x="152" y="8" width="128" height="58" rx="12"/><text x="216" y="33" class="sd-t">Rules</text><text x="216" y="50" class="sd-s">look for a pattern</text></g>
-<g class="sd-n sd-store"><rect x="296" y="8" width="128" height="58" rx="12"/><text x="360" y="33" class="sd-t">Database</text><text x="360" y="50" class="sd-s">saves suggestions</text></g>
-<g class="sd-n sd-edge"><rect x="440" y="8" width="128" height="58" rx="12"/><text x="504" y="33" class="sd-t">Change reader</text><text x="504" y="50" class="sd-s">reads the log</text></g>
-<g class="sd-n sd-store"><rect x="584" y="8" width="128" height="58" rx="12"/><text x="648" y="33" class="sd-t">Kafka topic</text><text x="648" y="50" class="sd-s">one per suggestion</text></g>
+A design rests on things nobody has proved yet. I’d write these down and ask the bank to correct them.
+
+- **Payment events exist.** The payment systems can publish each completed payment, with its own ID. If they can’t, that becomes the first piece of work.
+- **The size is modest.** Say one million customers making two payments a day. That’s two million a day, or about 23 a second, and perhaps 230 at a busy moment.
+- **Minutes are fine.** Nobody needs a suggestion within a second of paying.
+- **Payments come first.** If this system is down, every payment still goes through.
+- **Consent is known.** There is one trusted place to ask whether a customer allows marketing.
+- **A lost suggestion is a pity. A repeated one is a nuisance. One sent after an opt-out is a breach.** That order decides where the effort goes.
+
+The size matters for an honest reason. At 23 a second, speed is no argument for Kafka. If I choose it, I need a better one.
+
+## Payment events through Kafka
+
+<figure class="sd-fig"><svg class="sd-svg" viewBox="0 0 720 282" role="img" aria-label="Payment systems publish to a Kafka payments topic. The rules read it and save each suggestion and an outgoing message in a database. A change reader publishes the message to a second Kafka topic for suggestions. Four serverless apps, for car, home, travel and savings, read that topic." xmlns="http://www.w3.org/2000/svg"><defs><marker id="re-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="sd-ah"/></marker></defs>
+<g class="sd-n sd-client"><rect x="8" y="8" width="128" height="58" rx="12"/><text x="72" y="33" class="sd-t">Bank systems</text><text x="72" y="50" class="sd-s">take payments</text></g>
+<g class="sd-n sd-store"><rect x="152" y="8" width="128" height="58" rx="12"/><text x="216" y="33" class="sd-t">Payments</text><text x="216" y="50" class="sd-s">Kafka topic</text></g>
+<g class="sd-n sd-guard"><rect x="296" y="8" width="128" height="58" rx="12"/><text x="360" y="33" class="sd-t">Rules</text><text x="360" y="50" class="sd-s">look for a pattern</text></g>
+<g class="sd-n sd-store"><rect x="440" y="8" width="128" height="58" rx="12"/><text x="504" y="33" class="sd-t">Database</text><text x="504" y="50" class="sd-s">suggestion, outbox</text></g>
+<g class="sd-n sd-edge"><rect x="584" y="8" width="128" height="58" rx="12"/><text x="648" y="33" class="sd-t">Change reader</text><text x="648" y="50" class="sd-s">reads the log</text></g>
 <path class="sd-e" d="M136,37 H150" marker-end="url(#re-a)"/>
 <path class="sd-e" d="M280,37 H294" marker-end="url(#re-a)"/>
 <path class="sd-e" d="M424,37 H438" marker-end="url(#re-a)"/>
 <path class="sd-e" d="M568,37 H582" marker-end="url(#re-a)"/>
-<path class="sd-e" d="M639,66 V98 H81"/>
-<path class="sd-e" d="M81,98 V128" marker-end="url(#re-a)"/>
-<path class="sd-e" d="M267,98 V128" marker-end="url(#re-a)"/>
-<path class="sd-e" d="M453,98 V128" marker-end="url(#re-a)"/>
-<path class="sd-e" d="M639,98 V128" marker-end="url(#re-a)"/>
-<g class="sd-n sd-ext"><rect x="8" y="130" width="146" height="58" rx="12"/><text x="81" y="155" class="sd-t">Car</text><text x="81" y="172" class="sd-s">serverless app</text></g>
-<g class="sd-n sd-ext"><rect x="194" y="130" width="146" height="58" rx="12"/><text x="267" y="155" class="sd-t">Home</text><text x="267" y="172" class="sd-s">serverless app</text></g>
-<g class="sd-n sd-ext"><rect x="380" y="130" width="146" height="58" rx="12"/><text x="453" y="155" class="sd-t">Travel</text><text x="453" y="172" class="sd-s">serverless app</text></g>
-<g class="sd-n sd-ext"><rect x="566" y="130" width="146" height="58" rx="12"/><text x="639" y="155" class="sd-t">Savings</text><text x="639" y="172" class="sd-s">serverless app</text></g>
-</svg><figcaption>One path from a payment to the app that acts on it. An invented design, not a client’s system.</figcaption></figure>
+<path class="sd-e" d="M648,66 V94" marker-end="url(#re-a)"/>
+<g class="sd-n sd-store"><rect x="584" y="96" width="128" height="58" rx="12"/><text x="648" y="121" class="sd-t">Suggestions</text><text x="648" y="138" class="sd-s">Kafka topic</text></g>
+<path class="sd-e" d="M639,154 V182 H81"/>
+<path class="sd-e" d="M81,182 V210" marker-end="url(#re-a)"/>
+<path class="sd-e" d="M267,182 V210" marker-end="url(#re-a)"/>
+<path class="sd-e" d="M453,182 V210" marker-end="url(#re-a)"/>
+<path class="sd-e" d="M639,182 V210" marker-end="url(#re-a)"/>
+<g class="sd-n sd-ext"><rect x="8" y="212" width="146" height="58" rx="12"/><text x="81" y="237" class="sd-t">Car</text><text x="81" y="254" class="sd-s">serverless app</text></g>
+<g class="sd-n sd-ext"><rect x="194" y="212" width="146" height="58" rx="12"/><text x="267" y="237" class="sd-t">Home</text><text x="267" y="254" class="sd-s">serverless app</text></g>
+<g class="sd-n sd-ext"><rect x="380" y="212" width="146" height="58" rx="12"/><text x="453" y="237" class="sd-t">Travel</text><text x="453" y="254" class="sd-s">serverless app</text></g>
+<g class="sd-n sd-ext"><rect x="566" y="212" width="146" height="58" rx="12"/><text x="639" y="237" class="sd-t">Savings</text><text x="639" y="254" class="sd-s">serverless app</text></g>
+</svg><figcaption>Two Kafka topics with a database between them. An invented design, not a client’s system.</figcaption></figure>
 
-Ravi’s payments arrive as they always did. The rules look for a pattern: at least six lessons, a test fee, and no lesson for three weeks. When all three are true, the engine saves a suggestion in its database.
+The payment systems publish each payment to a Kafka topic and carry on. They don’t wait for anything downstream.
 
-That record holds more than “car insurance, Ravi”. It has its own ID, the rule that produced it, the version of that rule, the payments that matched and a date when it expires. If Ravi calls to ask why he was contacted, the person who answers can tell him.
+The rules read that topic and keep a short history for each customer, holding only the payments a rule needs. For Ravi, they look for at least six lessons, a test fee, and no lesson for three weeks.
 
-The rules run in two stages. Eligibility rules go first and remove what the customer can’t have or has refused. Suggestion rules choose from what’s left. I prefer that to one long list of rules with priorities, where somebody has to remember why one is 50 and another is 60.
+That last condition needs care, because silence doesn’t send an event. When the test fee arrives, the engine notes a date to look again. A daily job picks up the dates that are due.
 
-<details class="fm-q"><summary>Why rules and not a model?</summary><div><p>All ten patterns can be written in a sentence, so a product owner can read them and correct them. The bank can also explain each result. A model could later rank the suggestions when a customer matches several, but I’d still let the rules decide what is allowed.</p></div></details>
+When the pattern is complete, the engine saves a suggestion. The record holds its ID, the rule and its version, the payments that matched and a date when it expires. If Ravi calls to ask why he was contacted, the person who answers can tell him.
 
-## How a database change starts an app
+Now an app has to hear about it. The engine could save the record and then send a message to Kafka. But if it stops between the two steps, the database says Ravi has a suggestion and no app ever finds out.
 
-The engine has saved the suggestion. Now an app has to hear about it.
-
-The obvious way is for the engine to save the record and then send a message to Kafka. If it stops between the two steps, the database says Ravi has a suggestion and no app ever finds out.
-
-An outbox closes that gap. The engine writes the suggestion and a second row, the outgoing message, in one database transaction. Either both are saved or neither is. A change reader such as [Debezium](https://debezium.io/documentation/reference/stable/transformations/outbox-event-router.html) follows the database’s log, sees the new row and publishes it to Kafka.
+So the engine writes the suggestion and the outgoing message in one database transaction. Either both are saved or neither is. A change reader such as [Debezium](https://debezium.io/documentation/reference/stable/transformations/outbox-event-router.html) follows the database’s log, sees the new message and publishes it to a second topic.
 
 The apps are serverless functions, one for each product area. On AWS, [Lambda reads the Kafka topic itself](https://docs.aws.amazon.com/lambda/latest/dg/with-kafka.html) and calls the function with a batch of messages. The car team’s function picks up Ravi’s suggestion. The home, travel and savings functions read the same topic in their own [consumer groups](https://kafka.apache.org/44/design/design/) and skip it, because it isn’t for them.
 
-The engine doesn’t know any of these apps exist. When the bank adds pet insurance, that team adds a rule and a function, and nobody else’s app changes.
+## The design patterns, and why each is there
 
-<details class="fm-q"><summary>Couldn’t a database trigger call the function directly?</summary><div><p>Some databases can do that, and for one small app it may be enough. But the call then becomes part of saving the record, so a slow function can slow the database. There is also no stored copy for a second app to read later, or for the first one to read again after a fault.</p></div></details>
+I wouldn’t add a pattern to a diagram unless I could name the problem it solves. These are the ones this design needs:
+
+| Pattern | The problem it solves here |
+|---|---|
+| Publish and subscribe | A new product app can join without a change to the engine. |
+| Transactional outbox | A saved suggestion can’t go missing before it is published. |
+| Change data capture | The outbox reaches Kafka without the engine polling or waiting. |
+| Materialised view | The rules read a small customer history, not the payment systems. |
+| Idempotent consumer | A repeated message has no second effect. |
+| Dead letter topic | One broken message can’t hold up the ones behind it. |
+| Circuit breaker | If the messaging service is down, the apps stop calling it for a while. |
+
+I’ve written about two of them separately: [the idempotent consumer](/stories/idempotent-consumer-in-python/) and [circuit breakers](/field-manual/circuit-breakers/).
+
+## The decisions, written down
+
+Patterns say how. An architecture decision record, or ADR, says why, and what we gave up. Here is the first one in full.
+
+**ADR 1: Carry payments and suggestions through Kafka**
+
+- **Status:** proposed.
+- **Context:** several product teams need the same suggestions, and they release, and fail, at different times.
+- **Options:** direct calls, a queue for each app, a nightly file, or Kafka.
+- **Decision:** use Kafka topics, with the customer as the message key.
+- **What we gain:** each team can join, fall behind or read again without asking anybody.
+- **What it costs:** somebody has to run Kafka and own the message formats. Repeats are normal, so every reader must handle them.
+- **Review it when:** only one app is reading the topic.
+
+The other four are shorter. Open any that you’d challenge.
+
+<details class="fm-q"><summary>ADR 2: Use an outbox, not a second write or a trigger</summary><div><p><strong>Decision:</strong> save the outgoing message in the same transaction as the suggestion, and let a change reader publish it. <strong>Instead of:</strong> writing to the database and then to Kafka, which can stop halfway, or a database trigger that calls a function, which can slow every save. <strong>The cost:</strong> the change reader is one more thing to run and watch. If it stops, suggestions wait, and on some databases the log keeps growing until it is back.</p></div></details>
+
+<details class="fm-q"><summary>ADR 3: Run the product apps as serverless functions</summary><div><p><strong>Decision:</strong> each product team owns one function that Lambda runs when messages arrive. <strong>Instead of:</strong> containers that run all day for a small, uneven flow of suggestions. <strong>The cost:</strong> less control over timing, and many copies may start together and use up the database’s connections, so the number of copies needs a limit. The rules engine itself reads payments all day, so I’d run that in containers.</p></div></details>
+
+<details class="fm-q"><summary>ADR 4: Use one suggestions topic for every product</summary><div><p><strong>Decision:</strong> all suggestions share a topic, and each app skips what isn’t for it. <strong>Instead of:</strong> a topic for each product, which means a new topic and new routing every time one is added. <strong>The cost:</strong> every team can read every suggestion. The message therefore carries no payment details, only the customer, the offer and the IDs. If the privacy team still objects, I’d split the topic.</p></div></details>
+
+<details class="fm-q"><summary>ADR 5: Let rules decide, not a model</summary><div><p><strong>Decision:</strong> write each pattern as a rule. Eligibility rules remove what a customer can’t have or has refused, and suggestion rules choose from what’s left. <strong>Instead of:</strong> a trained model. All ten patterns fit in a sentence, so a product owner can read and correct them, and the bank can explain each result. <strong>The cost:</strong> rules only find what somebody thought of. A model could rank suggestions later, inside the limits that the rules set.</p></div></details>
 
 ## What the app does before it sends anything
 
@@ -170,13 +217,19 @@ Only one message goes out. The last line tells Lambda which record failed, so [i
 
 The sets in this example stand in for database tables. A real function can’t keep its list of handled IDs in memory, because the next batch may run in a different copy of it.
 
-## What goes wrong, and what the design does about it
+## Order, repeats, replay and recovery
 
-- **The same suggestion arrives twice.** Lambda’s own documentation says each event is processed [at least once and can be repeated](https://docs.aws.amazon.com/lambda/latest/dg/with-kafka.html). The ID check covers it. I’ve written more about this in [the idempotent consumer story](/stories/idempotent-consumer-in-python/).
-- **One bad message blocks the rest.** By default, Lambda [retries a failed batch without a limit](https://docs.aws.amazon.com/lambda/latest/dg/kafka-retry-configurations.html), and the messages behind it in that partition wait. Set a limit, and send what still fails to a separate place where somebody will look at it.
-- **Suggestions arrive in the wrong order.** Kafka keeps order within a partition. Using the customer as the key keeps Ravi’s messages together, but a retry can still let a newer one go first. Checking that a suggestion is current makes that harmless.
-- **The function sends the message and then stops.** The ID was never recorded, so the retry sends it again. Pass the same ID to the service that sends the message, so it can refuse the repeat too.
-- **A rule change reaches too many people.** Run the old and new rules over the same recorded payments and list every customer whose result changed. Let the product owner read that list before release.
+Any design for payment events has to answer four questions. They’re the first things I’d test.
+
+**What keeps events in order?** Kafka keeps order within a partition, and using the customer as the key puts all of Ravi’s payments in the same one. Adding partitions later can move customers, so I’d choose the number with room to grow. A payment can still arrive late, so the rules go by the payment date and not by when it turned up.
+
+**What happens when an event is repeated?** Lambda processes each event [at least once](https://docs.aws.amazon.com/lambda/latest/dg/with-kafka.html), so repeats will come. The apps check the suggestion’s ID, and the rules check the payment’s ID. One gap remains: a function can send the message and stop before it records the ID. Passing the same ID to the service that sends messages lets that service refuse the repeat.
+
+**Can we read the events again?** Yes, for as long as Kafka keeps them. That is how I’d test a rule change: run the new version over past payments and list every customer whose result differs. But a replay must never contact anybody. The test run uses its own consumer group and writes to a separate table with no outbox. If we have to rebuild the real table, each suggestion’s ID is made from the customer, the rule and the payment that completed the pattern. The same payments then give the same IDs, and the apps ignore them.
+
+**How do we recover?** An app that was down carries on from the last position it recorded. One broken message is different. By default, Lambda [retries a failed batch without a limit](https://docs.aws.amazon.com/lambda/latest/dg/kafka-retry-configurations.html) while the rest of that partition waits. I’d set a limit, move what still fails to a dead letter topic and make one team responsible for reading it. If Kafka itself is lost, the database still holds every suggestion, so the ones that haven’t expired can be published again.
+
+I’d watch three numbers from the first day: how far behind each reader is, how many messages are in the dead letter topic, and the time from a completed pattern to a sent suggestion.
 
 Four apps reading one topic also means four teams relying on one message format. A contract test, with a tool such as [Spring Cloud Contract](https://docs.spring.io/spring-cloud-contract/reference/getting-started/introducing-spring-cloud-contract.html), fails the engine’s build if a change would break one of them.
 
@@ -199,12 +252,14 @@ The legal detail depends on the country, so this list is a starting point for th
 
 If there’s one product and one app, Kafka is a lot to run for very little. A nightly job that reads the database and sends a list would do.
 
-Even with ten, most of these patterns unfold over weeks. Ravi doesn’t need an answer within a second. What Kafka gives this design is separation between teams, a record that can be read again, and room to add the eleventh idea. If a bank doesn’t need those, the nightly job is the better design.
+Even with ten, most of these patterns unfold over weeks. Ravi doesn’t need an answer within a second. Kafka earns its place through separate teams, events that can be read again and room for an eleventh idea. If a bank doesn’t need those, the nightly job is the better design, and ADR 1 should say so.
 
 ## What I’d ask in a design review
 
 - Can we tell a customer why they saw this suggestion?
+- Which assumption would hurt most if it were wrong?
 - What does each app do with a repeat, a late message and a broken one?
+- Can we replay last month’s payments without contacting a single customer?
 - Who looks at the messages that failed, and how soon?
 - Which payments may never be used, and where is that enforced?
 - How will we know that a suggestion helped somebody?
