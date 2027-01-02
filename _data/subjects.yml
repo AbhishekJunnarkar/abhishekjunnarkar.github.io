@@ -13,6 +13,7 @@
 - {id: cloud, name: "Cloud and migration", tags: [Cloud, AWS DMS, Migration, SageMaker, Cloudflare Workers], items: [cdc-database-migration]}
 - {id: terraform, name: "Terraform", tags: [Terraform], items: []}
 - {id: source-control, name: "Source control", tags: [Source control], items: []}
+- {id: containers, name: "Containers", tags: [Docker, Kubernetes], items: []}
 - {id: python, name: "Python", tags: [Python], items: [], first: code}  # first = the shelf its audio starts with
 - {id: java, name: "Java", tags: [Java], items: [java-spring-idioms, oop-python-vs-java], first: code}
 - {id: leadership, name: "Leadership", tags: [Leadership, AI leadership, CTAIO, Change, Books], items: []}

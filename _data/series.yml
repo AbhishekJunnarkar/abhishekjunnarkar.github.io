@@ -151,6 +151,18 @@
       note: What happens when the volume rises
       stories: [terraform-at-ai-speed-when-agents-multiply-runs]
 
+- slug: containers-and-kubernetes
+  name: "Containers and Kubernetes"
+  short: Containers
+  blurb: What a container really is, and what it takes to keep many of them running. The parcel company in the stories is invented, and all the commands have been run.
+  layers:
+    - name: One container
+      note: Packing a program so that it runs the same everywhere
+      stories: [docker-101]
+    - name: Many containers
+      note: Keeping them running when machines and programs fail
+      stories: [kubernetes-101]
+
 - slug: python-one-question-at-a-time
   name: "Python, One Question at a Time"
   short: Python
