@@ -196,3 +196,6 @@
     - name: Waiting becomes cheap
       note: Java 21, and how to get there
       stories: [java-21-virtual-threads, java-21-pattern-matching-switch, java-21-sequenced-collections, java-8-to-21-upgrade]
+    - name: Putting it together
+      note: The 23 design patterns, in the Java of today
+      stories: [java-design-patterns-all-23-explained]
