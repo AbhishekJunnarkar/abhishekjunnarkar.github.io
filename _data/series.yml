@@ -115,7 +115,7 @@
       note: Measuring honestly, at a known cost
       stories: [design-a-live-page-view-counter]
     - name: Decisions and events
-      note: Making a choice, explaining it and passing it on
+      note: Spotting a need, making a choice and passing it on
       stories: [recommendation-engine-rules-or-model-drools-kafka]
 
 - slug: enterprise-architecture
