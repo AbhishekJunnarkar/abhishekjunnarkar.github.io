@@ -7,7 +7,7 @@ tags: ["System design", "Architecture", "Kafka", "Serverless", "Drools"]
 description: "A recommendation engine design for a bank: rules read spending patterns, a database change goes through Kafka, and serverless apps suggest the right product. With ten use cases."
 full_text: true
 hook: >-
-  Ravi pays for a driving lesson every Saturday. In March he pays for a driving test, and then the lessons stop. Nobody at his bank has spoken to him, but his account suggests that he may soon need a car, and insurance before he drives it. A useful suggestion would reach him that week. Six months later, it’s an advert for something he already has.
+  Ravi pays for a driving lesson every Saturday. In March he pays for a driving test, and then the lessons stop. Nobody at his bank has spoken to him, but his account suggests that he may soon need a car, and insurance before he drives it. A useful suggestion would reach him within the month. Six months later, it’s an advert for something he already has.
 questions:
   - q: "How does a change in a database start a serverless app?"
     a: "A change reader follows the database’s own log and publishes each new suggestion to Kafka. The cloud platform reads the topic and runs the app with a batch of suggestions."
